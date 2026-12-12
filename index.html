@@ -2,7 +2,7 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#090c16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -394,6 +394,9 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .mini-stats .bar{flex-basis:100%}
 .tip-card{font-size:12.5px;color:var(--muted);padding:12px 14px;border-radius:14px;background:var(--panel);border:1px dashed var(--border-2);line-height:1.5}
 .tip-card b{color:var(--text)}
+.tip-touch{display:none;gap:8px;align-items:flex-start;margin:14px 4px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.tip-touch b{color:var(--text);font-weight:650}
+@media (max-width:760px) and (pointer:coarse){.tip-touch{display:flex}}
 
 /* ---------- CALENDARIO: año ---------- */
 .view[data-level=year] .vhead{position:sticky;top:-44px;z-index:20;margin:-44px -40px 18px;padding:44px 40px 14px;transition:background .25s,box-shadow .25s}
@@ -857,7 +860,7 @@ button.rm-goal:hover{background:var(--panel-2)}
   .hsep{display:none}
   .add-row{flex-wrap:wrap}
   .add-row>.input:first-child{flex:1 1 100%}
-  .add-row .select{flex:1;max-width:none}
+  .add-row .select{flex:1 1 0;min-width:0;max-width:none}
   .gsec-h{flex-wrap:wrap;row-gap:4px}
   .gsec-h h2{white-space:nowrap}
   .gsec-h .gsec-sub{order:3;flex-basis:100%}
@@ -901,14 +904,40 @@ button.rm-goal:hover{background:var(--panel-2)}
   .ys b{font-size:21px}
   .ys span{font-size:11px}
   .mm{padding:10px 10px 11px}
+  .mm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:1px}
+  .mm-head b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  .mm-head span{grid-row:2;grid-column:1/-1;margin-left:0;text-align:left}
+  .mm-head i{grid-row:1;grid-column:2}
   .sq:not(.blank):hover{transform:none;box-shadow:none}
   .legend-inline{gap:10px;font-size:11.5px}
-  /* calendario: semana (se desliza de lado) */
+  /* calendario: semana (lista de días, de arriba abajo) */
   .wk-wrap{min-height:0}
-  .week-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;gap:10px}
-  .wcol{min-height:62vh;scroll-snap-align:start}
+  .week-grid{display:flex;flex-direction:column;gap:10px}
+  .wcol{min-height:0;flex:none}
+  .wcol-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num dow zoom" "num sub zoom";column-gap:12px;row-gap:1px;align-items:center;padding:11px 14px}
+  .wch-num{grid-area:num;font-size:32px}
+  .wch-dow{grid-area:dow;align-self:end}
+  .wch-sub{grid-area:sub;align-self:start;font-size:12.5px}
+  .wch-zoom{grid-area:zoom;position:static;opacity:.65}
+  .wch-zoom svg{width:18px;height:18px}
+  .wcol-rate{gap:14px;padding:12px 14px 4px}
+  .rdot{width:28px;height:28px;border-width:2.5px}
+  .wcol-count{font-size:12.5px}
+  .wcol-body{overflow:visible;flex:none;padding:0 9px}
+  .wcol .task-list{margin:6px 0 2px}
+  .wcol .task{font-size:14.5px;padding:9px 8px 9px 10px;gap:10px;align-items:center}
+  .wcol .check{width:22px;height:22px}
+  .wcol .task .gdot{position:static;width:7px;height:7px}
+  .wcol .task-del{position:static;width:30px;height:30px;background:none;box-shadow:none}
+  .wcol-add{padding:6px 10px 12px}
+  .wcol.pre .wcol-head{padding:9px 14px}
+  .wcol-pre{padding:0 14px 12px;place-items:start;text-align:left}
   /* metas y estado */
   .ggrid.long,.ggrid.short{grid-template-columns:minmax(0,1fr)}
+  .gcard{padding:16px;gap:9px;border-radius:18px}
+  .gc-emoji{width:44px;height:44px;font-size:23px;border-radius:13px}
+  .gc-top .ring{width:54px!important;height:54px!important}
+  .gc-title{font-size:16px}
   .st-row{flex-direction:column;align-items:stretch}
   .moods{width:100%}
   .mood{width:auto;flex:1;min-width:0}
@@ -918,13 +947,48 @@ button.rm-goal:hover{background:var(--panel-2)}
   .modal,.modal.goal-modal{width:100vw;max-height:calc(100dvh - 24px - env(safe-area-inset-top));border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
   .mbody{padding:16px 16px 22px}
   .dh-title{font-size:26px}
+  .title-edit{font-size:21px}
+  .gh-main{gap:12px}
+  .sec-h{flex-wrap:wrap;row-gap:2px}
+  .sec-h h4{white-space:nowrap}
   .dh-deco{font-size:150px;bottom:-38px}
   .cbox{width:calc(100vw - 32px)}
   .au-theme{display:flex}
+  /* con el teclado abierto se esconde la barra de pestañas */
+  .side{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  body.kb .side{transform:translateY(110%);pointer-events:none}
+  body.kb #main{padding-bottom:24px}
+  /* asa de las hojas: se cierran arrastrándolas hacia abajo */
+  .modal::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:currentColor;opacity:.3;z-index:8;pointer-events:none}
   #toast{left:50%;bottom:calc(86px + env(safe-area-inset-bottom));white-space:normal;max-width:calc(100vw - 32px);text-align:center}
 }
+/* indicadores de gestos */
+#zhint{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:120;transform:translate(-50%,-8px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:999px;background:var(--solid-2);border:1px solid var(--border-2);box-shadow:var(--sh);font-weight:700;font-size:13px;transition:opacity .15s,transform .2s,background .2s,color .2s}
+#zhint.on{opacity:1;transform:translate(-50%,0)}
+#zhint.go{background:var(--accent);color:#fff;border-color:transparent}
+#zhint svg{width:17px;height:17px}
+#pullsync{position:fixed;left:50%;top:calc(env(safe-area-inset-top) - 42px);z-index:70;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--solid-2);border:1px solid var(--border-2);box-shadow:var(--sh);color:var(--muted);opacity:0;transform:translate(-50%,0);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.2),color .2s;pointer-events:none}
+#pullsync.on{opacity:1}
+#pullsync.drag{transition:opacity .2s,color .2s}
+#pullsync.go{color:var(--accent-2)}
+#pullsync svg{width:19px;height:19px}
+#pullsync.spin svg{animation:pspin .8s linear infinite}
+@keyframes pspin{to{transform:rotate(360deg)}}
+@media (pointer:coarse){
+  .view[data-view=cal],.modal.day-modal{touch-action:pan-y}
+}
 @media (hover:none){
-  .task-del{opacity:.55}
+  *{-webkit-tap-highlight-color:transparent}
+  .hint-k{display:none}
+  .st-foot{justify-content:flex-end}
+  .task-del,.st-item .task-del{opacity:.55}
+  .rm-add{opacity:.6}
+  .mm-head i{opacity:.55}
+  .btn:hover,.icon-btn:hover,.rate-btn:hover,.stat:hover,.ys:hover,.task:hover,.wcol .task:hover,.focus-row:hover,.mobj-row:hover,.pchip:hover,.gcard:hover,.rm-item:hover,.mood:hover,.lk:hover,.st-day-i:hover,.sw:hover,.check:hover,.pc-check:hover,.emoji-big:hover,.wcol-head:hover .wch-zoom,.mm-head:hover i{transform:none}
+  .rate-btn:hover .re,.gcard:hover .gc-emoji,.gcard:hover .gc-glow,.mood:hover span,.wday:hover .wc{transform:none}
+  .task:hover{box-shadow:none;background:var(--panel)}
+  .rdot:not(.on):hover{transform:none;opacity:.5}
+  .btn:active,.icon-btn:active,.cal-cell:not(.pre):active,.sq:not(.blank):not(.pre):active,.gcard:active,.rate-btn:active,.mood:active,.pchip:active,.wcol-head:active,.mm-head:active,.nav button:active,.stat:active,.focus-row:active,.mobj-row:active,.rm-item:active,.lk:active{transform:scale(.96);transition-duration:.08s}
 }
 </style>
 </head>
@@ -956,6 +1020,8 @@ button.rm-goal:hover{background:var(--panel-2)}
 <div id="confirm"></div>
 <div id="tip"></div>
 <div id="toast"></div>
+<div id="zhint"></div>
+<div id="pullsync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.6-4.5M4 5v4h4"/><path d="M4 13a8 8 0 0014.6 4.5M20 19v-4h-4"/></svg></div>
 
 <script>
 (() => {
@@ -1626,7 +1692,15 @@ function viewCal() {
       <button class="icon-btn" data-act="cal-nav" data-d="1" title="Siguiente (→)">${ICON.right}</button>`}
     </div>
   </header>
-  <div class="cal-body lvl-${c.level}">${body}</div>`;
+  <div class="cal-body lvl-${c.level}">${body}</div>
+  <p class="tip-touch z-fade"><span>👌</span><span>${touchTip()}</span></p>`;
+}
+// Ayuda de gestos para el móvil, según el nivel del calendario
+function touchTip() {
+  const c = ui.cal;
+  if (c.level === 'year') return `Toca un mes o <b>abre dos dedos</b> sobre él para acercarte.${c.span === 'year' ? ' <b>Desliza de lado</b> para cambiar de año.' : ''}`;
+  if (c.level === 'month') return '<b>Abre dos dedos</b> sobre un día para ver su semana y <b>júntalos</b> para alejarte. <b>Desliza de lado</b> para cambiar de mes.';
+  return '<b>Abre dos dedos</b> sobre un día para ampliarlo y <b>júntalos</b> para volver al mes. <b>Desliza de lado</b> para cambiar de semana.';
 }
 function calCell(k, out, today, i) {
   const d = getDay(k), dt = parseKey(k), r = d && d.rating, tasks = d ? d.tasks : [];
@@ -2154,6 +2228,10 @@ function morph(before, zoomingIn) {
 }
 function pinchZoom(dir, x, y) {
   if (ui.view !== 'cal' || modal) return;
+  if (dir > 0 && ui.cal.level === 'week' && x != null) {
+    const hit = document.elementFromPoint(x, y), w = hit && hit.closest('#main .wcol[data-zday]');
+    if (w && !isPre(w.dataset.zday)) return openDay(w.dataset.zday, w);
+  }
   const i = LEVELS.indexOf(ui.cal.level), ni = clamp(i + dir, 0, 2);
   if (ni === i) { const z = $('#zoomctl'); if (z) { z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); } return; }
   const el = x != null ? document.elementFromPoint(x, y) : null;
@@ -2200,6 +2278,7 @@ let gLock = false;
 document.addEventListener('gesturestart', e => { e.preventDefault(); gLock = false; });
 document.addEventListener('gesturechange', e => {
   e.preventDefault();
+  if (lastPtr === 'touch') return; // en pantallas táctiles lo llevan los gestos de abajo
   if (gLock || ui.view !== 'cal' || modal) return;
   if (e.scale > 1.2) { gLock = true; pinchZoom(1, e.clientX, e.clientY); }
   else if (e.scale < 0.83) { gLock = true; pinchZoom(-1, e.clientX, e.clientY); }
@@ -2215,6 +2294,230 @@ document.addEventListener('wheel', e => {
   if (wheelAcc < -35) { wheelLock = true; pinchZoom(1, e.clientX, e.clientY); }
   else if (wheelAcc > 35) { wheelLock = true; pinchZoom(-1, e.clientX, e.clientY); }
 }, { passive: false });
+
+/* ================= móvil: gestos con los dedos, botón atrás y teclado ================= */
+// Calendario: abrir dos dedos acerca (camino/año → mes → semana → día) y juntarlos aleja.
+// Deslizar de lado cambia de mes, semana o año; en la ficha de un día, al día anterior o siguiente.
+// Las fichas se cierran arrastrándolas hacia abajo, juntando los dedos (la del día) o con «atrás».
+const PHONE = matchMedia('(max-width:760px)');
+let lastPtr = 'mouse';
+document.addEventListener('pointerdown', e => { lastPtr = e.pointerType || 'mouse'; }, true);
+function buzz(ms = 8) { if (lastPtr !== 'touch' || !navigator.vibrate) return; try { navigator.vibrate(ms); } catch (e) { /* sin vibración */ } }
+let noClickUntil = 0;
+window.addEventListener('click', e => { if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+const G = { mode: null };
+const fingerGap = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+const isField = t => !!(t && t.closest && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'));
+function gWhere(t) {
+  if (!t || !t.closest || t.closest('#confirm')) return null;
+  if (t.closest('#modal')) return modal ? (modal.type === 'day' ? 'day' : 'sheet') : null;
+  if (!modal && ui.view === 'cal' && t.closest('#main')) return 'cal';
+  return null;
+}
+const swipeEls = () => G.where === 'day'
+  ? $$('#modal .mbody, #modal .dh-title, #modal .dh-sub, #modal .dh-deco')
+  : [$('#main .cal-body'), $('#main .vhead .z-fade')].filter(Boolean);
+function springBack(els) {
+  (els || []).forEach(el => {
+    if (!el || !el.isConnected) return;
+    const tf = el.style.transform || 'none', op = el.style.opacity || '1';
+    el.style.transform = ''; el.style.opacity = ''; el.style.transition = '';
+    if (tf === 'none' && op === '1') { el.style.transformOrigin = ''; return; }
+    el.animate([{ transform: tf, opacity: op }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.15)' })
+      .onfinish = () => { el.style.transformOrigin = ''; };
+  });
+}
+const swipeOk = dir => G.where === 'day'
+  ? !!modal && !(dir < 0 && isPre(addDays(modal.day, -1)))
+  : !(ui.cal.level === 'year' && ui.cal.span === 'path');
+
+// --- pellizco ---
+function levelAfter(dir) {
+  const i = LEVELS.indexOf(ui.cal.level), ni = i + dir;
+  if (dir > 0 && i === 2) return 'Día';
+  if (ni < 0 || ni > 2) return null;
+  return LEVELS[ni] === 'year' && ui.cal.span === 'path' ? 'Camino' : LEVEL_NAMES[LEVELS[ni]];
+}
+function zhint(sc) {
+  const z = $('#zhint');
+  const name = sc == null || Math.abs(sc - 1) < .07 ? null : G.where === 'day' ? (sc < 1 ? 'Cerrar el día' : null) : levelAfter(sc > 1 ? 1 : -1);
+  if (!name) { z.classList.remove('on', 'go'); return; }
+  z.innerHTML = (sc > 1 ? ICON.zoomIn : ICON.zoomOut) + esc(name);
+  z.classList.add('on'); z.classList.toggle('go', sc > 1.15 || sc < .87);
+}
+function startPinch(e) {
+  const [a, b] = e.touches, where = G.mode && G.where ? G.where : gWhere(a.target);
+  if (G.mode === 'swipe' || G.mode === 'sheet') springBack(G.els);
+  G.mode = null;
+  if (where !== 'cal' && where !== 'day') return;
+  const el = where === 'cal' ? $('#main .cal-body') : $('#modal');
+  if (!el) return;
+  const cx = (a.clientX + b.clientX) / 2, cy = (a.clientY + b.clientY) / 2, r = el.getBoundingClientRect();
+  el.getAnimations().forEach(x => x.cancel());
+  el.style.transformOrigin = `${cx - r.left}px ${cy - r.top}px`;
+  el.style.transition = 'none';
+  Object.assign(G, { mode: 'pinch', where, el, cx, cy, d0: Math.max(fingerGap(a, b), 1), sc: 1, fired: false });
+}
+function movePinch(e) {
+  if (G.fired || e.touches.length < 2) return;
+  const sc = fingerGap(e.touches[0], e.touches[1]) / G.d0;
+  G.sc = sc;
+  const vis = sc >= 1 ? 1 + Math.min(sc - 1, .8) * .3 : 1 - Math.min(1 - sc, .5) * .4;
+  G.el.style.transform = `scale(${vis.toFixed(4)})`;
+  zhint(sc);
+  if (sc > 1.5 || sc < .68) firePinch(sc > 1 ? 1 : -1);
+}
+function firePinch(dir) {
+  G.fired = true; zhint(null); noClickUntil = performance.now() + 450;
+  const el = G.el;
+  if (G.where === 'day') {
+    if (dir < 0 && modal) { el.style.transform = el.style.transition = el.style.transformOrigin = ''; buzz(10); closeModal(); }
+    else springBack([el]);
+    return;
+  }
+  const lv = ui.cal.level, had = !!modal;
+  pinchZoom(dir, G.cx, G.cy);
+  if (ui.cal.level !== lv || (!had && modal)) buzz(10);
+  if (el.isConnected) springBack([el]);
+}
+function endPinch(cancel) {
+  const fired = G.fired, sc = G.sc;
+  G.mode = null; zhint(null);
+  noClickUntil = performance.now() + 350;
+  if (fired) return;
+  if (!cancel && (sc > 1.15 || sc < .87)) firePinch(sc > 1 ? 1 : -1);
+  else springBack([G.el]);
+}
+
+// --- arrastrar hacia abajo para sincronizar ---
+function pullShow(dy) {
+  const p = $('#pullsync'), d = Math.min(dy * .45, 70);
+  p.classList.add('on', 'drag'); p.classList.toggle('go', dy > 110);
+  p.style.transform = `translate(-50%, ${d.toFixed(1)}px) rotate(${Math.round(dy * 2.2)}deg)`;
+}
+function pullEnd(dy) {
+  const p = $('#pullsync');
+  p.classList.remove('drag');
+  const reset = () => { p.classList.remove('on', 'go', 'spin'); p.style.transform = ''; };
+  if (!(dy > 110 && cloud.session)) return reset();
+  p.classList.add('spin'); p.style.transform = 'translate(-50%, 58px)'; buzz(8);
+  cloud.hold = false; cloud.lastSync = 0;
+  Promise.resolve(sync('manual')).catch(() => {}).then(() => {
+    toast(cloud.status === 'ok' ? 'Todo sincronizado ✓' : cloud.status === 'syncing' ? 'Sincronizando…' : cloud.status === 'offline' ? 'Sin conexión: se sincronizará al volver' : 'No se pudo sincronizar ahora');
+    setTimeout(reset, 250);
+  });
+}
+
+// --- cerrar una ficha arrastrándola hacia abajo ---
+function sheetDismiss(dy) {
+  const box = $('#modal'), ov = $('#overlay'), h = box.getBoundingClientRect().height;
+  box.style.transform = box.style.transition = '';
+  buzz(6);
+  box.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${h + 30}px)` }], { duration: 240, easing: 'cubic-bezier(.4,.6,.6,1)', fill: 'forwards' });
+  ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = () => closeModal(true);
+}
+
+document.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) { if (G.mode !== 'pinch') startPinch(e); return; }
+  if (e.touches.length !== 1) return;
+  G.mode = null; G.els = null;
+  const tg = e.target;
+  if (isField(tg)) return;
+  const where = gWhere(tg), t = e.touches[0], main = $('#main');
+  const pull = !modal && !!cloud.session && PHONE.matches && !!tg.closest('#main') && main.scrollTop <= 0;
+  let sheet = false;
+  if (where === 'day' || where === 'sheet') {
+    const mb = $('#modal .mbody');
+    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || !!(mb && mb.contains(tg) && mb.scrollTop <= 0));
+  }
+  if (!where && !pull) return;
+  Object.assign(G, { mode: 'pending', where, pull, sheet, x0: t.clientX, y0: t.clientY, t0: performance.now(), dx: 0, dy: 0 });
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (G.mode === 'pinch') { movePinch(e); return; }
+  if (!G.mode || e.touches.length !== 1) return;
+  const t = e.touches[0], dx = t.clientX - G.x0, dy = t.clientY - G.y0, ax = Math.abs(dx), ay = Math.abs(dy);
+  if (G.mode === 'pending') {
+    if (ax < 10 && ay < 10) return;
+    if ((G.where === 'cal' || G.where === 'day') && ax > ay * 1.3) { G.mode = 'swipe'; G.els = swipeEls(); }
+    else if (dy > 0 && ay > ax && G.sheet) { G.mode = 'sheet'; G.els = [$('#modal')]; }
+    else if (dy > 0 && ay > ax && G.pull) G.mode = 'pull';
+    else { G.mode = null; return; }
+    (G.els || []).forEach(el => { el.getAnimations().forEach(x => x.cancel()); el.style.transition = 'none'; });
+  }
+  if (G.mode === 'swipe') {
+    G.dx = dx;
+    const off = dx * (swipeOk(dx < 0 ? 1 : -1) ? .5 : .14);
+    G.els.forEach(el => { el.style.transform = `translateX(${off.toFixed(1)}px)`; el.style.opacity = (1 - Math.min(Math.abs(off) / 420, .45)).toFixed(3); });
+  } else if (G.mode === 'sheet') {
+    G.dy = Math.max(0, dy);
+    G.els[0].style.transform = `translateY(${G.dy.toFixed(1)}px)`;
+  } else if (G.mode === 'pull') {
+    G.dy = Math.max(0, dy);
+    pullShow(G.dy);
+  }
+}, { passive: true });
+function touchEnd(e, cancel) {
+  if (G.mode === 'pinch') { if (e.touches.length < 2) endPinch(cancel); return; }
+  const mode = G.mode, els = G.els;
+  G.mode = null;
+  if (!mode || mode === 'pending') return;
+  const dt = Math.max(1, performance.now() - G.t0);
+  if (mode === 'swipe') {
+    const ax = Math.abs(G.dx), dir = G.dx < 0 ? 1 : -1;
+    if (!cancel && (ax > 70 || (ax > 32 && ax / dt > .5)) && swipeOk(dir)) {
+      noClickUntil = performance.now() + 400;
+      if (G.where === 'cal') { calShift(dir); buzz(6); return; }
+      const k = modal.day; shiftDay(dir);
+      if (modal && modal.day !== k) { buzz(6); return; }
+    }
+    springBack(els);
+  } else if (mode === 'sheet') {
+    if (!cancel && modal && (G.dy > 120 || (G.dy > 45 && G.dy / dt > .55))) { noClickUntil = performance.now() + 400; sheetDismiss(G.dy); }
+    else springBack(els);
+  } else if (mode === 'pull') pullEnd(cancel ? 0 : G.dy);
+}
+document.addEventListener('touchend', e => touchEnd(e, false), { passive: true });
+document.addEventListener('touchcancel', e => touchEnd(e, true), { passive: true });
+
+// --- botón «atrás» (Android y navegadores): cierra la ficha, luego vuelve a Hoy, luego sale ---
+const BACK = { armed: false, skip: 0 };
+const canGoBack = () => !!modal || !!confirmResolve || ui.view !== 'hoy';
+function syncBack() {
+  if (NATIVE) return;
+  const want = canGoBack();
+  if (want && !BACK.armed) { history.pushState({ rumbo: 1 }, ''); BACK.armed = true; }
+  else if (!want && BACK.armed) { BACK.armed = false; BACK.skip++; history.back(); }
+}
+window.addEventListener('popstate', () => {
+  if (BACK.skip) { BACK.skip--; return; }
+  BACK.armed = false;
+  if (confirmResolve) confirmResolve(false);
+  else if (modal) closeOrBack();
+  else if (ui.view === 'cal' && ui.cal.level === 'week') zoomTo('month');
+  else if (ui.view !== 'hoy') setView('hoy');
+  syncBack();
+});
+
+// --- teclado: mientras escribes se esconde la barra de pestañas ---
+const KB_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea, [contenteditable]:not([contenteditable="false"])';
+let fullH = innerHeight, kbShrunk = false;
+document.addEventListener('focusin', e => { if (PHONE.matches && e.target.matches && e.target.matches(KB_FIELD)) { document.body.classList.add('kb'); kbShrunk = false; } });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!(a && a.matches && a.matches(KB_FIELD))) document.body.classList.remove('kb'); }, 80));
+addEventListener('resize', () => {
+  if (innerHeight > fullH) fullH = innerHeight;
+  if (innerHeight < fullH - 120) kbShrunk = true;
+  else if (kbShrunk) { kbShrunk = false; document.body.classList.remove('kb'); } // teclado cerrado con «atrás»
+});
+if (screen.orientation) screen.orientation.addEventListener('change', () => { fullH = innerHeight; });
+// En el móvil, tocar un mes del año o del camino lo amplía (los cuadraditos son muy pequeños para tocar un día).
+function phoneMonthTap(el) {
+  if (!PHONE.matches || ui.view !== 'cal' || modal || ui.cal.level !== 'year') return false;
+  const mm = el && el.closest && el.closest('#main .mm');
+  if (!mm) return false;
+  zoomTo('month', { y: +mm.dataset.y, m: +mm.dataset.m });
+  return true;
+}
 
 /* ================= efectos ================= */
 function burst(el, colors, count = 24) {
@@ -2247,8 +2550,8 @@ function confirmBox(title, text, ok) {
     c.innerHTML = `<div class="cbox"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="cbtns"><button class="btn" data-c="0">Cancelar</button><button class="btn btn-danger" data-c="1">${esc(ok)}</button></div></div>`;
     c.classList.add('open');
     c.querySelector('.cbox').animate([{ transform: 'scale(.88)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
-    const done = v => { c.classList.remove('open'); c.onclick = null; confirmResolve = null; res(v); };
-    confirmResolve = done;
+    const done = v => { c.classList.remove('open'); c.onclick = null; confirmResolve = null; res(v); syncBack(); };
+    confirmResolve = done; syncBack();
     c.onclick = e => { const b = e.target.closest('[data-c]'); if (b) done(b.dataset.c === '1'); else if (e.target === c) done(false); };
   });
 }
@@ -2398,8 +2701,8 @@ function choiceBox(title, text, labelA, labelB) {
     c.innerHTML = `<div class="cbox"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="cbtns stack"><button class="btn" data-c="a">${esc(labelA)}</button><button class="btn btn-primary" data-c="b">${esc(labelB)}</button></div></div>`;
     c.classList.add('open');
     c.querySelector('.cbox').animate([{ transform: 'scale(.88)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
-    const done = v => { c.classList.remove('open'); c.onclick = null; confirmResolve = null; res(v); };
-    confirmResolve = ok => done(ok ? 'b' : null);
+    const done = v => { c.classList.remove('open'); c.onclick = null; confirmResolve = null; res(v); syncBack(); };
+    confirmResolve = ok => done(ok ? 'b' : null); syncBack();
     c.onclick = e => { const x = e.target.closest('[data-c]'); if (x) done(x.dataset.c); else if (e.target === c) done(null); };
   });
 }
@@ -2538,15 +2841,16 @@ function render() {
   if (fk && typeof a.selectionStart === 'number') { s0 = a.selectionStart; s1 = a.selectionEnd; }
   const mb = $('#modal .mbody'), mScroll = mb ? mb.scrollTop : 0;
   const wScroll = new Map($$('#main .wcol-body').map(el => [el.closest('[data-zday]').dataset.zday, el.scrollTop]));
-  const wg0 = $('#main .week-grid'), wgLeft = wg0 && wg0.dataset.week === ui.cal.week ? wg0.scrollLeft : null;
+  const wg0 = $('#main .week-grid'), sameWeek = !!wg0 && wg0.dataset.week === ui.cal.week;
   renderSidebar();
   renderView();
   const wg = $('#main .week-grid');
   if (wg) {
     wg.dataset.week = ui.cal.week;
-    if (wg.scrollWidth > wg.clientWidth + 4) {
-      if (wgLeft != null) wg.scrollLeft = wgLeft;
-      else { const t = wg.querySelector('.wcol.today'); if (t) wg.scrollLeft = t.offsetLeft - wg.firstElementChild.offsetLeft; }
+    // en el móvil la semana es una lista: al llegar a ella se baja hasta el día de hoy
+    if (!sameWeek && PHONE.matches) {
+      const t = wg.querySelector('.wcol.today'), main = $('#main');
+      if (t) { const mr = main.getBoundingClientRect(), tr = t.getBoundingClientRect(); if (tr.bottom > mr.bottom - 96) main.scrollTop += tr.top - mr.top - 14; }
     }
   }
   if (modal) renderModal();
@@ -2557,9 +2861,14 @@ function render() {
     if (n) { n.focus({ preventScroll: true }); if (s0 != null && n.setSelectionRange) { try { const L = n.value.length; n.setSelectionRange(Math.min(s0, L), Math.min(s1, L)); } catch (e) { /* tipo sin selección */ } } }
   }
   ui.justAdded = ui.justToggled = ui.justRated = null;
+  syncBack();
 }
 function commit() { render(); save(); }
-function applyTheme() { document.documentElement.dataset.theme = state.settings.theme === 'light' ? 'light' : 'dark'; }
+function applyTheme() {
+  const light = state.settings.theme === 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? '#eef1f8' : '#090c16';
+}
 function setView(v) {
   if (modal) closeModal(true);
   ui.view = v; state.settings.view = v; ui.entering = true;
@@ -2632,11 +2941,12 @@ const act = {
     ui.auth.mode = 'in'; ui.auth.pass = '';
     render(); toast('Sesión cerrada');
   },
-  'open-day'(el) { if (isPre(el.dataset.day)) return; openDay(el.dataset.day, el); },
+  'open-day'(el) { if (isPre(el.dataset.day) || (el.classList.contains('sq') && phoneMonthTap(el))) return; openDay(el.dataset.day, el); },
   rate(el) {
     const k = el.dataset.day, r = el.dataset.r, d = ensureDay(k);
     d.rating = d.rating === r ? null : r;
     ui.justRated = d.rating ? k : null;
+    buzz(d.rating ? 10 : 5);
     if (d.rating === 'great') burst(el, CONF.great, 48);
     else if (d.rating === 'good') burst(el, CONF.good, 22);
     else if (d.rating) el.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 300 });
@@ -2645,6 +2955,7 @@ const act = {
   'task-toggle'(el) {
     const k = el.dataset.day, t = findTask(k, el.dataset.id); if (!t) return;
     t.done = !t.done; ui.justToggled = t.id;
+    if (t.done) buzz(9);
     const d = getDay(k);
     if (t.done) {
       if (d.tasks.length > 1 && d.tasks.every(x => x.done)) { burst(el, CONF.party, 40); toast('¡Todas las tareas del día completadas! 🎉'); }
@@ -2811,6 +3122,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#confirm')) return;
   const el = e.target.closest('[data-act]');
   if (!el) {
+    if (phoneMonthTap(e.target)) return;
     if (e.target.id === 'overlay') { closeOrBack(); return; }
     if (ui.emojiOpen && !e.target.closest('.emoji-pop')) { ui.emojiOpen = false; render(); }
     return;
@@ -2906,6 +3218,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('mouseover', e => {
   const el = e.target.closest && e.target.closest('[data-tip]'), tip = $('#tip');
+  if (lastPtr === 'touch') { tip.classList.remove('on'); return; }
   if (!el || modal) { tip.classList.remove('on'); return; }
   const k = el.dataset.tip, d = getDay(k), dt = parseKey(k), r = d && d.rating;
   const n = d ? d.tasks.length : 0, dn = d ? d.tasks.filter(t => t.done).length : 0;
@@ -2948,7 +3261,14 @@ let lastToday = todayKey();
 setInterval(() => { if (todayKey() !== lastToday) { lastToday = todayKey(); if (!modal) render(); } }, 60000);
 
 /* ================= inicio ================= */
-if (!NATIVE) $('#revealBtn').remove();
+if (!NATIVE) {
+  $('#revealBtn').remove();
+  // accesos directos del icono (mantener pulsado en Android): ?v=cal, ?v=estado…
+  const qv = new URLSearchParams(location.search).get('v');
+  if (['hoy', 'cal', 'metas', 'estado'].includes(qv)) { ui.view = qv; state.settings.view = qv; history.replaceState(null, '', location.pathname + location.hash); }
+  // guarda la web en el dispositivo para que abra al momento y funcione sin conexión
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 applyTheme();
 render();
 if (migrated || (NATIVE && typeof window.__RUMBO_DATA__ !== 'string')) flush();
