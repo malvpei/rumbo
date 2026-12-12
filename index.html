@@ -731,7 +731,57 @@ button.rm-goal:hover{background:var(--panel-2)}
 .st-item:hover .task-del,.st-item .task-del:focus-visible{opacity:1}
 .st-text-v{margin-top:4px;white-space:pre-wrap;word-break:break-word;line-height:1.5;user-select:text;-webkit-user-select:text}
 .st-item .st-chips{margin-top:8px}
-.st-item.editing .st-body{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px}
+/* hoja de escritura del estado (abre la nota a pantalla completa) */
+.st-page{display:flex;flex-direction:column;gap:10px;width:100%;min-height:150px;text-align:left;padding:16px 18px 14px;border-radius:16px;background:var(--panel);border:1px dashed var(--border-2);transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.st-page:hover{border-color:var(--accent);border-style:solid;background:var(--panel-2)}
+.st-page.has{border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,var(--border-2))}
+.st-page-tx{font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.st-page-tx .ph{color:var(--faint)}
+.st-page-ft{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.st-page-ft b{color:var(--accent-2);font-weight:650}
+.st-page-meta{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-page-go{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--accent-2);font-weight:650}
+.st-page-go svg{width:14px;height:14px}
+.st-page-go i{font-style:normal}
+/* texto con formato sencillo: # título, - lista, [ ] tarea, **negrita** */
+.rt{white-space:normal}
+.rt-h{font-size:1.18em;font-weight:760;letter-spacing:-.01em;margin:10px 0 3px}
+.rt-h:first-child{margin-top:0}
+.rt-ul{margin:3px 0 3px 1.25em;padding:0}
+.rt-ul li{margin:2px 0;padding-left:2px}
+.rt-todo{display:flex;align-items:flex-start;gap:8px;margin:3px 0}
+.rt-todo i{flex:none;width:15px;height:15px;margin-top:.28em;border-radius:4px;border:1.6px solid var(--muted)}
+.rt-todo.done i{background:#22c55e;border-color:#22c55e}
+.rt-todo.done span{text-decoration:line-through;color:var(--muted)}
+.rt-gap{height:.6em}
+/* la nota a pantalla completa */
+.overlay .modal.note-modal{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0;box-shadow:none;background:var(--bg);padding-bottom:0}
+.overlay .modal.note-modal::before{display:none}
+.note-bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 90%,transparent);flex:none;overflow:visible}
+.note-crumb{font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.note-crumb i{font-style:normal;opacity:.45;margin:0 5px}
+.note-saved{margin-left:auto;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.note-bar .btn{flex:none}
+.overlay .modal.note-modal .note-scroll{padding:0;overflow:auto}
+.note-page{max-width:760px;margin:0 auto;padding:58px 56px 30vh;cursor:text}
+.note-icon{font-size:56px;line-height:1;width:84px;height:84px;display:grid;place-items:center;border-radius:24px;background:color-mix(in srgb,var(--mc) 18%,transparent);margin-bottom:20px;cursor:default}
+.note-title{font-size:40px;font-weight:820;letter-spacing:-.032em;line-height:1.12;cursor:default}
+.note-title span{color:var(--faint);font-weight:600}
+.note-props{margin:22px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:2px;cursor:default}
+.np{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:10px;min-height:42px}
+.np-k{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.np-v{font-size:15px;min-width:0}
+.np .moods{flex-wrap:wrap}
+.np .mood{flex-direction:row;width:auto;gap:6px;padding:6px 11px 6px 8px;border-radius:999px}
+.np .mood span{font-size:18px}
+.np .mood small{font-size:12.5px}
+.np-in{width:100%;max-width:280px;margin-left:-9px;padding:8px 9px;border:0;border-radius:9px;background:none;color:var(--text);font:inherit;font-size:15px;outline:none;transition:background .15s}
+.np-in:hover,.np-in:focus{background:var(--panel-2)}
+.np-in::placeholder{color:var(--faint)}
+.note-body{display:block;width:100%;min-height:5.4em;margin-top:20px;padding:0;border:0;outline:0;background:none;resize:none;overflow:hidden;color:var(--text);font:inherit;font-size:17.5px;line-height:1.75;user-select:text;-webkit-user-select:text}
+.note-body::placeholder{color:var(--faint)}
+.note-tip{margin-top:14px;font-size:12.5px;color:var(--faint);cursor:default}
+.note-tip code{font:inherit;font-weight:700;color:var(--muted);background:var(--panel);padding:1px 6px;border-radius:6px}
 .inc-hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:-2px 0 12px}
 .inc-hero b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .inc-hero span{font-size:12.5px;color:var(--muted)}
@@ -954,6 +1004,21 @@ button.rm-goal:hover{background:var(--panel-2)}
   .dh-deco{font-size:150px;bottom:-38px}
   .cbox{width:calc(100vw - 32px)}
   .au-theme{display:flex}
+  .note-bar{padding:calc(8px + env(safe-area-inset-top)) 10px 8px 8px;gap:8px}
+  .note-crumb{display:none}
+  .st-page-go i{display:none}
+  .note-saved{font-size:11.5px;margin:0 auto 0 4px}
+  .note-page{padding:26px 20px 45vh}
+  .note-icon{font-size:40px;width:62px;height:62px;border-radius:18px;margin-bottom:14px}
+  .note-title{font-size:28px}
+  .note-props{margin-top:16px}
+  .np{grid-template-columns:1fr;gap:5px;min-height:0;padding:8px 0}
+  .np-k{font-size:12.5px}
+  .np .mood{padding:6px 10px 6px 7px;flex:none}
+  .np .mood small{display:none}
+  .np .mood.on small{display:inline}
+  .np-in{font-size:16px}
+  .note-body{font-size:17px;line-height:1.7}
   /* con el teclado abierto se esconde la barra de pestañas */
   .side{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   body.kb .side{transform:translateY(110%);pointer-events:none}
@@ -1322,13 +1387,23 @@ function planMonths(g, withPast) {
 
 /* ================= estado de la interfaz ================= */
 const T0 = new Date();
+// Borrador del estado: se guarda solo en este dispositivo mientras escribes (no se sincroniza).
+const DRAFT_KEY = 'rumbo-borrador-estado';
+const emptyDraft = () => ({ text: '', mood: null, income: '' });
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (d && typeof d === 'object') return { text: String(d.text || ''), mood: [1, 2, 3, 4, 5].includes(d.mood) ? d.mood : null, income: String(d.income || '') };
+  } catch (e) { /* sin borrador */ }
+  return emptyDraft();
+}
 const ui = {
   view: ['hoy', 'cal', 'metas', 'estado'].includes(state.settings.view) ? state.settings.view : 'hoy',
   cal: { level: LEVELS.includes(state.settings.calLevel) ? state.settings.calLevel : 'month', span: state.settings.calSpan === 'year' ? 'year' : 'path', y: T0.getFullYear(), m: T0.getMonth(), week: mondayOf(todayKey()) },
   goalMonth: nowMk(),
   goalFilter: 'active',
   auth: { mode: NATIVE ? 'up' : 'in', email: '', pass: '', err: '', info: '', busy: false },
-  st: { draft: { text: '', mood: null, income: '' }, editId: null, edit: null },
+  st: { draft: loadDraft(), editId: null, edit: null },
   draft: {}, draftGoal: {}, msDraft: '',
   justAdded: null, justToggled: null, justRated: null,
   emojiOpen: false,
@@ -1482,14 +1557,6 @@ function incomeDelta(x) {
   if (!d) return ' <b class="dlt">= igual</b>';
   return ` <b class="dlt ${d > 0 ? 'up' : 'down'}" title="Respecto a la actualización anterior">${d > 0 ? '↑ +' : '↓ −'}${fmtMoney(Math.abs(d))}</b>`;
 }
-function statusForm(ctx, d) {
-  const last = statusSorted().find(x => x.income != null);
-  return `<textarea class="input st-text" rows="${ctx === 'new' ? 4 : 3}" data-bind="st-text" data-ctx="${ctx}" data-fk="st-text-${ctx}" placeholder="¿Cómo estás ahora? ¿Cuánto estás ganando? ¿Cómo te sientes? Escribe lo que quieras…">${esc(d.text)}</textarea>
-    <div class="st-row">
-      <div class="st-field"><span>¿Cómo te sientes? <i>opcional</i></span><div class="moods">${[1, 2, 3, 4, 5].map(v => `<button class="mood ${d.mood === v ? 'on' : ''}" style="--mc:${MOODS[v].c}" data-act="st-mood" data-ctx="${ctx}" data-v="${v}" title="${MOODS[v].l}"><span>${MOODS[v].e}</span><small>${MOODS[v].l}</small></button>`).join('')}</div></div>
-      <label class="st-field st-inc"><span>Ingresos al mes <i>opcional</i></span><input class="input" inputmode="decimal" autocomplete="off" data-bind="st-income" data-ctx="${ctx}" data-fk="st-income-${ctx}" value="${esc(d.income)}" placeholder="${last ? 'Último: ' + fmtMoney(last.income) : 'p. ej. 2.500'}"></label>
-    </div>`;
-}
 function statusHero(i = 0, compact = false) {
   const x = statusSorted()[0];
   if (!x) return `<div class="card st-hero empty-st" style="--i:${i}"><div class="st-pin">📍</div><h3>Aún no has escrito tu estado</h3><p class="muted">Cuéntate cómo estás ahora mismo: cuánto ganas, cómo te sientes, en qué punto estás. Cuando cambie algo, lo actualizas y queda guardado con su fecha.</p>${compact ? '<button class="btn btn-primary sm" data-act="st-go">✍️ Escribir mi estado</button>' : ''}</div>`;
@@ -1498,17 +1565,117 @@ function statusHero(i = 0, compact = false) {
     <div class="st-hero-top"><span class="st-pill">📍 Estado actual</span><span class="st-when ${n > 30 ? 'old' : ''}">Actualizado el ${fmtWhen(x.at)} · ${ago(x.at)}${n > 30 && compact ? ' · ¿lo actualizas?' : ''}</span></div>
     <div class="st-hero-main">
       ${md ? `<div class="st-mood-big" title="${md.l}">${md.e}</div>` : ''}
-      <div class="st-hero-text ${compact ? 'clamp' : ''}">${x.text ? esc(x.text) : '<span class="muted">Sin texto</span>'}</div>
+      <div class="st-hero-text ${compact ? 'clamp' : 'rt'}">${x.text ? (compact ? esc(plainText(x.text)) : richText(x.text)) : '<span class="muted">Sin texto</span>'}</div>
     </div>
     <div class="st-chips">${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${x.income != null ? `<span class="st-chip">💰 ${fmtMoney(x.income)} al mes${incomeDelta(x)}</span>` : ''}${compact ? '<button class="btn sm" style="margin-left:auto" data-act="st-go">✍️ Actualizar</button>' : ''}</div>
   </div>`;
 }
+const draftHas = d => !!(d && ((d.text || '').trim() || d.mood || String(d.income || '').trim()));
 function statusComposer(i = 2) {
+  const d = ui.st.draft, has = draftHas(d), md = d.mood && MOODS[d.mood], txt = (d.text || '').trim();
   return `<div class="card st-compose" style="--i:${i}">
     <div class="card-head"><div><h3>✍️ Actualizar mi estado</h3><span class="muted">Se guardará con la fecha de ahora: ${fmtWhen(nowStamp())}</span></div></div>
-    ${statusForm('new', ui.st.draft)}
-    <div class="st-foot"><span class="hint-k">⌘ + Enter para guardar</span><button class="btn btn-primary" data-act="st-save" data-ctx="new">${ICON.check} Guardar estado</button></div>
+    <button class="st-page ${has ? 'has' : ''}" data-act="st-write" data-origin="st-page">
+      <span class="st-page-tx">${txt ? esc(trunc(plainText(txt), 400)) : '<span class="ph">¿Cómo estás ahora? ¿Cuánto estás ganando? ¿Cómo te sientes? Toca aquí y escribe a pantalla completa…</span>'}</span>
+      <span class="st-page-ft">${has ? `<span class="st-page-meta"><b>📝 Borrador</b>${md ? ` · ${md.e} ${md.l}` : ''}${String(d.income || '').trim() ? ` · 💰 ${esc(d.income)}` : ''}</span>` : ''}<span class="st-page-go">${ICON.expand}${has ? 'Seguir<i> escribiendo</i>' : 'Escribir'}</span></span>
+    </button>
+    ${has ? `<div class="st-foot"><button class="btn sm" data-act="st-discard">Descartar</button><button class="btn btn-primary" data-act="st-save" data-ctx="new">${ICON.check} Guardar estado</button></div>` : ''}
   </div>`;
+}
+// Texto con formato sencillo, como en Notion: «# » título, «- » lista, «[ ] »/«[x] » tarea, **negrita**.
+function richText(src) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let html = '', inList = false, m;
+  const endList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  for (const ln of String(src || '').split('\n')) {
+    if ((m = ln.match(/^#{1,3}\s+(.+)$/))) { endList(); html += `<div class="rt-h">${inline(m[1])}</div>`; }
+    else if ((m = ln.match(/^\s*\[( |x|X)\]\s+(.*)$/))) { endList(); html += `<div class="rt-todo ${m[1] === ' ' ? '' : 'done'}"><i></i><span>${inline(m[2])}</span></div>`; }
+    else if ((m = ln.match(/^\s*[-•*]\s+(.*)$/))) { if (!inList) { html += '<ul class="rt-ul">'; inList = true; } html += `<li>${inline(m[1])}</li>`; }
+    else { endList(); html += ln.trim() ? `<div>${inline(ln)}</div>` : '<div class="rt-gap"></div>'; }
+  }
+  endList();
+  return html;
+}
+// Versión corta sin marcas, para resúmenes: «# x» → «x», «- x» → «• x», «[ ] x» → «☐ x»
+const plainText = src => String(src || '').split('\n').map(ln => ln.replace(/^#{1,3}\s+/, '').replace(/^\s*[-•*]\s+/, '• ').replace(/^\s*\[( )\]\s+/, '☐ ').replace(/^\s*\[[xX]\]\s+/, '☑ ').replace(/\*\*(.+?)\*\*/g, '$1')).join('\n');
+const wordCount = t => ((t || '').trim().match(/\S+/g) || []).length;
+// La nota a pantalla completa (nueva actualización o editar una ya guardada)
+function noteModal() {
+  const ed = modal.ctx === 'edit', x = ed ? state.status.find(o => o.id === modal.id) : null;
+  const d = (ed ? ui.st.edit : ui.st.draft) || emptyDraft(), ctx = ed ? 'edit' : 'new';
+  const at = x ? x.at : nowStamp(), dt = new Date(at), md = d.mood && MOODS[d.mood];
+  const last = statusSorted().find(o => o.income != null && (!x || o.id !== x.id));
+  return `
+  <div class="mhead note-bar">
+    <button class="icon-btn ghost" data-act="close" title="${ed ? 'Cerrar (los cambios se guardan)' : 'Cerrar (el borrador se queda guardado)'} · Esc">${ICON.x}</button>
+    <span class="note-crumb">📍 Estado<i>/</i>${ed ? 'Editar actualización' : 'Nueva actualización'}</span>
+    <span class="note-saved"></span>
+    <button class="btn btn-primary sm" data-act="st-save" data-ctx="${ctx}" title="Guardar (⌘ + Enter)">${ICON.check} ${ed ? 'Guardar cambios' : 'Guardar'}</button>
+  </div>
+  <div class="mbody note-scroll">
+    <div class="note-page">
+      <div class="note-icon" style="--mc:${md ? md.c : 'var(--accent)'}">${md ? md.e : '📍'}</div>
+      <h1 class="note-title">${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]} <span>${dt.getFullYear()}</span></h1>
+      <div class="note-props">
+        <div class="np"><span class="np-k">🕓 Fecha</span><span class="np-v">${ed ? fmtWhen(at) : 'Hoy, a la hora en que pulses «Guardar»'}</span></div>
+        <div class="np"><span class="np-k">🙂 Cómo me siento</span><div class="np-v moods">${[1, 2, 3, 4, 5].map(v => `<button class="mood ${d.mood === v ? 'on' : ''}" style="--mc:${MOODS[v].c}" data-act="st-mood" data-ctx="${ctx}" data-v="${v}" title="${MOODS[v].l}"><span>${MOODS[v].e}</span><small>${MOODS[v].l}</small></button>`).join('')}</div></div>
+        <div class="np"><span class="np-k">💰 Ingresos al mes</span><input class="np-in" inputmode="decimal" autocomplete="off" data-bind="st-income" data-ctx="${ctx}" data-fk="note-income" value="${esc(d.income)}" placeholder="${last ? 'Vacío · último: ' + fmtMoney(last.income) : 'Vacío · p. ej. 2.500'}"></div>
+      </div>
+      <textarea class="note-body" data-bind="st-text" data-ctx="${ctx}" data-fk="note-text" placeholder="Escribe aquí cómo estás: qué ha cambiado, cuánto ganas, cómo te sientes, qué quieres conseguir…">${esc(d.text)}</textarea>
+      <p class="note-tip">Empieza una línea con <code>#</code> para un título, <code>-</code> para una lista o <code>[ ]</code> para una tarea.</p>
+    </div>
+  </div>`;
+}
+function noteGrow(ta) {
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = ta.scrollHeight + 'px';
+}
+// Mantiene el cursor a la vista mientras escribes al final de la nota
+function noteFollow(ta) {
+  const mb = $('#modal .note-scroll');
+  if (!ta || !mb || ta.selectionEnd < ta.value.length - 1) return;
+  const r = ta.getBoundingClientRect(), mr = mb.getBoundingClientRect();
+  if (r.bottom > mr.bottom - 48) mb.scrollTop += r.bottom - mr.bottom + 48;
+}
+function noteSavedLabel(busy) {
+  const el = $('#modal .note-saved'); if (!el || !modal || modal.type !== 'note') return;
+  const ed = modal.ctx === 'edit', d = ed ? ui.st.edit : ui.st.draft, n = wordCount(d && d.text);
+  const words = n ? `${n} ${n === 1 ? 'palabra' : 'palabras'}` : '';
+  el.textContent = ed ? words : busy ? 'Guardando…' : draftHas(d) ? `Borrador guardado${words ? ' · ' + words : ''}` : '';
+}
+let draftT = null;
+function writeDraft() {
+  clearTimeout(draftT); draftT = null;
+  const d = ui.st.draft;
+  try { if (draftHas(d)) localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...d, at: nowStamp() })); else localStorage.removeItem(DRAFT_KEY); } catch (e) { /* almacenamiento lleno o bloqueado */ }
+  noteSavedLabel();
+}
+function saveDraft() { noteSavedLabel(true); clearTimeout(draftT); draftT = setTimeout(writeDraft, 400); }
+function openNote(ctx, id, el) {
+  if (ctx === 'edit') {
+    const x = state.status.find(o => o.id === id); if (!x) return;
+    ui.st.editId = x.id; ui.st.edit = { text: x.text || '', mood: x.mood || null, income: x.income != null ? fmtMoney(x.income) : '' };
+  }
+  const oEl = el && el.closest ? el.closest('[data-origin]') : null;
+  openModal({ type: 'note', ctx, id: id || null, origin: oEl ? oEl.dataset.origin : null, orig: ctx === 'edit' ? JSON.stringify(ui.st.edit) : null }, oEl);
+  const ta = $('#modal .note-body');
+  if (ta) { ta.focus({ preventScroll: true }); const L = ta.value.length; ta.setSelectionRange(L, L); }
+}
+// Al cerrar la nota: una edición se guarda sola; una nueva se queda como borrador.
+function noteLeave(m) {
+  if (m.ctx === 'edit') {
+    const d = ui.st.edit, x = d && state.status.find(o => o.id === m.id);
+    ui.st.editId = null; ui.st.edit = null;
+    if (!x || JSON.stringify(d) === m.orig) return;
+    const raw = String(d.income || '').trim(), inc = raw ? parseIncome(raw) : null, text = (d.text || '').trim();
+    if (!text && !d.mood && inc == null) { toast('No se guardaron los cambios: la actualización quedaría vacía'); return; }
+    x.text = text; x.mood = d.mood || null; if (!raw || inc != null) x.income = inc; x.editedAt = nowStamp();
+    toast('Cambios guardados');
+    return;
+  }
+  writeDraft();
+  if (draftHas(ui.st.draft)) toast('📝 Borrador guardado: sigue en Estado cuando quieras');
 }
 function niceStep(raw) {
   const mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
@@ -1547,18 +1714,11 @@ function moodCard(i = 4) {
 }
 function statusItem(x, latest) {
   const md = x.mood && MOODS[x.mood];
-  if (ui.st.editId === x.id) {
-    return `<div class="st-item editing" style="--mc:${md ? md.c : 'var(--accent)'}"><div class="st-dot">${md ? md.e : '📍'}</div><div class="st-body">
-      <div class="st-meta"><b>${fmtWhenShort(x.at)}</b><span>editando</span></div>
-      ${statusForm('edit', ui.st.edit)}
-      <div class="st-foot"><button class="btn sm" data-act="st-cancel">Cancelar</button><button class="btn sm btn-primary" data-act="st-save" data-ctx="edit">Guardar cambios</button></div>
-    </div></div>`;
-  }
-  return `<div class="st-item ${ui.justAdded === x.id ? 'pop' : ''}" style="--mc:${md ? md.c : 'var(--border-2)'}">
+  return `<div class="st-item ${ui.justAdded === x.id ? 'pop' : ''}" style="--mc:${md ? md.c : 'var(--border-2)'}" data-origin="st-${x.id}">
     <div class="st-dot">${md ? md.e : '📍'}</div>
     <div class="st-body">
       <div class="st-meta"><b>${fmtWhenShort(x.at)}</b><span>${ago(x.at)}</span>${latest ? '<span class="st-now">Actual</span>' : ''}${x.editedAt ? '<span>· editado</span>' : ''}<span class="st-acts"><button class="task-del" data-act="st-edit" data-id="${x.id}" title="Editar">${ICON.edit}</button><button class="task-del" data-act="st-del" data-id="${x.id}" title="Eliminar">${ICON.trash}</button></span></div>
-      ${x.text ? `<div class="st-text-v">${esc(x.text)}</div>` : ''}
+      ${x.text ? `<div class="st-text-v rt">${richText(x.text)}</div>` : ''}
       <div class="st-chips">${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${x.income != null ? `<span class="st-chip">💰 ${fmtMoney(x.income)} al mes${incomeDelta(x)}</span>` : ''}</div>
     </div>
   </div>`;
@@ -1583,7 +1743,7 @@ function viewEstado() {
 function dayStatus(k) {
   const list = state.status.filter(x => x.at.slice(0, 10) === k).sort((a, b) => a.at.localeCompare(b.at));
   if (!list.length) return '';
-  return `<div class="sec-h"><h4>📍 Estado actualizado este día</h4></div><div class="st-day">${list.map(x => `<button class="st-day-i" data-act="st-open"><span>${x.mood ? MOODS[x.mood].e : '📍'}</span><span><b>${x.at.slice(11, 16)}</b> ${esc(trunc(x.text || 'Sin texto', 160))}${x.income != null ? ` · 💰 ${fmtMoney(x.income)} al mes` : ''}</span></button>`).join('')}</div>`;
+  return `<div class="sec-h"><h4>📍 Estado actualizado este día</h4></div><div class="st-day">${list.map(x => `<button class="st-day-i" data-act="st-open"><span>${x.mood ? MOODS[x.mood].e : '📍'}</span><span><b>${x.at.slice(11, 16)}</b> ${esc(trunc(plainText(x.text) || 'Sin texto', 160))}${x.income != null ? ` · 💰 ${fmtMoney(x.income)} al mes` : ''}</span></button>`).join('')}</div>`;
 }
 
 /* ================= vista: HOY ================= */
@@ -2035,6 +2195,7 @@ function pathModal() {
 }
 function renderModal() {
   const box = $('#modal');
+  if (modal.type === 'note') { box.className = 'modal note-modal'; box.style.removeProperty('--gc'); box.innerHTML = noteModal(); noteGrow($('#modal .note-body')); noteSavedLabel(); return; }
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
   if (modal.type === 'path') { box.className = 'modal path-modal'; box.style.removeProperty('--gc'); box.innerHTML = pathModal(); return; }
   if (modal.type === 'day') {
@@ -2068,6 +2229,7 @@ function openModal(next, originEl) {
   ov.getAnimations().forEach(a => a.cancel());
   box.getAnimations().forEach(a => a.cancel());
   hideTip();
+  const oRect = originEl && inView(originEl) ? originEl.getBoundingClientRect() : null;
   modal = next; ui.emojiOpen = false; ui.msDraft = '';
   ov.classList.add('open'); ov.classList.remove('closing');
   render();
@@ -2077,10 +2239,10 @@ function openModal(next, originEl) {
   }
   ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
   const to = box.getBoundingClientRect();
-  if (originEl && inView(originEl)) {
+  if (oRect) {
     box.animate([
-      { transform: flipFrom(originEl.getBoundingClientRect(), to), opacity: .55, borderRadius: '40px' },
-      { transform: 'none', opacity: 1, borderRadius: '26px' },
+      { transform: flipFrom(oRect, to), opacity: .55, borderRadius: '40px' },
+      { transform: 'none', opacity: 1, borderRadius: getComputedStyle(box).borderRadius },
     ], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
     for (const ch of box.children) ch.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
   } else {
@@ -2092,6 +2254,7 @@ function closeModal(instant) {
   const m = modal;
   discardEmptyNewGoal();
   if (m.type === 'day') tidy(m.day);
+  if (m.type === 'note') noteLeave(m);
   modal = null; ui.emojiOpen = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   commit();
@@ -2428,7 +2591,8 @@ document.addEventListener('touchstart', e => {
   let sheet = false;
   if (where === 'day' || where === 'sheet') {
     const mb = $('#modal .mbody');
-    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || !!(mb && mb.contains(tg) && mb.scrollTop <= 0));
+    // la nota a pantalla completa solo se baja arrastrando su barra de arriba (así no se cierra sin querer al escribir)
+    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || (modal.type !== 'note' && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
   }
   if (!where && !pull) return;
   Object.assign(G, { mode: 'pending', where, pull, sheet, x0: t.clientX, y0: t.clientY, t0: performance.now(), dx: 0, dy: 0 });
@@ -3059,35 +3223,40 @@ const act = {
   },
   'st-mood'(el) {
     const d = el.dataset.ctx === 'edit' ? ui.st.edit : ui.st.draft; if (!d) return;
-    const v = +el.dataset.v; d.mood = d.mood === v ? null : v; render();
+    const v = +el.dataset.v; d.mood = d.mood === v ? null : v; buzz(8);
+    if (el.dataset.ctx !== 'edit') saveDraft();
+    render();
+    const ic = $('#modal .note-icon'); if (ic) ic.animate([{ transform: 'scale(.6) rotate(-12deg)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.5)' });
+  },
+  'st-write'(el) { openNote('new', null, el); },
+  async 'st-discard'() {
+    if (!await confirmBox('¿Descartar el borrador?', 'Se borrará lo que has escrito y no se guardará.', 'Descartar')) return;
+    ui.st.draft = emptyDraft(); writeDraft(); commit();
   },
   'st-save'(el) {
     const ctx = el.dataset.ctx, d = ctx === 'edit' ? ui.st.edit : ui.st.draft; if (!d) return;
     const text = (d.text || '').trim(), raw = String(d.income || '').trim(), income = raw ? parseIncome(raw) : null;
-    const shake = sel => { const i = $(`#main [data-fk="${sel}"]`); if (i) { i.focus(); i.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); } };
-    if (raw && income == null) { shake(`st-income-${ctx}`); toast('Escribe solo la cantidad, por ejemplo 2500 o 2.500'); return; }
-    if (!text && !d.mood && income == null) { shake(`st-text-${ctx}`); return; }
+    const shake = sel => { const i = $(`#modal [data-fk="${sel}"]`) || $('#main .st-page'); if (i) { i.focus(); i.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); } };
+    if (raw && income == null) { shake('note-income'); toast('Escribe solo la cantidad, por ejemplo 2500 o 2.500'); return; }
+    if (!text && !d.mood && income == null) { shake('note-text'); toast('Escribe algo antes de guardar'); return; }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if (ctx === 'edit') {
       const x = state.status.find(o => o.id === ui.st.editId);
       if (x) { x.text = text; x.mood = d.mood || null; x.income = income; x.editedAt = nowStamp(); }
       ui.st.editId = null; ui.st.edit = null;
+      if (modal && modal.type === 'note') closeModal();
       toast('Actualización guardada'); commit(); return;
     }
     const x = { id: uid(), at: nowStamp(), text, mood: d.mood || null, income };
     state.status.push(x);
-    ui.st.draft = { text: '', mood: null, income: '' }; ui.justAdded = x.id;
+    ui.st.draft = emptyDraft(); writeDraft(); ui.justAdded = x.id;
+    if (modal && modal.type === 'note') closeModal();
     commit();
     const hero = $('#main .st-hero');
     if (hero) { hero.animate([{ transform: 'scale(.95)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1.3)' }); burst(hero, CONF.party, 28); }
     toast(`📍 Estado actualizado · ${fmtShort(todayKey())}`);
   },
-  'st-edit'(el) {
-    const x = state.status.find(o => o.id === el.dataset.id); if (!x) return;
-    ui.st.editId = x.id; ui.st.edit = { text: x.text, mood: x.mood, income: x.income != null ? fmtMoney(x.income) : '' };
-    render();
-    const t = $('#main [data-fk="st-text-edit"]'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
-  },
+  'st-edit'(el) { openNote('edit', el.dataset.id, el); },
   'st-cancel'() { ui.st.editId = null; ui.st.edit = null; render(); },
   async 'st-del'(el) {
     const x = state.status.find(o => o.id === el.dataset.id); if (!x) return;
@@ -3097,10 +3266,7 @@ const act = {
     if (ui.st.editId === x.id) { ui.st.editId = null; ui.st.edit = null; }
     commit();
   },
-  'st-go'() {
-    setView('estado');
-    setTimeout(() => { const t = $('#main [data-fk="st-text-new"]'); if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 120);
-  },
+  'st-go'(el) { openNote('new', null, el); },
   'st-open'() { closeModal(true); setView('estado'); },
   carry() {
     const k = todayKey(), d = ensureDay(k); let n = 0;
@@ -3123,6 +3289,10 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) {
     if (phoneMonthTap(e.target)) return;
+    if (e.target.classList && (e.target.classList.contains('note-page') || e.target.classList.contains('note-scroll'))) {
+      const ta = $('#modal .note-body'); if (ta) { ta.focus(); const L = ta.value.length; ta.setSelectionRange(L, L); noteFollow(ta); }
+      return;
+    }
     if (e.target.id === 'overlay') { closeOrBack(); return; }
     if (ui.emojiOpen && !e.target.closest('.emoji-pop')) { ui.emojiOpen = false; render(); }
     return;
@@ -3154,6 +3324,8 @@ document.addEventListener('input', e => {
     case 'st-text': case 'st-income': {
       const d = el.dataset.ctx === 'edit' ? ui.st.edit : ui.st.draft;
       if (d) d[b === 'st-text' ? 'text' : 'income'] = el.value;
+      if (el.dataset.ctx !== 'edit') saveDraft(); else noteSavedLabel();
+      if (b === 'st-text' && el.classList.contains('note-body')) { noteGrow(el); noteFollow(el); }
       break;
     }
     case 'ms-text': { const g = cur(), m = g && g.milestones.find(x => x.id === el.dataset.id); if (m) { m.text = el.textContent; save(); } break; }
@@ -3182,6 +3354,9 @@ document.addEventListener('focusout', e => {
 document.addEventListener('keydown', e => {
   const el = e.target, b = el.dataset && el.dataset.bind;
   if (confirmResolve) { if (e.key === 'Escape') confirmResolve(false); else if (e.key === 'Enter') confirmResolve(true); return; }
+  if (e.key === 'Enter' && !e.isComposing && b === 'st-income' && el.closest('#modal') && !(e.metaKey || e.ctrlKey)) {
+    e.preventDefault(); const ta = $('#modal .note-body'); if (ta) { ta.focus(); const L = ta.value.length; ta.setSelectionRange(L, L); } return;
+  }
   if (e.key === 'Enter' && !e.isComposing && ((b === 'st-text' && (e.metaKey || e.ctrlKey)) || (b === 'st-income' && !e.shiftKey))) {
     e.preventDefault(); act['st-save']({ dataset: { ctx: el.dataset.ctx } }); return;
   }
