@@ -1,7 +1,7 @@
 // Rumbo: guarda la web en el dispositivo para que abra al momento y funcione sin conexión.
 // Siempre intenta traer la versión más nueva; si no hay red (o tarda), usa la copia guardada.
 // Las llamadas a Supabase (tus datos) no pasan por aquí: van siempre directas a la red.
-const CACHE = 'rumbo-v3';
+const CACHE = 'rumbo-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
