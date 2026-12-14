@@ -896,6 +896,65 @@ button.rm-goal:hover{background:var(--panel-2)}
 .st-page-go{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--accent-2);font-weight:650}
 .st-page-go svg{width:14px;height:14px}
 .st-page-go i{font-style:normal}
+/* etapas: nombre y notas ligadas */
+.st-name{font-size:21px;font-weight:780;letter-spacing:-.02em;line-height:1.25;margin:-4px 0 12px;word-break:break-word}
+.st-name.sm{font-size:15px;margin:3px 0 1px}
+.st-lk{cursor:pointer;color:var(--text);transition:border-color .2s,background .2s}
+.st-lk:hover{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.st-page-tx b{font-weight:760;color:var(--text)}
+.st-notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.st-nchip{display:inline-flex;align-items:center;gap:5px;max-width:230px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--panel);border:1px solid var(--border);color:var(--text);transition:border-color .2s,color .2s}
+.st-nchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-nchip:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--border))}
+.st-nchip.add{border-style:dashed;color:var(--muted);background:none}
+.st-nchip.add svg{width:12px;height:12px}
+.st-nchip.add:hover{color:var(--text)}
+/* notas */
+.nt-bar{display:flex;align-items:center;gap:12px;margin-bottom:18px;min-width:0}
+.nt-search{display:flex;align-items:center;gap:9px;flex:0 0 280px;height:40px;padding:0 13px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.nt-search:focus-within{border-color:rgba(139,92,246,.7);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.nt-search svg{width:16px;height:16px;flex:none}
+.nt-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:14px}
+.nt-search input::placeholder{color:var(--faint)}
+.nt-filters{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.nt-filters::-webkit-scrollbar{display:none}
+.nt-f{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:620;color:var(--muted);background:var(--panel);border:1px solid var(--border);white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.nt-f small{font-size:11.5px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
+.nt-f em{font-style:normal;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:99px;background:var(--grad);color:#fff}
+.nt-f:hover{color:var(--text);border-color:var(--border-2)}
+.nt-f.on{color:var(--text);background:color-mix(in srgb,var(--accent) 16%,var(--panel));border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.nt-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:18px 18px 14px;text-align:left;border-radius:18px;background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1.4),border-color .2s,box-shadow .25s}
+.nt-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--mc);opacity:.85}
+.nt-card:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:var(--sh)}
+.nt-card.pop,.nt-row.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.35) backwards}
+.nt-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:740;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.nt-t.untitled{color:var(--faint)}
+.nt-pin{font-style:normal;font-size:12px;margin-right:5px}
+.nt-x{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.55;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.nt-ft{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--faint)}
+.nt-stage{min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 9px;border-radius:999px;font-weight:620;color:var(--text);background:color-mix(in srgb,var(--mc) 18%,transparent)}
+.nt-stage.none{color:var(--faint);background:var(--empty)}
+.nt-when{margin-left:auto;white-space:nowrap}
+.nt-none{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 20px;border-radius:18px;border:1.5px dashed var(--border-2);color:var(--muted);font-size:14px;text-align:center}
+.view.entering .nt-card,.view.entering .nt-bar{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+.nt-list{display:flex;flex-direction:column;gap:6px}
+.nt-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 13px 10px 10px;border-radius:14px;background:var(--empty);border:1px solid var(--border);transition:background .2s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.nt-row:hover{background:var(--panel-2);transform:translateX(3px)}
+.nt-row>span:first-child{font-size:17px;text-align:center}
+.nt-row b{display:block;font-size:14px;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-row b.untitled{color:var(--faint)}
+.nt-row small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-row em{font-style:normal;font-size:11.5px;color:var(--faint);white-space:nowrap}
+.nt-more{display:block;margin:9px 0 0 4px}
+/* editor de una nota (reutiliza la nota a pantalla completa) */
+.note-title-in{display:block;width:100%;padding:0;margin:0;border:0;outline:0;background:none;resize:none;overflow:hidden;color:var(--text);font:inherit;font-size:40px;font-weight:820;letter-spacing:-.032em;line-height:1.15}
+.note-title-in::placeholder{color:var(--faint)}
+.np-sel{appearance:none;-webkit-appearance:none;max-width:100%;margin-left:-9px;padding:8px 32px 8px 9px;border:0;border-radius:9px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c95ab' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:var(--text);font:inherit;font-size:15px;cursor:pointer;outline:none;text-overflow:ellipsis;transition:background-color .15s}
+.np-sel:hover,.np-sel:focus{background-color:var(--panel-2)}
+.np-sel option{background:var(--solid);color:var(--text)}
+.nt-pin-btn{font-size:16px;filter:grayscale(1);opacity:.5;transition:filter .2s,opacity .2s}
+.nt-pin-btn.on{filter:none;opacity:1}
 /* texto con formato sencillo: # título, - lista, [ ] tarea, **negrita** */
 .rt{white-space:normal}
 .rt-h{font-size:1.18em;font-weight:760;letter-spacing:-.01em;margin:10px 0 3px}
@@ -1180,6 +1239,20 @@ button.rm-goal:hover{background:var(--panel-2)}
   .note-page{padding:26px 20px 45vh}
   .note-icon{font-size:40px;width:62px;height:62px;border-radius:18px;margin-bottom:14px}
   .note-title{font-size:28px}
+  .note-title-in{font-size:28px}
+  .note-bar .icon-btn{flex:none}
+  .nt-bar{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}
+  .nt-search{flex:none;height:44px}
+  .nt-search input{font-size:16px}
+  .nt-filters{margin:0 -14px;padding:2px 14px}
+  .nt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nt-card{min-height:150px;padding:15px 14px 12px;border-radius:16px;gap:6px}
+  .nt-t{font-size:15px}
+  .nt-x{font-size:13px;-webkit-line-clamp:6}
+  .nt-ft{flex-direction:column;align-items:flex-start;gap:6px}
+  .nt-stage{max-width:100%}
+  .nt-when{margin-left:0}
+  .st-name{font-size:19px}
   .note-props{margin-top:16px}
   .np{grid-template-columns:1fr;gap:5px;min-height:0;padding:8px 0}
   .np-k{font-size:12.5px}
@@ -1238,7 +1311,8 @@ button.rm-goal:hover{background:var(--panel-2)}
       <button data-act="nav" data-view="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Hoy<kbd>⌘1</kbd></button>
       <button data-act="nav" data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg>Calendario<kbd>⌘2</kbd></button>
       <button data-act="nav" data-view="metas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Metas<kbd>⌘3</kbd></button>
-      <button data-act="nav" data-view="estado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0114 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>Estado<kbd>⌘4</kbd></button>
+      <button data-act="nav" data-view="estado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0114 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>Etapas<kbd>⌘4</kbd></button>
+      <button data-act="nav" data-view="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8.5l4.5 4.5V20a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 20V4.5A1.5 1.5 0 016.5 3z"/><path d="M14.5 3v5h5M8.5 13h7M8.5 17h4.5"/></svg>Notas<kbd>⌘5</kbd></button>
       <button class="nav-acct" data-act="account" id="acctNav"></button>
     </nav>
     <div class="side-foot">
@@ -1348,7 +1422,7 @@ const ICON = {
 
 /* ================= datos ================= */
 let migrated = false;
-const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], repeats: [], settings: { since: todayKey(), freeSundays: true, weekMode: 'h', theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
+const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], repeats: [], notes: [], settings: { since: todayKey(), freeSundays: true, weekMode: 'h', theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
 function load() {
   let raw = null;
   if (typeof window.__RUMBO_DATA__ === 'string') raw = window.__RUMBO_DATA__;
@@ -1361,6 +1435,7 @@ function parseState(raw) {
   try {
     const d = JSON.parse(raw);
     if (!d || typeof d !== 'object') return base;
+    const okAt = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v);
     const st = {
       ...base, ...d, version: 2, savedAt: typeof d.savedAt === 'number' && isFinite(d.savedAt) ? d.savedAt : 0,
       settings: { ...base.settings, ...(d.settings || {}) },
@@ -1368,11 +1443,17 @@ function parseState(raw) {
       goals: Array.isArray(d.goals) ? d.goals : [],
       // horario: bloques que se repiten (cada día, de lunes a viernes o cada semana)
       repeats: Array.isArray(d.repeats) ? d.repeats.filter(r => r && typeof r.id === 'string' && Number.isFinite(r.s) && Number.isFinite(r.e) && r.e > r.s && ['daily', 'weekdays', 'weekly'].includes(r.rep) && /^\d{4}-\d{2}-\d{2}$/.test(r.from || '')).map(r => ({ ...r, skip: Array.isArray(r.skip) ? r.skip : [] })) : [],
-      // estado actual: actualizaciones fechadas que escribes cuando quieres
+      // notas: sueltas o ligadas a una etapa (stage = id de la etapa)
+      notes: Array.isArray(d.notes) ? d.notes.filter(n => n && typeof n.id === 'string').map(n => {
+        const at = okAt(n.at) ? n.at.slice(0, 16) : new Date().toISOString().slice(0, 16);
+        return { id: n.id, title: typeof n.title === 'string' ? n.title : '', text: typeof n.text === 'string' ? n.text : '', stage: typeof n.stage === 'string' && n.stage ? n.stage : null, pin: !!n.pin, at, upd: okAt(n.upd) ? n.upd.slice(0, 16) : at };
+      }) : [],
+      // etapas: dónde estabas en cada momento (antes «estado actual»), con fecha y nombre opcional
       status: Array.isArray(d.status) ? d.status.filter(x => x && typeof x.at === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(x.at)).map(x => ({
         id: x.id || uid(), at: x.at.slice(0, 16), text: typeof x.text === 'string' ? x.text : '',
         mood: [1, 2, 3, 4, 5].includes(x.mood) ? x.mood : null,
         income: typeof x.income === 'number' && isFinite(x.income) ? x.income : null,
+        ...(typeof x.title === 'string' && x.title.trim() ? { title: x.title.trim() } : {}),
         ...(typeof x.editedAt === 'string' ? { editedAt: x.editedAt } : {}),
       })) : [],
     };
@@ -1390,6 +1471,11 @@ function parseState(raw) {
     else if (monthRange(pth.from, pth.to).length > 24) st.settings.path = { from: pth.from, to: addMonths(pth.from, 23) };
     if (d.version !== 2 || !d.settings || !d.settings.path) migrated = true;
     for (const v of Object.values(st.days)) if (v && v.events && !Array.isArray(v.events)) delete v.events;
+    const sids = new Set(st.status.map(x => x.id));
+    for (const n of st.notes) if (n.stage && !sids.has(n.stage)) n.stage = null;
+    // horario: el morado de antes era el color por defecto; ahora el color sale solo (meta, morado o rosa)
+    for (const v of Object.values(st.days)) for (const x of (v && v.events) || []) if (x.c === COLORS[0]) delete x.c;
+    for (const r of st.repeats) if (r.c === COLORS[0]) delete r.c;
     // desde cuándo usas Rumbo: los días anteriores salen en gris y no cuentan
     const okD = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
     let since = okD(d.settings && d.settings.since) ? d.settings.since : todayKey();
@@ -1574,21 +1660,22 @@ function planMonths(g, withPast) {
 const T0 = new Date();
 // Borrador del estado: se guarda solo en este dispositivo mientras escribes (no se sincroniza).
 const DRAFT_KEY = 'rumbo-borrador-estado';
-const emptyDraft = () => ({ text: '', mood: null, income: '' });
+const emptyDraft = () => ({ title: '', text: '', mood: null, income: '' });
 function loadDraft() {
   try {
     const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    if (d && typeof d === 'object') return { text: String(d.text || ''), mood: [1, 2, 3, 4, 5].includes(d.mood) ? d.mood : null, income: String(d.income || '') };
+    if (d && typeof d === 'object') return { title: String(d.title || ''), text: String(d.text || ''), mood: [1, 2, 3, 4, 5].includes(d.mood) ? d.mood : null, income: String(d.income || '') };
   } catch (e) { /* sin borrador */ }
   return emptyDraft();
 }
 const ui = {
-  view: ['hoy', 'cal', 'metas', 'estado'].includes(state.settings.view) ? state.settings.view : 'hoy',
+  view: ['hoy', 'cal', 'metas', 'estado', 'notas'].includes(state.settings.view) ? state.settings.view : 'hoy',
   cal: { level: LEVELS.includes(state.settings.calLevel) ? state.settings.calLevel : 'month', span: state.settings.calSpan === 'year' ? 'year' : 'path', y: T0.getFullYear(), m: T0.getMonth(), week: mondayOf(todayKey()) },
   goalMonth: nowMk(),
   goalFilter: 'active',
   auth: { mode: NATIVE ? 'up' : 'in', email: '', pass: '', err: '', info: '', busy: false },
   st: { draft: loadDraft(), editId: null, edit: null },
+  nt: { f: 'all', q: '' },
   draft: {}, draftGoal: {}, msDraft: '',
   justAdded: null, justToggled: null, justRated: null,
   emojiOpen: false,
@@ -1751,31 +1838,32 @@ function incomeDelta(x) {
   if (!prev) return '';
   const d = x.income - prev.income;
   if (!d) return ' <b class="dlt">= igual</b>';
-  return ` <b class="dlt ${d > 0 ? 'up' : 'down'}" title="Respecto a la actualización anterior">${d > 0 ? '↑ +' : '↓ −'}${fmtMoney(Math.abs(d))}</b>`;
+  return ` <b class="dlt ${d > 0 ? 'up' : 'down'}" title="Respecto a la etapa anterior">${d > 0 ? '↑ +' : '↓ −'}${fmtMoney(Math.abs(d))}</b>`;
 }
 function statusHero(i = 0, compact = false) {
   const x = statusSorted()[0];
-  if (!x) return `<div class="card st-hero empty-st" style="--i:${i}"><div class="st-pin">📍</div><h3>Aún no has escrito tu estado</h3><p class="muted">Cuéntate cómo estás ahora mismo: cuánto ganas, cómo te sientes, en qué punto estás. Cuando cambie algo, lo actualizas y queda guardado con su fecha.</p>${compact ? '<button class="btn btn-primary sm" data-act="st-go">✍️ Escribir mi estado</button>' : ''}</div>`;
-  const md = x.mood && MOODS[x.mood], n = daysBetween(x.at.slice(0, 10), todayKey());
+  if (!x) return `<div class="card st-hero empty-st" style="--i:${i}"><div class="st-pin">📍</div><h3>Aún no has empezado ninguna etapa</h3><p class="muted">Cuéntate en qué punto estás ahora mismo: qué haces, cuánto ganas, cómo te sientes. Cuando algo cambie, empiezas una etapa nueva y la anterior queda guardada con sus fechas.</p>${compact ? '<button class="btn btn-primary sm" data-act="st-go">✍️ Empezar mi primera etapa</button>' : ''}</div>`;
+  const md = x.mood && MOODS[x.mood], n = daysBetween(x.at.slice(0, 10), todayKey()), nn = notesOf(x.id).length;
   return `<div class="card st-hero" style="--i:${i};--mc:${md ? md.c : 'var(--accent)'}">
-    <div class="st-hero-top"><span class="st-pill">📍 Estado actual</span><span class="st-when ${n > 30 ? 'old' : ''}">Actualizado el ${fmtWhen(x.at)} · ${ago(x.at)}${n > 30 && compact ? ' · ¿lo actualizas?' : ''}</span></div>
+    <div class="st-hero-top"><span class="st-pill">📍 Etapa actual</span><span class="st-when ${n > 30 ? 'old' : ''}">Desde el ${fmtWhen(x.at)} · ${ago(x.at)}${n > 30 && compact ? ' · ¿empiezas otra?' : ''}</span></div>
+    ${x.title ? `<h3 class="st-name">${esc(x.title)}</h3>` : ''}
     <div class="st-hero-main">
       ${md ? `<div class="st-mood-big" title="${md.l}">${md.e}</div>` : ''}
       <div class="st-hero-text ${compact ? 'clamp' : 'rt'}">${x.text ? (compact ? esc(plainText(x.text)) : richText(x.text)) : '<span class="muted">Sin texto</span>'}</div>
     </div>
-    <div class="st-chips">${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${x.income != null ? `<span class="st-chip">💰 ${fmtMoney(x.income)} al mes${incomeDelta(x)}</span>` : ''}${compact ? '<button class="btn sm" style="margin-left:auto" data-act="st-go">✍️ Actualizar</button>' : ''}</div>
+    <div class="st-chips">${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${x.income != null ? `<span class="st-chip">💰 ${fmtMoney(x.income)} al mes${incomeDelta(x)}</span>` : ''}${compact && nn ? `<button class="st-chip st-lk" data-act="nt-goto" data-stage="${x.id}">🗒️ ${plural(nn, 'nota', 'notas')}</button>` : ''}${compact ? '<button class="btn sm" style="margin-left:auto" data-act="st-go">✍️ Nueva etapa</button>' : ''}</div>
   </div>`;
 }
-const draftHas = d => !!(d && ((d.text || '').trim() || d.mood || String(d.income || '').trim()));
+const draftHas = d => !!(d && ((d.title || '').trim() || (d.text || '').trim() || d.mood || String(d.income || '').trim()));
 function statusComposer(i = 2) {
-  const d = ui.st.draft, has = draftHas(d), md = d.mood && MOODS[d.mood], txt = (d.text || '').trim();
+  const d = ui.st.draft, has = draftHas(d), md = d.mood && MOODS[d.mood], txt = (d.text || '').trim(), tt = (d.title || '').trim();
   return `<div class="card st-compose" style="--i:${i}">
-    <div class="card-head"><div><h3>✍️ Actualizar mi estado</h3><span class="muted">Se guardará con la fecha de ahora: ${fmtWhen(nowStamp())}</span></div></div>
+    <div class="card-head"><div><h3>✍️ Nueva etapa</h3><span class="muted">Empezará con la fecha de ahora: ${fmtWhen(nowStamp())}</span></div></div>
     <button class="st-page ${has ? 'has' : ''}" data-act="st-write" data-origin="st-page">
-      <span class="st-page-tx">${txt ? esc(trunc(plainText(txt), 400)) : '<span class="ph">¿Cómo estás ahora? ¿Cuánto estás ganando? ¿Cómo te sientes? Toca aquí y escribe a pantalla completa…</span>'}</span>
+      <span class="st-page-tx">${tt ? `<b>${esc(tt)}</b>${txt ? '\n' : ''}` : ''}${txt ? esc(trunc(plainText(txt), 400)) : tt ? '' : '<span class="ph">¿En qué punto estás? ¿Qué ha cambiado? ¿Cuánto ganas y cómo te sientes? Toca aquí y escribe a pantalla completa…</span>'}</span>
       <span class="st-page-ft">${has ? `<span class="st-page-meta"><b>📝 Borrador</b>${md ? ` · ${md.e} ${md.l}` : ''}${String(d.income || '').trim() ? ` · 💰 ${esc(d.income)}` : ''}</span>` : ''}<span class="st-page-go">${ICON.expand}${has ? 'Seguir<i> escribiendo</i>' : 'Escribir'}</span></span>
     </button>
-    ${has ? `<div class="st-foot"><button class="btn sm" data-act="st-discard">Descartar</button><button class="btn btn-primary" data-act="st-save" data-ctx="new">${ICON.check} Guardar estado</button></div>` : ''}
+    ${has ? `<div class="st-foot"><button class="btn sm" data-act="st-discard">Descartar</button><button class="btn btn-primary" data-act="st-save" data-ctx="new">${ICON.check} Guardar etapa</button></div>` : ''}
   </div>`;
 }
 // Texto con formato sencillo, como en Notion: «# » título, «- » lista, «[ ] »/«[x] » tarea, **negrita**.
@@ -1804,20 +1892,20 @@ function noteModal() {
   return `
   <div class="mhead note-bar">
     <button class="icon-btn ghost" data-act="close" title="${ed ? 'Cerrar (los cambios se guardan)' : 'Cerrar (el borrador se queda guardado)'} · Esc">${ICON.x}</button>
-    <span class="note-crumb">📍 Estado<i>/</i>${ed ? 'Editar actualización' : 'Nueva actualización'}</span>
+    <span class="note-crumb">📍 Etapas<i>/</i>${ed ? 'Editar etapa' : 'Nueva etapa'}</span>
     <span class="note-saved"></span>
     <button class="btn btn-primary sm" data-act="st-save" data-ctx="${ctx}" title="Guardar (⌘ + Enter)">${ICON.check} ${ed ? 'Guardar cambios' : 'Guardar'}</button>
   </div>
   <div class="mbody note-scroll">
     <div class="note-page">
       <div class="note-icon" style="--mc:${md ? md.c : 'var(--accent)'}">${md ? md.e : '📍'}</div>
-      <h1 class="note-title">${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]} <span>${dt.getFullYear()}</span></h1>
+      <textarea class="note-title-in" rows="1" data-bind="st-title" data-ctx="${ctx}" data-fk="note-title" placeholder="Ponle nombre a esta etapa" maxlength="120">${esc(d.title || '')}</textarea>
       <div class="note-props">
-        <div class="np"><span class="np-k">🕓 Fecha</span><span class="np-v">${ed ? fmtWhen(at) : 'Hoy, a la hora en que pulses «Guardar»'}</span></div>
+        <div class="np"><span class="np-k">🕓 Empieza</span><span class="np-v">${ed ? fmtWhen(at) : `Hoy, ${dt.getDate()} de ${MONTHS[dt.getMonth()]}, al pulsar «Guardar»`}</span></div>
         <div class="np"><span class="np-k">🙂 Cómo me siento</span><div class="np-v moods">${[1, 2, 3, 4, 5].map(v => `<button class="mood ${d.mood === v ? 'on' : ''}" style="--mc:${MOODS[v].c}" data-act="st-mood" data-ctx="${ctx}" data-v="${v}" title="${MOODS[v].l}"><span>${MOODS[v].e}</span><small>${MOODS[v].l}</small></button>`).join('')}</div></div>
         <div class="np"><span class="np-k">💰 Ingresos al mes</span><input class="np-in" inputmode="decimal" autocomplete="off" data-bind="st-income" data-ctx="${ctx}" data-fk="note-income" value="${esc(d.income)}" placeholder="${last ? 'Vacío · último: ' + fmtMoney(last.income) : 'Vacío · p. ej. 2.500'}"></div>
       </div>
-      <textarea class="note-body" data-bind="st-text" data-ctx="${ctx}" data-fk="note-text" placeholder="Escribe aquí cómo estás: qué ha cambiado, cuánto ganas, cómo te sientes, qué quieres conseguir…">${esc(d.text)}</textarea>
+      <textarea class="note-body" data-bind="st-text" data-ctx="${ctx}" data-fk="note-text" placeholder="Escribe aquí en qué punto estás: qué ha cambiado, qué haces, cuánto ganas, cómo te sientes…">${esc(d.text)}</textarea>
       <p class="note-tip">Empieza una línea con <code>#</code> para un título, <code>-</code> para una lista o <code>[ ]</code> para una tarea.</p>
     </div>
   </div>`;
@@ -1851,7 +1939,7 @@ function saveDraft() { noteSavedLabel(true); clearTimeout(draftT); draftT = setT
 function openNote(ctx, id, el) {
   if (ctx === 'edit') {
     const x = state.status.find(o => o.id === id); if (!x) return;
-    ui.st.editId = x.id; ui.st.edit = { text: x.text || '', mood: x.mood || null, income: x.income != null ? fmtMoney(x.income) : '' };
+    ui.st.editId = x.id; ui.st.edit = { title: x.title || '', text: x.text || '', mood: x.mood || null, income: x.income != null ? fmtMoney(x.income) : '' };
   }
   const oEl = el && el.closest ? el.closest('[data-origin]') : null;
   openModal({ type: 'note', ctx, id: id || null, origin: oEl ? oEl.dataset.origin : null, orig: ctx === 'edit' ? JSON.stringify(ui.st.edit) : null }, oEl);
@@ -1864,14 +1952,15 @@ function noteLeave(m) {
     const d = ui.st.edit, x = d && state.status.find(o => o.id === m.id);
     ui.st.editId = null; ui.st.edit = null;
     if (!x || JSON.stringify(d) === m.orig) return;
-    const raw = String(d.income || '').trim(), inc = raw ? parseIncome(raw) : null, text = (d.text || '').trim();
-    if (!text && !d.mood && inc == null) { toast('No se guardaron los cambios: la actualización quedaría vacía'); return; }
+    const raw = String(d.income || '').trim(), inc = raw ? parseIncome(raw) : null, text = (d.text || '').trim(), title = (d.title || '').trim();
+    if (!text && !title && !d.mood && inc == null) { toast('No se guardaron los cambios: la etapa quedaría vacía'); return; }
+    if (title) x.title = title; else delete x.title;
     x.text = text; x.mood = d.mood || null; if (!raw || inc != null) x.income = inc; x.editedAt = nowStamp();
     toast('Cambios guardados');
     return;
   }
   writeDraft();
-  if (draftHas(ui.st.draft)) toast('📝 Borrador guardado: sigue en Estado cuando quieras');
+  if (draftHas(ui.st.draft)) toast('📝 Borrador guardado: sigue en Etapas cuando quieras');
 }
 function niceStep(raw) {
   const mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
@@ -1881,7 +1970,7 @@ function niceStep(raw) {
 function incomeChart(i = 3) {
   const pts = state.status.filter(x => x.income != null).sort((a, b) => a.at.localeCompare(b.at));
   incPts = [];
-  if (!pts.length) return `<div class="card" style="--i:${i}"><div class="card-head"><h3>💰 Ingresos al mes</h3></div><p class="hint" style="margin:0">Cuando pongas cuánto ganas en una actualización, aquí verás cómo evoluciona.</p></div>`;
+  if (!pts.length) return `<div class="card" style="--i:${i}"><div class="card-head"><h3>💰 Ingresos al mes</h3></div><p class="hint" style="margin:0">Cuando pongas cuánto ganas en una etapa, aquí verás cómo evoluciona.</p></div>`;
   const first = pts[0], last = pts[pts.length - 1], d = last.income - first.income;
   const head = `<div class="card-head"><div><h3>💰 Ingresos al mes</h3><span class="muted">${pts.length > 1 ? `${plural(pts.length, 'dato', 'datos')} desde el ${fmtShort(first.at.slice(0, 10))}` : 'tu primer dato'}</span></div></div>
     <div class="inc-hero"><b>${fmtMoney(last.income)}</b><span>al mes · ${ago(last.at)}</span>${pts.length > 1 && d ? `<span class="dlt ${d > 0 ? 'up' : 'down'}">${d > 0 ? '↑ +' : '↓ −'}${fmtMoney(Math.abs(d))} desde el ${fmtShort(first.at.slice(0, 10))}</span>` : ''}</div>`;
@@ -1905,7 +1994,7 @@ function moodCard(i = 4) {
   const ms = state.status.filter(x => x.mood).sort((a, b) => a.at.localeCompare(b.at)).slice(-14);
   if (!ms.length) return '';
   const am = MOODS[Math.round(ms.reduce((a, x) => a + x.mood, 0) / ms.length)];
-  return `<div class="card" style="--i:${i}"><div class="card-head"><div><h3>Cómo te has sentido</h3><span class="muted">${ms.length > 1 ? `Media de tus últimas ${ms.length} actualizaciones: ${am.e} ${am.l}` : 'Tu primera valoración'}</span></div></div>
+  return `<div class="card" style="--i:${i}"><div class="card-head"><div><h3>Cómo te has sentido</h3><span class="muted">${ms.length > 1 ? `Media de tus últimas ${ms.length} etapas: ${am.e} ${am.l}` : 'Tu primera valoración'}</span></div></div>
     <div class="mood-strip">${ms.map(x => `<span class="ms-i" style="--mc:${MOODS[x.mood].c}" title="${fmtWhenShort(x.at)} · ${MOODS[x.mood].l}"><b>${MOODS[x.mood].e}</b><small>${fmtShort(x.at.slice(0, 10))}</small></span>`).join('')}</div></div>`;
 }
 function statusItem(x, latest) {
@@ -1914,32 +2003,183 @@ function statusItem(x, latest) {
     <div class="st-dot">${md ? md.e : '📍'}</div>
     <div class="st-body">
       <div class="st-meta"><b>${fmtWhenShort(x.at)}</b><span>${ago(x.at)}</span>${latest ? '<span class="st-now">Actual</span>' : ''}${x.editedAt ? '<span>· editado</span>' : ''}<span class="st-acts"><button class="task-del" data-act="st-edit" data-id="${x.id}" title="Editar">${ICON.edit}</button><button class="task-del" data-act="st-del" data-id="${x.id}" title="Eliminar">${ICON.trash}</button></span></div>
+      ${x.title ? `<div class="st-name sm">${esc(x.title)}</div>` : ''}
       ${x.text ? `<div class="st-text-v rt">${richText(x.text)}</div>` : ''}
       <div class="st-chips">${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${x.income != null ? `<span class="st-chip">💰 ${fmtMoney(x.income)} al mes${incomeDelta(x)}</span>` : ''}</div>
+      ${stageChips(x)}
     </div>
   </div>`;
 }
 function statusHistory(i = 5) {
   const list = statusSorted();
   if (!list.length) return '';
-  return `<div class="card" style="--i:${i}"><div class="card-head"><div><h3>🕓 Historial</h3><span class="muted">${plural(list.length, 'actualización', 'actualizaciones')}</span></div></div>
+  return `<div class="card" style="--i:${i}"><div class="card-head"><div><h3>🕓 Todas tus etapas</h3><span class="muted">${plural(list.length, 'etapa', 'etapas')}</span></div></div>
     <div class="st-list">${list.map((x, j) => statusItem(x, j === 0)).join('')}</div></div>`;
 }
 function viewEstado() {
   const x = statusSorted()[0];
   return `
   <header class="vhead">
-    <div><div class="kicker">Estado actual</div><h1>Dónde estás ahora</h1><p class="sub">${x ? `Última actualización: ${fmtWhen(x.at)} · ${ago(x.at)}` : 'Escribe cómo estás cuando quieras: cada actualización queda guardada con su fecha.'}</p></div>
+    <div><div class="kicker">Etapas</div><h1>Dónde estás ahora</h1><p class="sub">${x ? `Etapa actual desde el ${fmtWhen(x.at)} · ${ago(x.at)}` : 'Cada etapa guarda en qué punto estabas, con sus fechas. Empieza una nueva cuando algo cambie.'}</p></div>
   </header>
   <div class="hoy-grid">
-    <div class="col">${statusHero(1)}${statusComposer(2)}</div>
-    <div class="col">${incomeChart(3)}${moodCard(4)}${statusHistory(5)}</div>
+    <div class="col">${statusHero(1)}${x ? stageNotesCard(x, 2) : ''}${statusComposer(3)}</div>
+    <div class="col">${incomeChart(4)}${moodCard(5)}${statusHistory(6)}</div>
   </div>`;
 }
 function dayStatus(k) {
   const list = state.status.filter(x => x.at.slice(0, 10) === k).sort((a, b) => a.at.localeCompare(b.at));
   if (!list.length) return '';
-  return `<div class="sec-h"><h4>📍 Estado actualizado este día</h4></div><div class="st-day">${list.map(x => `<button class="st-day-i" data-act="st-open"><span>${x.mood ? MOODS[x.mood].e : '📍'}</span><span><b>${x.at.slice(11, 16)}</b> ${esc(trunc(plainText(x.text) || 'Sin texto', 160))}${x.income != null ? ` · 💰 ${fmtMoney(x.income)} al mes` : ''}</span></button>`).join('')}</div>`;
+  return `<div class="sec-h"><h4>📍 Etapa empezada este día</h4></div><div class="st-day">${list.map(x => `<button class="st-day-i" data-act="st-open"><span>${x.mood ? MOODS[x.mood].e : '📍'}</span><span><b>${x.at.slice(11, 16)}</b> ${esc(trunc(x.title || plainText(x.text) || 'Sin texto', 160))}${x.income != null ? ` · 💰 ${fmtMoney(x.income)} al mes` : ''}</span></button>`).join('')}</div>`;
+}
+
+/* ================= NOTAS ================= */
+// Notas sueltas o ligadas a una etapa: { id, title, text, stage (id de la etapa o null), pin, at (creada), upd (editada) }
+const notesOf = sid => state.notes.filter(n => n.stage === sid);
+const notesSorted = list => list.slice().sort((a, b) => (b.pin - a.pin) || b.upd.localeCompare(a.upd));
+const stageById = id => (id && state.status.find(x => x.id === id)) || null;
+const curStage = () => statusSorted()[0] || null;
+const whenShort = at => (at.slice(0, 10) === todayKey() ? `hoy · ${at.slice(11, 16)}` : ago(at));
+// Nombre de una etapa: el que le pusiste, o la primera línea de lo que escribiste
+function stageName(x) {
+  if (!x) return 'Sin etapa';
+  if (x.title) return x.title;
+  const first = plainText(x.text).split('\n').map(t => t.replace(/^[•☐☑]\s*/, '').trim()).find(Boolean);
+  return first ? trunc(first, 38) : `Etapa del ${fmtShort(x.at.slice(0, 10))}`;
+}
+// Cuánto duró: desde su fecha hasta que empezó la siguiente
+function stageRange(x) {
+  const list = statusSorted(), j = list.findIndex(o => o.id === x.id), next = j > 0 ? list[j - 1] : null;
+  return next ? `${fmtShort(x.at.slice(0, 10))} → ${fmtShort(next.at.slice(0, 10))}` : `desde el ${fmtShort(x.at.slice(0, 10))}`;
+}
+const stageColor = x => (x && x.mood ? MOODS[x.mood].c : x ? 'var(--accent)' : 'var(--border-2)');
+const stageEmoji = x => (x && x.mood ? MOODS[x.mood].e : '📍');
+const noteTitle = n => (n.title || '').trim();
+const noteSnippet = (n, len = 220) => trunc(plainText(n.text || '').trim(), len);
+function ntCard(n, i) {
+  const x = stageById(n.stage), t = noteTitle(n), sn = noteSnippet(n);
+  return `<button class="nt-card ${ui.justAdded === n.id ? 'pop' : ''}" style="--i:${i};--mc:${stageColor(x)}" data-act="nt-open" data-id="${n.id}" data-origin="nt-${n.id}">
+    <span class="nt-t ${t ? '' : 'untitled'}">${n.pin ? '<i class="nt-pin">📌</i>' : ''}${t ? esc(t) : 'Sin título'}</span>
+    ${sn ? `<span class="nt-x">${esc(sn)}</span>` : ''}
+    <span class="nt-ft">${x ? `<span class="nt-stage">${stageEmoji(x)} ${esc(stageName(x))}</span>` : '<span class="nt-stage none">Sin etapa</span>'}<span class="nt-when">${whenShort(n.upd)}</span></span>
+  </button>`;
+}
+function ntRow(n) {
+  const t = noteTitle(n), sn = noteSnippet(n, 140);
+  return `<button class="nt-row ${ui.justAdded === n.id ? 'pop' : ''}" data-act="nt-open" data-id="${n.id}" data-origin="ntr-${n.id}"><span>${n.pin ? '📌' : '🗒️'}</span><span><b class="${t ? '' : 'untitled'}">${t ? esc(t) : 'Sin título'}</b>${sn ? `<small>${esc(sn.replace(/\n+/g, ' · '))}</small>` : ''}</span><em>${whenShort(n.upd)}</em></button>`;
+}
+function ntFiltered() {
+  const f = ui.nt.f, q = ui.nt.q.trim().toLowerCase();
+  let list = state.notes;
+  if (f === 'none') list = list.filter(n => !n.stage);
+  else if (f !== 'all') list = list.filter(n => n.stage === f);
+  if (q) list = list.filter(n => `${n.title}\n${n.text}`.toLowerCase().includes(q));
+  return notesSorted(list);
+}
+function notesGrid() {
+  const list = ntFiltered(), q = ui.nt.q.trim();
+  if (!list.length) return `<div class="nt-grid" id="ntGrid"><div class="nt-none">${q ? `🔍 Ninguna nota tiene «${esc(q)}»` : ui.nt.f === 'none' ? 'Todas tus notas están ligadas a una etapa.' : 'Esta etapa aún no tiene notas.'}${q ? '' : `<button class="btn sm" data-act="nt-new">${ICON.plus} Nueva nota</button>`}</div></div>`;
+  return `<div class="nt-grid" id="ntGrid">${list.map((n, j) => ntCard(n, Math.min(j + 2, 14))).join('')}</div>`;
+}
+function ntFilters() {
+  const f = ui.nt.f, cs = curStage();
+  const used = new Set(state.notes.map(n => n.stage).filter(Boolean));
+  if (f !== 'all' && f !== 'none') used.add(f);
+  const loose = state.notes.filter(n => !n.stage).length;
+  const chip = (v, label, n) => `<button class="nt-f ${f === v ? 'on' : ''}" data-act="nt-filter" data-f="${v}">${label}<small>${n}</small></button>`;
+  return `<div class="nt-filters">${chip('all', 'Todas', state.notes.length)}${statusSorted().filter(x => used.has(x.id)).map(x => chip(x.id, `${stageEmoji(x)} ${esc(trunc(stageName(x), 24))}${cs && x.id === cs.id ? ' <em>actual</em>' : ''}`, notesOf(x.id).length)).join('')}${loose || f === 'none' ? chip('none', 'Sin etapa', loose) : ''}</div>`;
+}
+function viewNotas() {
+  if (ui.nt.f !== 'all' && ui.nt.f !== 'none' && !stageById(ui.nt.f)) ui.nt.f = 'all';
+  const all = state.notes, linked = all.filter(n => n.stage).length;
+  const head = `<header class="vhead">
+    <div><div class="kicker">Notas</div><h1>Tus notas</h1><p class="sub">${all.length ? `${plural(all.length, 'nota', 'notas')}${linked ? ` · ${linked} ligada${linked === 1 ? '' : 's'} a una etapa` : ''}` : 'Ideas, aprendizajes y todo lo que quieras recordar.'}</p></div>
+    <div class="hbtns"><button class="btn btn-primary" data-act="nt-new" data-origin="nt-new">${ICON.plus} Nueva nota</button></div>
+  </header>`;
+  if (!all.length) return `${head}<div class="empty card" style="--i:1"><div class="empty-ic">🗒️</div><h4>Aún no tienes notas</h4><p>Apunta ideas, aprendizajes o lo que quieras recordar. Cada nota puede ir ligada a una etapa, para saber en qué momento de tu camino la escribiste.</p><button class="btn btn-primary" data-act="nt-new">${ICON.plus} Escribir la primera nota</button></div>`;
+  return `${head}
+  <div class="nt-bar" style="--i:1">
+    <label class="nt-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" enterkeyhint="search" data-bind="nt-q" data-fk="nt-q" value="${esc(ui.nt.q)}" placeholder="Buscar en tus notas" autocomplete="off" spellcheck="false"></label>
+    ${ntFilters()}
+  </div>
+  ${notesGrid()}`;
+}
+// En Etapas: las notas de la etapa actual, y unas fichas en cada etapa del historial
+function stageNotesCard(x, i) {
+  const list = notesSorted(notesOf(x.id)), more = list.length - 4;
+  return `<div class="card" style="--i:${i}">
+    <div class="card-head"><div><h3>🗒️ Notas de esta etapa</h3><span class="muted">${list.length ? plural(list.length, 'nota', 'notas') : 'Lo que aprendes y piensas mientras dura'}</span></div>${list.length ? `<button class="link" data-act="nt-goto" data-stage="${x.id}">Ver en Notas →</button>` : ''}</div>
+    ${list.length ? `<div class="nt-list">${list.slice(0, 4).map(ntRow).join('')}</div>${more > 0 ? `<button class="link nt-more" data-act="nt-goto" data-stage="${x.id}">y ${plural(more, 'nota más', 'notas más')} →</button>` : ''}` : ''}
+    <button class="btn dashed" data-act="nt-new" data-stage="${x.id}" data-origin="nt-add-${x.id}">${ICON.plus} Nueva nota en esta etapa</button>
+  </div>`;
+}
+function stageChips(x) {
+  const list = notesSorted(notesOf(x.id));
+  return `<div class="st-notes">${list.slice(0, 3).map(n => `<button class="st-nchip" data-act="nt-open" data-id="${n.id}" data-origin="stn-${n.id}">🗒️ <span>${esc(noteTitle(n) || trunc(plainText(n.text).trim(), 30) || 'Sin título')}</span></button>`).join('')}${list.length > 3 ? `<button class="st-nchip" data-act="nt-goto" data-stage="${x.id}">+${list.length - 3}</button>` : ''}<button class="st-nchip add" data-act="nt-new" data-stage="${x.id}" title="Nueva nota en esta etapa">${ICON.plus} Nota</button></div>`;
+}
+// Editor de una nota: a pantalla completa, se guarda sola mientras escribes
+let ntT = null;
+function openNt(id, el, stage) {
+  const n = id ? state.notes.find(o => o.id === id) : null;
+  if (id && !n) return;
+  const d = n ? { title: n.title || '', text: n.text || '', stage: n.stage || '', pin: !!n.pin } : { title: '', text: '', stage: stage || '', pin: false };
+  const oEl = el && el.closest ? el.closest('[data-origin]') : null;
+  openModal({ type: 'nt', id: n ? n.id : uid(), isNew: !n, at: n ? n.at : null, d, snap: JSON.stringify(d), origin: oEl ? oEl.dataset.origin : null }, oEl);
+  if (n && PHONE.matches) return; // en el móvil, leer una nota no abre el teclado
+  const f = $(n ? '#modal .note-body' : '#modal .note-title-in');
+  if (f) { f.focus({ preventScroll: true }); const L = f.value.length; f.setSelectionRange(L, L); }
+}
+function ntModal() {
+  const m = modal, d = m.d, x = stageById(d.stage), cs = curStage();
+  const opts = statusSorted().map(o => `<option value="${o.id}" ${d.stage === o.id ? 'selected' : ''}>${stageEmoji(o)} ${esc(stageName(o))} · ${stageRange(o)}${cs && o.id === cs.id ? ' (actual)' : ''}</option>`).join('');
+  return `
+  <div class="mhead note-bar">
+    <button class="icon-btn ghost" data-act="close" title="Cerrar (se guarda sola) · Esc">${ICON.x}</button>
+    <span class="note-crumb">🗒️ Notas<i>/</i><span class="nt-crumb-t">${esc(noteTitle(d) || (m.isNew ? 'Nueva nota' : 'Sin título'))}</span></span>
+    <span class="note-saved"></span>
+    <button class="icon-btn ghost nt-pin-btn ${d.pin ? 'on' : ''}" data-act="nt-pin" title="${d.pin ? 'Quitar de arriba' : 'Fijar arriba'}">📌</button>
+    <button class="icon-btn ghost" data-act="nt-del" title="Eliminar nota">${ICON.trash}</button>
+    <button class="btn btn-primary sm" data-act="close" title="Listo (⌘ + Enter)">${ICON.check} Listo</button>
+  </div>
+  <div class="mbody note-scroll">
+    <div class="note-page">
+      <div class="note-icon" style="--mc:${stageColor(x)}">🗒️</div>
+      <textarea class="note-title-in" rows="1" data-bind="nt-title" data-fk="nt-title" placeholder="Sin título" maxlength="200">${esc(d.title)}</textarea>
+      <div class="note-props">
+        <div class="np"><span class="np-k">📍 Etapa</span><div class="np-v"><select class="np-sel" data-bind="nt-stage" aria-label="Etapa"><option value="">Sin etapa</option>${opts}</select></div></div>
+        <div class="np"><span class="np-k">🕓 Creada</span><span class="np-v">${m.at ? fmtWhen(m.at) : 'Ahora'}</span></div>
+      </div>
+      <textarea class="note-body" data-bind="nt-text" data-fk="nt-text" placeholder="Escribe lo que quieras: una idea, algo que aprendiste, un plan…">${esc(d.text)}</textarea>
+      <p class="note-tip">Empieza una línea con <code>#</code> para un título, <code>-</code> para una lista o <code>[ ]</code> para una tarea. Se guarda sola mientras escribes.</p>
+    </div>
+  </div>`;
+}
+function ntLabel(txt) { const el = $('#modal .note-saved'); if (el && modal && modal.type === 'nt') el.textContent = txt; }
+function ntWords() { const n = modal && modal.d ? wordCount(modal.d.text) : 0; return n ? `${n} ${n === 1 ? 'palabra' : 'palabras'}` : ''; }
+function ntCommit() {
+  clearTimeout(ntT); ntT = null;
+  const m = modal; if (!m || m.type !== 'nt') return;
+  const d = m.d, js = JSON.stringify(d), w = ntWords();
+  let n = state.notes.find(o => o.id === m.id);
+  if (js === m.snap && n) { ntLabel(w); return; }
+  if (!n && !d.title.trim() && !d.text.trim()) { ntLabel(''); return; }
+  if (!n) { n = { id: m.id, at: m.at || nowStamp() }; m.at = n.at; state.notes.push(n); }
+  Object.assign(n, { title: d.title.trim(), text: d.text, stage: d.stage || null, pin: !!d.pin, upd: nowStamp() });
+  m.snap = js; save();
+  ntLabel(`Guardado${w ? ' · ' + w : ''}`);
+}
+// Al cerrar: se guarda lo último; una nota que se queda vacía no se guarda
+function ntLeave(m) {
+  if (m.deleted) return;
+  ntCommit();
+  const n = state.notes.find(o => o.id === m.id);
+  if (!n) return;
+  if (!n.title.trim() && !n.text.trim()) { state.notes = state.notes.filter(o => o !== n); if (!m.isNew) toast('Nota vacía eliminada'); return; }
+  if (m.isNew) {
+    ui.justAdded = n.id;
+    m.origin = ui.view === 'notas' ? `nt-${n.id}` : ui.view === 'estado' ? `ntr-${n.id}` : m.origin;
+    toast('🗒️ Nota guardada');
+  }
 }
 
 /* ================= vista: HOY ================= */
@@ -2065,7 +2305,7 @@ function calCell(k, out, today, i) {
   if (isPre(k)) return `<div class="cal-cell pre ${out ? 'out' : ''}" style="--i:${i}" data-zday="${k}" title="Antes de empezar a usar Rumbo"><div class="cc-top"><span class="cc-num">${dt.getDate()}</span></div>${out ? '' : '<span class="cc-pre">Antes de empezar</span>'}</div>`;
   const done = tasks.filter(t => t.done).length;
   return `<button class="cal-cell ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${out ? 'out' : ''} ${today ? 'today' : ''}" style="--i:${i}" data-act="open-day" data-day="${k}" data-origin="cal-${k}" data-zday="${k}" ${free ? 'title="Domingo libre: no cuenta"' : ''}>
-    <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Actualizaste tu estado este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}${free ? '<span class="cc-free">🌴</span>' : ''}</div>
+    <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Empezaste una etapa este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}${free ? '<span class="cc-free">🌴</span>' : ''}</div>
     <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>${free && !out ? '<span class="cc-free-l">Libre</span>' : ''}
     ${d && (d.note || '').trim() ? '<span class="cc-note" title="Tiene notas">✎</span>' : ''}
     ${tasks.length ? `<div class="cc-bar"><i style="width:${done / tasks.length * 100}%"></i></div>` : ''}
@@ -2284,6 +2524,12 @@ function eventsOn(k) {
   for (const r of state.repeats) if (repOn(r, k)) out.push({ ...r, k, rid: r.id, key: `${r.id}@${k}` });
   return out.sort((a, b) => a.s - b.s || b.e - a.e);
 }
+const PINK = COLORS[6];
+function evColor(ev) {
+  if (ev.c) return ev.c;
+  const g = ev.g && goalById(ev.g);
+  return g ? g.color : ev.s >= 20 * 60 ? PINK : COLORS[0];
+}
 const findEv = (k, key) => eventsOn(k).find(x => x.key === key) || null;
 // Bloques que se pisan: van uno al lado del otro y cada uno se estira si a su derecha hay hueco
 function layoutDay(evs) {
@@ -2308,7 +2554,7 @@ function layoutDay(evs) {
 }
 function evBlock({ ev, l, w }, k) {
   const len = ev.e - ev.s, g = ev.g && goalById(ev.g), t = esc(ev.t || 'Sin título');
-  return `<div class="ev ${len <= 30 ? 'short' : ''} ${ui.justAdded === ev.key ? 'pop' : ''}" role="button" tabindex="0" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ev-${ev.key}" title="${t} · ${hm(ev.s)} – ${hm(ev.e)}${ev.rid ? ' · se repite' : ''}" style="--ec:${ev.c || COLORS[0]};top:calc(var(--hh) * ${ev.s / 60});height:calc(var(--hh) * ${len / 60} - 2px);left:calc(${(l * 100).toFixed(3)}% + 2px);width:calc(${(w * 100).toFixed(3)}% - 5px)">
+  return `<div class="ev ${len <= 30 ? 'short' : ''} ${ui.justAdded === ev.key ? 'pop' : ''}" role="button" tabindex="0" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ev-${ev.key}" title="${t} · ${hm(ev.s)} – ${hm(ev.e)}${ev.rid ? ' · se repite' : ''}" style="--ec:${evColor(ev)};top:calc(var(--hh) * ${ev.s / 60});height:calc(var(--hh) * ${len / 60} - 2px);left:calc(${(l * 100).toFixed(3)}% + 2px);width:calc(${(w * 100).toFixed(3)}% - 5px)">
     <span class="ev-t">${ev.rid ? '<i class="ev-rep">↻</i>' : ''}<span>${t}</span></span><span class="ev-h">${hm(ev.s)} – ${hm(ev.e)}</span>${g && len >= 75 ? `<span class="ev-g">${g.emoji} ${esc(g.title || '')}</span>` : ''}<span class="ev-rz"></span>
   </div>`;
 }
@@ -2383,7 +2629,7 @@ function agendaList(k, where) {
     let sub = durLabel(ev.e - ev.s);
     if (st === 'now') sub = `Quedan ${durLabel(ev.e - now)}`;
     else if (today && !st && !nextDone) { sub = `Empieza en ${durLabel(ev.s - now)}`; nextDone = true; }
-    html += `<button class="ag-row ${st}" style="--ec:${ev.c || COLORS[0]}" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ag-${where}-${ev.key}">
+    html += `<button class="ag-row ${st}" style="--ec:${evColor(ev)}" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ag-${where}-${ev.key}">
       <span class="ag-time"><b>${hm(ev.s)}</b><small>${hm(ev.e)}</small></span>
       <span class="ag-bar">${st === 'now' ? `<i style="height:${((now - ev.s) / (ev.e - ev.s) * 100).toFixed(1)}%"></i>` : ''}</span>
       <span class="ag-main"><span class="ag-t">${esc(ev.t || 'Sin título')}</span><span class="ag-sub">${sub}${ev.rid ? ' · ↻ se repite' : ''}${g ? ` · ${g.emoji} ${esc(trunc(g.title || '', 26))}` : ''}</span></span>
@@ -2410,7 +2656,7 @@ function nextSlot(k) {
 function evModal() {
   const m = modal, d = m.d, dt = parseKey(m.k);
   return `
-  <div class="mhead ev-head" style="--ec:${d.c}">
+  <div class="mhead ev-head" style="--ec:${evColor(d)}">
     <div class="dh-top"><span class="pill">🕒 ${m.isNew ? 'Nuevo bloque' : m.rid ? 'Bloque que se repite' : 'Bloque del horario'}</span><div class="dh-nav"><button class="icon-btn ghost" data-act="close" title="Cerrar (Esc)">${ICON.x}</button></div></div>
     <input class="ev-title" data-bind="ev-t" data-fk="ev-t" value="${esc(d.t)}" placeholder="¿Qué vas a hacer?" autocomplete="off" spellcheck="false" maxlength="120">
     <div class="ev-when">${evWhen()}</div>
@@ -2424,7 +2670,7 @@ function evModal() {
     <div class="ev-durs">${[30, 60, 90, 120, 180].map(x => `<button class="ev-dur ${d.e - d.s === x ? 'on' : ''}" data-act="ev-dur" data-m="${x}">${x === 90 ? '1 h 30' : durLabel(x)}</button>`).join('')}</div>
     <div class="ev-row"><span class="ev-ic">↻</span><select class="input select" data-bind="ev-rep" aria-label="Repetir">${Object.entries(REPS).map(([v, l]) => `<option value="${v}" ${d.rep === v ? 'selected' : ''}>${v === 'weekly' ? `Cada semana, los ${DOW[dt.getDay()]}${dt.getDay() === 6 || dt.getDay() === 0 ? 's' : ''}` : l}</option>`).join('')}</select></div>
     <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="ev-g" aria-label="Meta"><option value="">Sin meta</option>${goalOptions(m.k, d.g)}</select></div>
-    <div class="ev-row"><span class="ev-ic">🎨</span><div class="ev-colors">${COLORS.map(c => `<button class="ev-sw ${d.c === c ? 'on' : ''}" style="--ec:${c}" data-act="ev-color" data-c="${c}" title="Color" aria-label="Color"></button>`).join('')}</div></div>
+    <div class="ev-row"><span class="ev-ic">🎨</span><div class="ev-colors">${COLORS.map(c => `<button class="ev-sw ${evColor(d) === c ? 'on' : ''}" style="--ec:${c}" data-act="ev-color" data-c="${c}" title="Color" aria-label="Color"></button>`).join('')}</div></div>
     <div class="ev-row top"><span class="ev-ic">📝</span><textarea class="input ev-notes" rows="2" data-bind="ev-n" data-fk="ev-n" placeholder="Notas (opcional)">${esc(d.n)}</textarea></div>
   </div>
   <div class="mfoot">${m.isNew ? '' : `<button class="btn ghost-danger" data-act="ev-del">${ICON.trash} Eliminar</button>`}<span class="spacer"></span><button class="btn" data-act="close">Cancelar</button><button class="btn btn-primary" data-act="ev-save">${ICON.check} Guardar</button></div>`;
@@ -2437,9 +2683,10 @@ function evRefresh() {
   if (!modal || modal.type !== 'ev') return;
   const d = modal.d, w = $('#modal .ev-when'), h = $('#modal .ev-head');
   if (w) w.innerHTML = evWhen();
-  if (h) h.style.setProperty('--ec', d.c);
+  const ec = evColor(d);
+  if (h) h.style.setProperty('--ec', ec);
   $$('#modal .ev-dur').forEach(b => b.classList.toggle('on', +b.dataset.m === d.e - d.s));
-  $$('#modal .ev-sw').forEach(b => b.classList.toggle('on', b.dataset.c === d.c));
+  $$('#modal .ev-sw').forEach(b => b.classList.toggle('on', b.dataset.c === ec));
 }
 function evTime(el, b) {
   if (!modal || modal.type !== 'ev') return;
@@ -2454,13 +2701,13 @@ function evTime(el, b) {
 }
 function newEvent(k, s, e, originEl) {
   const back = modal && modal.type === 'day' ? modal : null;
-  openModal({ type: 'ev', k, key: null, isNew: true, back, d: { t: '', s, e: Math.min(e, 1440), c: ui.lastEvColor || COLORS[0], g: '', n: '', rep: 'none' } }, originEl);
+  openModal({ type: 'ev', k, key: null, isNew: true, back, d: { t: '', s, e: Math.min(e, 1440), c: null, g: '', n: '', rep: 'none' } }, originEl);
   const t = $('#modal .ev-title'); if (t) t.focus({ preventScroll: true });
 }
 function openEvent(k, key, el) {
   const ev = findEv(k, key); if (!ev) return;
   const back = modal && modal.type === 'day' ? modal : null;
-  openModal({ type: 'ev', k, key, rid: ev.rid, id: ev.rid ? null : ev.id, isNew: false, back, origin: back ? null : el && el.dataset.origin, d: { t: ev.t || '', s: ev.s, e: ev.e, c: ev.c || COLORS[0], g: ev.g || '', n: ev.n || '', rep: ev.rid ? ev.rep : 'none', cSet: true } }, el);
+  openModal({ type: 'ev', k, key, rid: ev.rid, id: ev.rid ? null : ev.id, isNew: false, back, origin: back ? null : el && el.dataset.origin, d: { t: ev.t || '', s: ev.s, e: ev.e, c: ev.c || null, g: ev.g || '', n: ev.n || '', rep: ev.rid ? ev.rep : 'none' } }, el);
 }
 const addEv = (k, x) => { const d = ensureDay(k); d.events = [...(d.events || []), x]; return x; };
 function evLeave() {
@@ -2474,7 +2721,7 @@ async function evSave() {
     const e = $('#modal [data-bind="ev-e"]'); if (e) { e.focus(); e.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); }
     return;
   }
-  const f = { t: d.t.trim(), s: d.s, e: d.e, c: d.c, g: d.g || null, n: (d.n || '').trim() };
+  const f = { t: d.t.trim(), s: d.s, e: d.e, c: d.c || null, g: d.g || null, n: (d.n || '').trim() };
   const newRep = () => { const r = { id: uid(), ...f, rep: d.rep, dow: parseKey(k).getDay(), from: k, skip: [] }; state.repeats.push(r); return `${r.id}@${k}`; };
   let key = null;
   if (m.isNew) key = d.rep === 'none' ? addEv(k, { id: uid(), ...f }).id : newRep();
@@ -2501,7 +2748,7 @@ async function evSave() {
       }
     } else key = m.key;
   }
-  ui.lastEvColor = d.c; ui.justAdded = key;
+  ui.justAdded = key;
   tidy(k); buzz(8);
   evLeave();
   toast(m.isNew ? `🕒 Añadido: ${hm(d.s)} – ${hm(d.e)}${d.rep !== 'none' ? ' · se repite' : ''}` : 'Bloque guardado');
@@ -2679,7 +2926,8 @@ function pathModal() {
 }
 function renderModal() {
   const box = $('#modal');
-  if (modal.type === 'note') { box.className = 'modal note-modal'; box.style.removeProperty('--gc'); box.innerHTML = noteModal(); noteGrow($('#modal .note-body')); noteSavedLabel(); return; }
+  if (modal.type === 'note') { box.className = 'modal note-modal'; box.style.removeProperty('--gc'); box.innerHTML = noteModal(); noteGrow($('#modal .note-body')); noteGrow($('#modal .note-title-in')); noteSavedLabel(); return; }
+  if (modal.type === 'nt') { box.className = 'modal note-modal nt-modal'; box.style.removeProperty('--gc'); box.innerHTML = ntModal(); noteGrow($('#modal .note-body')); noteGrow($('#modal .note-title-in')); ntLabel(ntWords()); return; }
   if (modal.type === 'ev') { box.className = 'modal ev-modal'; box.style.removeProperty('--gc'); box.innerHTML = evModal(); return; }
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
   if (modal.type === 'path') { box.className = 'modal path-modal'; box.style.removeProperty('--gc'); box.innerHTML = pathModal(); return; }
@@ -2740,6 +2988,7 @@ function closeModal(instant) {
   discardEmptyNewGoal();
   if (m.type === 'day') tidy(m.day);
   if (m.type === 'note') noteLeave(m);
+  if (m.type === 'nt') ntLeave(m);
   modal = null; ui.emojiOpen = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   commit();
@@ -3079,7 +3328,7 @@ document.addEventListener('touchstart', e => {
   if (where === 'day' || where === 'sheet') {
     const mb = $('#modal .mbody');
     // la nota a pantalla completa solo se baja arrastrando su barra de arriba (así no se cierra sin querer al escribir)
-    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || (modal.type !== 'note' && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
+    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || (modal.type !== 'note' && modal.type !== 'nt' && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
   }
   if (!where && !pull) return;
   Object.assign(G, { mode: 'pending', where, pull, sheet, x0: t.clientX, y0: t.clientY, t0: performance.now(), dx: 0, dy: 0 });
@@ -3359,6 +3608,7 @@ function hasContent(d) {
   if (Array.isArray(d.goals) && d.goals.length) return true;
   if (Array.isArray(d.status) && d.status.length) return true;
   if (Array.isArray(d.repeats) && d.repeats.length) return true;
+  if (Array.isArray(d.notes) && d.notes.length) return true;
   return Object.values(d.days || {}).some(v => v && (v.rating || (Array.isArray(v.tasks) && v.tasks.length) || (Array.isArray(v.events) && v.events.length) || String(v.note || '').trim()));
 }
 async function authFetch(path, body, tok, method) {
@@ -3552,7 +3802,7 @@ function acctModal() {
   const a = ui.auth, s = cloud.session;
   const title = a.mode === 'newpass' && s ? 'Pon una contraseña nueva' : s ? 'Tu Rumbo en todos tus dispositivos' : a.mode === 'up' ? 'Crea tu cuenta de Rumbo' : 'Entra en tu cuenta';
   const head = `<div class="mhead acct-head"><div class="dh-top"><span class="pill">☁️ ${s ? 'Cuenta' : 'Sincronización'}</span><div class="dh-nav"><button class="icon-btn ghost" data-act="close" title="Cerrar (Esc)">${ICON.x}</button></div></div>
-    <h2>${title}</h2><p>${s ? esc(s.user.email || '') : 'Tus metas, tus días y tu estado, iguales en el Mac, el móvil y cualquier navegador.'}</p></div>`;
+    <h2>${title}</h2><p>${s ? esc(s.user.email || '') : 'Tus metas, tus días, tus etapas y tus notas, iguales en el Mac, el móvil y cualquier navegador.'}</p></div>`;
   const msgs = `${a.err ? `<div class="au-err">${esc(a.err)}</div>` : ''}${a.info ? `<div class="au-info">${esc(a.info)}</div>` : ''}`;
   const opts = `<div class="sec-h" style="margin-top:22px"><h4>⚙️ Ajustes</h4></div>${freeSwitch()}`;
   const theme = `<div class="au-theme"><span>Apariencia</span><button class="btn sm" data-act="theme">${state.settings.theme === 'light' ? `${ICON.moon} Tema oscuro` : `${ICON.sun} Tema claro`}</button></div>`;
@@ -3618,7 +3868,7 @@ function renderSidebar() {
   renderAcct();
 }
 function renderView() {
-  const fns = { hoy: viewHoy, cal: viewCal, metas: viewMetas, estado: viewEstado };
+  const fns = { hoy: viewHoy, cal: viewCal, metas: viewMetas, estado: viewEstado, notas: viewNotas };
   const lvl = ui.view === 'cal' ? `data-level="${ui.cal.level}"` : '';
   $('#main').innerHTML = `<section class="view ${ui.entering ? 'entering' : ''}" data-view="${ui.view}" ${lvl}>${(fns[ui.view] || viewHoy)()}</section>`;
   ui.entering = false;
@@ -3742,7 +3992,7 @@ const act = {
     const e = $('#modal [data-bind="ev-e"]'); if (e) e.value = hm2(d.e);
     evRefresh();
   },
-  'ev-color'(el) { const d = modal && modal.type === 'ev' && modal.d; if (!d) return; d.c = el.dataset.c; d.cSet = true; buzz(5); evRefresh(); },
+  'ev-color'(el) { const d = modal && modal.type === 'ev' && modal.d; if (!d) return; d.c = el.dataset.c; buzz(5); evRefresh(); },
   'ev-save'() { evSave(); },
   'ev-del'() { evDelete(); },
   'wk-mode'(el) {
@@ -3762,6 +4012,36 @@ const act = {
     const evs = eventsOn(k);
     ui.tgFocus = k === todayKey() ? nowMin() - 90 : evs.length ? evs[0].s - 30 : 8 * 60;
     setView('cal');
+  },
+  'nt-new'(el) {
+    let st = el.dataset.stage;
+    if (st == null) { const f = ui.nt.f; st = ui.view === 'notas' && f !== 'all' ? (f === 'none' ? '' : f) : ((curStage() || {}).id || ''); }
+    openNt(null, el, st);
+  },
+  'nt-open'(el) { openNt(el.dataset.id, el); },
+  'nt-filter'(el) {
+    if (ui.nt.f === el.dataset.f) return;
+    ui.nt.f = el.dataset.f; buzz(4); render();
+    const g = $('#ntGrid'); if (g) g.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  },
+  'nt-goto'(el) { ui.nt.f = el.dataset.stage || 'all'; ui.nt.q = ''; setView('notas'); },
+  'nt-pin'(el) {
+    const m = modal; if (!m || m.type !== 'nt') return;
+    m.d.pin = !m.d.pin; el.classList.toggle('on', m.d.pin); el.title = m.d.pin ? 'Quitar de arriba' : 'Fijar arriba'; buzz(6);
+    el.animate([{ transform: 'scale(.5) rotate(-30deg)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.5)' });
+    ntCommit();
+    toast(m.d.pin ? '📌 Fijada: sale la primera' : 'Ya no está fijada');
+  },
+  async 'nt-del'() {
+    const m = modal; if (!m || m.type !== 'nt') return;
+    const has = !!(m.d.title.trim() || m.d.text.trim());
+    if (has && !await confirmBox('¿Eliminar esta nota?', 'Se borrará para siempre. No se puede deshacer.', 'Eliminar')) return;
+    if (modal !== m) return;
+    clearTimeout(ntT); ntT = null;
+    state.notes = state.notes.filter(o => o.id !== m.id);
+    m.deleted = true; m.origin = null; buzz(8);
+    closeModal();
+    if (has) toast('Nota eliminada');
   },
   'free-sun'(el) {
     state.settings.freeSundays = !freeOn();
@@ -3899,34 +4179,36 @@ const act = {
   },
   'st-save'(el) {
     const ctx = el.dataset.ctx, d = ctx === 'edit' ? ui.st.edit : ui.st.draft; if (!d) return;
-    const text = (d.text || '').trim(), raw = String(d.income || '').trim(), income = raw ? parseIncome(raw) : null;
+    const text = (d.text || '').trim(), title = (d.title || '').trim(), raw = String(d.income || '').trim(), income = raw ? parseIncome(raw) : null;
     const shake = sel => { const i = $(`#modal [data-fk="${sel}"]`) || $('#main .st-page'); if (i) { i.focus(); i.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 260 }); } };
     if (raw && income == null) { shake('note-income'); toast('Escribe solo la cantidad, por ejemplo 2500 o 2.500'); return; }
-    if (!text && !d.mood && income == null) { shake('note-text'); toast('Escribe algo antes de guardar'); return; }
+    if (!text && !title && !d.mood && income == null) { shake('note-text'); toast('Escribe algo antes de guardar'); return; }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if (ctx === 'edit') {
       const x = state.status.find(o => o.id === ui.st.editId);
-      if (x) { x.text = text; x.mood = d.mood || null; x.income = income; x.editedAt = nowStamp(); }
+      if (x) { if (title) x.title = title; else delete x.title; x.text = text; x.mood = d.mood || null; x.income = income; x.editedAt = nowStamp(); }
       ui.st.editId = null; ui.st.edit = null;
       if (modal && modal.type === 'note') closeModal();
-      toast('Actualización guardada'); commit(); return;
+      toast('Etapa guardada'); commit(); return;
     }
-    const x = { id: uid(), at: nowStamp(), text, mood: d.mood || null, income };
+    const x = { id: uid(), at: nowStamp(), ...(title ? { title } : {}), text, mood: d.mood || null, income };
     state.status.push(x);
     ui.st.draft = emptyDraft(); writeDraft(); ui.justAdded = x.id;
     if (modal && modal.type === 'note') closeModal();
     commit();
     const hero = $('#main .st-hero');
     if (hero) { hero.animate([{ transform: 'scale(.95)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1.3)' }); burst(hero, CONF.party, 28); }
-    toast(`📍 Estado actualizado · ${fmtShort(todayKey())}`);
+    toast(`📍 Nueva etapa · desde el ${fmtShort(todayKey())}`);
   },
   'st-edit'(el) { openNote('edit', el.dataset.id, el); },
   'st-cancel'() { ui.st.editId = null; ui.st.edit = null; render(); },
   async 'st-del'(el) {
     const x = state.status.find(o => o.id === el.dataset.id); if (!x) return;
-    const ok = await confirmBox('¿Eliminar esta actualización?', `La del ${fmtWhen(x.at)}. No se puede deshacer.`, 'Eliminar');
+    const nn = notesOf(x.id).length;
+    const ok = await confirmBox('¿Eliminar esta etapa?', `La del ${fmtWhen(x.at)}. No se puede deshacer.${nn === 1 ? ' Su nota no se borra: se queda en Notas, sin etapa.' : nn ? ` Sus ${nn} notas no se borran: se quedan en Notas, sin etapa.` : ''}`, 'Eliminar');
     if (!ok) return;
     state.status = state.status.filter(o => o.id !== x.id);
+    for (const n of state.notes) if (n.stage === x.id) n.stage = null;
     if (ui.st.editId === x.id) { ui.st.editId = null; ui.st.edit = null; }
     commit();
   },
@@ -3971,6 +4253,16 @@ document.addEventListener('input', e => {
   switch (b) {
     case 'draft': ui.draft[k] = el.value; break;
     case 'ev-t': if (modal && modal.type === 'ev') modal.d.t = el.value; break;
+    case 'nt-title': case 'nt-text': {
+      if (!modal || modal.type !== 'nt') break;
+      if (b === 'nt-title' && el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' ');
+      modal.d[b === 'nt-title' ? 'title' : 'text'] = el.value;
+      noteGrow(el); if (b === 'nt-text') noteFollow(el);
+      if (b === 'nt-title') { const c = $('#modal .nt-crumb-t'); if (c) c.textContent = el.value.trim() || 'Nueva nota'; }
+      ntLabel('Guardando…'); clearTimeout(ntT); ntT = setTimeout(ntCommit, 450);
+      break;
+    }
+    case 'nt-q': { ui.nt.q = el.value; const g = $('#ntGrid'); if (g) g.outerHTML = notesGrid(); break; }
     case 'ev-n': if (modal && modal.type === 'ev') modal.d.n = el.value; break;
     case 'ev-s': case 'ev-e': evTime(el, b); break;
     case 'task-text': { const t = findTask(k, el.dataset.id); if (t) { t.text = el.textContent; save(); } break; }
@@ -3988,9 +4280,11 @@ document.addEventListener('input', e => {
     case 'ms-draft': ui.msDraft = el.value; break;
     case 'au-email': ui.auth.email = el.value; break;
     case 'au-pass': ui.auth.pass = el.value; break;
-    case 'st-text': case 'st-income': {
+    case 'st-title': case 'st-text': case 'st-income': {
+      if (b === 'st-title' && el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' ');
       const d = el.dataset.ctx === 'edit' ? ui.st.edit : ui.st.draft;
-      if (d) d[b === 'st-text' ? 'text' : 'income'] = el.value;
+      if (d) d[b === 'st-text' ? 'text' : b === 'st-title' ? 'title' : 'income'] = el.value;
+      if (b === 'st-title') noteGrow(el);
       if (el.dataset.ctx !== 'edit') saveDraft(); else noteSavedLabel();
       if (b === 'st-text' && el.classList.contains('note-body')) { noteGrow(el); noteFollow(el); }
       break;
@@ -4005,8 +4299,14 @@ document.addEventListener('change', e => {
   if (modal && modal.type === 'ev' && (b === 'ev-rep' || b === 'ev-g')) {
     const d = modal.d;
     if (b === 'ev-rep') d.rep = el.value;
-    else { d.g = el.value; const gg = el.value && goalById(el.value); if (gg && !d.cSet) d.c = gg.color; evRefresh(); }
+    else { d.g = el.value; d.c = null; evRefresh(); } // al elegir meta, el bloque toma su color
     return;
+  }
+  if (modal && modal.type === 'nt' && b === 'nt-stage') {
+    modal.d.stage = el.value;
+    const ic = $('#modal .note-icon');
+    if (ic) { ic.style.setProperty('--mc', stageColor(stageById(el.value))); ic.animate([{ transform: 'scale(.7) rotate(-10deg)' }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.9,.3,1.5)' }); }
+    buzz(5); ntCommit(); return;
   }
   if (b === 'draft-goal') ui.draftGoal[el.dataset.day] = el.value || null;
   else if (b === 'g-deadline' && g) { g.deadline = el.value; commit(); }
@@ -4027,10 +4327,17 @@ document.addEventListener('focusout', e => {
 document.addEventListener('keydown', e => {
   const el = e.target, b = el.dataset && el.dataset.bind;
   if (confirmResolve) { if (e.key === 'Escape') confirmResolve(false); else if (e.key === 'Enter') confirmResolve(true); return; }
+  if (e.key === 'Enter' && !e.isComposing && b === 'st-title' && !(e.metaKey || e.ctrlKey)) {
+    e.preventDefault(); const ta = $('#modal .note-body'); if (ta) { ta.focus(); ta.setSelectionRange(0, 0); } return;
+  }
+  if (modal && modal.type === 'nt' && e.key === 'Enter' && !e.isComposing) {
+    if (e.metaKey || e.ctrlKey) { e.preventDefault(); closeModal(); return; }
+    if (b === 'nt-title' && !e.shiftKey) { e.preventDefault(); const ta = $('#modal .note-body'); if (ta) { ta.focus(); ta.setSelectionRange(0, 0); } return; }
+  }
   if (e.key === 'Enter' && !e.isComposing && b === 'st-income' && el.closest('#modal') && !(e.metaKey || e.ctrlKey)) {
     e.preventDefault(); const ta = $('#modal .note-body'); if (ta) { ta.focus(); const L = ta.value.length; ta.setSelectionRange(L, L); } return;
   }
-  if (e.key === 'Enter' && !e.isComposing && ((b === 'st-text' && (e.metaKey || e.ctrlKey)) || (b === 'st-income' && !e.shiftKey))) {
+  if (e.key === 'Enter' && !e.isComposing && ((b === 'st-text' || b === 'st-title') && (e.metaKey || e.ctrlKey) || (b === 'st-income' && !e.shiftKey))) {
     e.preventDefault(); act['st-save']({ dataset: { ctx: el.dataset.ctx } }); return;
   }
   if (e.key === 'Enter' && !e.isComposing && (b === 'au-email' || b === 'au-pass')) { e.preventDefault(); authSubmit(); return; }
@@ -4048,8 +4355,8 @@ document.addEventListener('keydown', e => {
     else if (el.blur && el !== document.body) el.blur();
     return;
   }
-  if (e.metaKey && !e.shiftKey && !e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
-    e.preventDefault(); setView(['hoy', 'cal', 'metas', 'estado'][+e.key - 1]); return;
+  if (e.metaKey && !e.shiftKey && !e.altKey && ['1', '2', '3', '4', '5'].includes(e.key)) {
+    e.preventDefault(); setView(['hoy', 'cal', 'metas', 'estado', 'notas'][+e.key - 1]); return;
   }
   if (e.metaKey && ui.view === 'cal' && !modal && ['=', '+', '-'].includes(e.key)) { e.preventDefault(); pinchZoom(e.key === '-' ? -1 : 1); return; }
   const typing = el.matches && el.matches('input, textarea, select, [contenteditable]');
@@ -4115,7 +4422,7 @@ if (!NATIVE) {
   $('#revealBtn').remove();
   // accesos directos del icono (mantener pulsado en Android): ?v=cal, ?v=estado…
   const qv = new URLSearchParams(location.search).get('v');
-  if (['hoy', 'cal', 'metas', 'estado'].includes(qv)) { ui.view = qv; state.settings.view = qv; history.replaceState(null, '', location.pathname + location.hash); }
+  if (['hoy', 'cal', 'metas', 'estado', 'notas'].includes(qv)) { ui.view = qv; state.settings.view = qv; history.replaceState(null, '', location.pathname + location.hash); }
   // guarda la web en el dispositivo para que abra al momento y funcione sin conexión
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

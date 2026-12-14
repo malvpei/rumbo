@@ -1,6 +1,6 @@
 # Rumbo
 
-Seguimiento de metas a corto y largo plazo, días en verde/amarillo/rojo, camino por meses y estado actual.
+Seguimiento de metas a corto y largo plazo, días en verde/amarillo/rojo, camino por meses, horario por horas, etapas y notas.
 
 Web: https://malvpei.github.io/rumbo/
 
