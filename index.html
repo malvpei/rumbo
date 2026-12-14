@@ -102,6 +102,7 @@ svg{display:block}
 .mini14{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:12px}
 .mini14 i{aspect-ratio:1;border-radius:3px;background:var(--empty);display:block}
 .mini14 i.pre{background:none;box-shadow:inset 0 0 0 1px var(--border)}
+.mini14 i.free{background:radial-gradient(circle,#38bdf8 0 1.4px,transparent 1.8px),rgba(56,189,248,.2)}
 .mini14 i.r-great{background:#15803d}.mini14 i.r-good{background:#86efac}.mini14 i.r-ok{background:#fbbf24}.mini14 i.r-bad{background:#f43f5e}
 .side-btn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:var(--muted);font-weight:550;font-size:13px;transition:background .2s,color .2s}
 .side-btn svg{width:17px;height:17px}
@@ -271,6 +272,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .wc.r-bad{background:var(--g-bad);color:#fff;border-color:transparent;box-shadow:0 6px 16px -6px rgba(244,63,94,.85)}
 .wday.today .wc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent-2)}
 .wday.future .wc{opacity:.65}
+.wc.free{background:rgba(56,189,248,.16);border:1px dashed rgba(56,189,248,.6);color:var(--text)}
+.wday .wt.free{color:#38bdf8;font-weight:650}
 .wday.pre{cursor:default;opacity:.45}
 .wday.pre:hover{background:none}
 .wday.pre:hover .wc{transform:none}
@@ -353,6 +356,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .cal-cell.rated:hover{box-shadow:0 24px 46px -14px rgba(0,0,0,.75)}
 .cal-cell.out{opacity:.36}
 .cal-cell.out:hover{opacity:1}
+/* domingo libre: no se valora ni cuenta */
+.cal-cell.free{background:linear-gradient(160deg,rgba(56,189,248,.17),rgba(56,189,248,.05));border:1px dashed rgba(56,189,248,.42)}
+.cc-free{margin-left:auto;font-size:11px;line-height:1;opacity:.95}
+.cal-cell.free .cc-free-l{font-size:10.5px;font-weight:650;color:#38bdf8;margin-top:auto}
+.cal-cell.free .cc-tasks:not(:empty)~.cc-free-l{display:none}
 .cal-cell.pre,.cal-cell.pre:hover{background:var(--hatch);border-style:dashed;color:var(--faint);transform:none;box-shadow:none;cursor:default;opacity:.6}
 .cal-cell.pre.out,.cal-cell.pre.out:hover{opacity:.3}
 .cc-pre{font-size:10.5px;font-weight:600;margin-top:auto}
@@ -387,6 +395,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .lg-row b{margin-left:auto;font-variant-numeric:tabular-nums}
 .dot{width:12px;height:12px;border-radius:4px;background:var(--empty);border:1px solid var(--border-2);flex:none;display:inline-block}
 .dot.pre{background:var(--hatch);border-style:dashed}
+.dot.free{background:radial-gradient(circle,#38bdf8 0 1.6px,transparent 2px),rgba(56,189,248,.22);border:1px dashed rgba(56,189,248,.7)}
 .dot.r-great{background:#15803d;border:0}.dot.r-good{background:#86efac;border:0}.dot.r-ok{background:#fbbf24;border:0}.dot.r-bad{background:#f43f5e;border:0}
 .mini-stats{display:flex;flex-direction:column;gap:16px}
 .mini-stats>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
@@ -430,6 +439,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .sq.r-bad{background:linear-gradient(145deg,#fda4af,#e11d48);border-color:transparent}
 .sq.today{outline:2px solid var(--accent-2);outline-offset:1px}
 .sq.future{opacity:.5}
+.sq.free{background:radial-gradient(circle,#38bdf8 0 1.5px,transparent 1.9px),rgba(56,189,248,.17);border-color:rgba(56,189,248,.38)}
 .sq.pre,.sq.pre:hover{background:repeating-linear-gradient(135deg,rgba(140,149,171,.34) 0 1.5px,transparent 1.5px 4.5px);border:1px solid rgba(140,149,171,.16);opacity:.75;transform:none;box-shadow:none;cursor:default}
 .mm.allpre{opacity:.5}
 .sq.has-t::after{content:"";position:absolute;inset:0;margin:auto;width:3px;height:3px;border-radius:50%;background:var(--muted)}
@@ -451,6 +461,10 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .week-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .wcol{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:18px;background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:box-shadow .3s}
 .wcol:hover{box-shadow:var(--sh)}
+.wcol.free{background:linear-gradient(180deg,rgba(56,189,248,.13),var(--panel) 46%);border:1px dashed rgba(56,189,248,.42)}
+.wcol.free .wcol-head{background:rgba(56,189,248,.1)}
+.wcol-free{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;flex:none;font-size:12px;font-weight:650;color:#38bdf8}
+.wcol-free .wcol-count{margin-left:auto}
 .wcol.pre{background:var(--hatch);border-style:dashed;opacity:.6}
 .wcol.pre:hover{box-shadow:none}
 .wcol.pre .wcol-head{background:none;cursor:default;color:var(--muted)}
@@ -557,7 +571,29 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .day-head.r-ok{background:var(--g-ok);color:#3a2500}
 .day-head.r-bad{background:var(--g-bad);color:#fff}
 [data-theme=light] .day-head.r-great .icon-btn.ghost,[data-theme=light] .day-head.r-bad .icon-btn.ghost,[data-theme=light] .day-head.r-great .pill,[data-theme=light] .day-head.r-bad .pill{background:rgba(255,255,255,.18)}
+.day-head.free{background:linear-gradient(135deg,#0e7490,#1e3a8a);color:#fff}
 .day-head.flash{animation:flash .7s ease-out}
+/* tarjeta del día libre (Hoy y ventana del día) */
+.free-card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(56,189,248,.2),var(--panel) 70%);border-color:rgba(56,189,248,.35)}
+.free-card::after{content:"🌴";position:absolute;right:-6px;bottom:-22px;font-size:116px;opacity:.2;transform:rotate(-8deg);pointer-events:none}
+.free-card h3{font-size:19px}
+.free-card p{margin:8px 0 2px;max-width:46ch;line-height:1.55;color:var(--muted);font-size:13.5px;position:relative}
+.free-card p b{color:var(--text)}
+.free-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative}
+.free-tags span{font-size:12px;font-weight:650;padding:5px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--text);border:1px solid rgba(56,189,248,.3)}
+.free-box{margin:10px 0 6px;padding:16px 18px;border-radius:16px}
+.free-box h3{font-size:16px}
+.free-box::after{font-size:78px;top:-12px;bottom:auto;right:8px}
+/* interruptor */
+.switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:var(--border-2);transition:background .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.switch.on{background:#0ea5e9}
+.switch.on::after{transform:translateX(18px)}
+.opt-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--border);position:relative}
+.opt-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.opt-row b{font-size:14px}
+.opt-row span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.free-card .opt-row{background:color-mix(in srgb,var(--panel) 70%,transparent)}
 @keyframes flash{from{filter:brightness(1.45) saturate(1.3)}to{filter:none}}
 .dh-deco{position:absolute;right:-6px;bottom:-52px;font-size:200px;font-weight:850;line-height:1;opacity:.13;letter-spacing:-.07em;pointer-events:none}
 .dh-top{display:flex;align-items:center;justify-content:space-between;position:relative}
@@ -942,7 +978,8 @@ button.rm-goal:hover{background:var(--panel-2)}
   .cal-cell.rated:hover{box-shadow:none}
   .cc-num{font-size:13.5px}
   .cal-cell.today .cc-num{padding:0 5px;border-radius:6px}
-  .cc-tasks,.cc-note,.cc-pre,.cc-badge{display:none}
+  .cc-tasks,.cc-note,.cc-pre,.cc-badge,.cc-free-l{display:none}
+  .cc-free{font-size:10px}
   .cc-st{position:absolute;right:3px;top:3px;font-size:9px}
   .cc-bar{left:6px;right:6px;bottom:6px}
   .mes-side{overflow:visible;gap:14px}
@@ -971,6 +1008,7 @@ button.rm-goal:hover{background:var(--panel-2)}
   .wch-zoom{grid-area:zoom;position:static;opacity:.65}
   .wch-zoom svg{width:18px;height:18px}
   .wcol-rate{gap:14px;padding:12px 14px 4px}
+  .wcol-free{padding:10px 14px 4px}
   .rdot{width:28px;height:28px;border-width:2.5px}
   .wcol-count{font-size:12.5px}
   .wcol-body{overflow:visible;flex:none;padding:0 9px}
@@ -1179,7 +1217,7 @@ const ICON = {
 
 /* ================= datos ================= */
 let migrated = false;
-const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], settings: { since: todayKey(), theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
+const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], settings: { since: todayKey(), freeSundays: true, theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
 function load() {
   let raw = null;
   if (typeof window.__RUMBO_DATA__ === 'string') raw = window.__RUMBO_DATA__;
@@ -1269,6 +1307,9 @@ window.addEventListener('beforeunload', flush);
 
 const getDay = k => state.days[k];
 const isPre = k => k < state.settings.since;
+// Domingos libres: no se valoran y no cuentan para rachas, porcentajes ni resúmenes (se puede quitar).
+const freeOn = () => state.settings.freeSundays !== false;
+const isFree = k => freeOn() && parseKey(k).getDay() === 0;
 const ensureDay = k => state.days[k] || (state.days[k] = { rating: null, note: '', tasks: [] });
 function tidy(k) { const d = state.days[k]; if (d && !d.rating && !(d.note || '').trim() && !(d.tasks || []).length) delete state.days[k]; }
 const goalById = id => state.goals.find(g => g.id === id);
@@ -1311,36 +1352,46 @@ function monthStats(y, m) {
   const n = new Date(y, m + 1, 0).getDate();
   const c = { great: 0, good: 0, ok: 0, bad: 0, rated: 0, days: n, tdone: 0, ttotal: 0 };
   for (let i = 1; i <= n; i++) {
-    const d = getDay(`${y}-${pad(m + 1)}-${pad(i)}`); if (!d) continue;
+    const k = `${y}-${pad(m + 1)}-${pad(i)}`, d = getDay(k); if (!d || isFree(k)) continue;
     if (RATINGS[d.rating]) { c[d.rating]++; c.rated++; }
     c.ttotal += d.tasks.length; c.tdone += d.tasks.filter(t => t.done).length;
   }
   return c;
 }
-// días del mes que ya han pasado desde que empezaste a usar Rumbo
-function elapsedDays(y, m) {
+// días del mes que ya han pasado desde que empezaste a usar Rumbo (los libres, aparte)
+function pastDays(y, m) {
   const tk = todayKey(), n = new Date(y, m + 1, 0).getDate(), since = state.settings.since;
   const first = `${y}-${pad(m + 1)}-01`, last = `${y}-${pad(m + 1)}-${pad(n)}`;
-  const a = first > since ? first : since, b = tk < last ? tk : last;
-  return a > b ? 0 : daysBetween(a, b) + 1;
+  const a = first > since ? first : since, b = tk < last ? tk : last, out = [];
+  for (let k = a; k <= b; k = addDays(k, 1)) out.push(k);
+  return out;
 }
+const elapsedDays = (y, m) => pastDays(y, m).filter(k => !isFree(k)).length;
+const freeDays = (y, m) => pastDays(y, m).filter(isFree).length;
 function preDays(y, m) {
   const n = new Date(y, m + 1, 0).getDate(), first = `${y}-${pad(m + 1)}-01`, since = state.settings.since;
   if (since <= first) return 0;
   return Math.min(n, daysBetween(first, since));
 }
+// Racha de días verdes: los días libres se saltan (ni suman ni la rompen).
 function currentStreak() {
   let k = todayKey();
   const t = getDay(k);
-  if (t && t.rating && !isGreen(t.rating)) return 0;
-  if (!t || !isGreen(t.rating)) k = addDays(k, -1);
+  if (!isFree(k) && t && t.rating && !isGreen(t.rating)) return 0;
+  if (isFree(k) || !t || !isGreen(t.rating)) k = addDays(k, -1);
   let n = 0;
-  while (getDay(k) && isGreen(getDay(k).rating)) { n++; k = addDays(k, -1); }
+  while (!isPre(k)) {
+    if (isFree(k)) { k = addDays(k, -1); continue; }
+    const d = getDay(k);
+    if (!d || !isGreen(d.rating)) break;
+    n++; k = addDays(k, -1);
+  }
   return n;
 }
 function bestStreak(from, to) {
   let best = 0, cur = 0;
   for (let k = from; k <= to; k = addDays(k, 1)) {
+    if (isFree(k)) continue;
     const d = getDay(k);
     if (d && isGreen(d.rating)) { cur++; if (cur > best) best = cur; } else cur = 0;
   }
@@ -1426,6 +1477,17 @@ function updateRing(sel, p) {
 const stat = (icon, val, label, sub, i = 0) => `<div class="stat" style="--i:${i}"><div class="stat-ic">${icon}</div><div class="stat-v">${val}</div><div class="stat-l">${label}</div><div class="stat-s">${sub}</div></div>`;
 const RLEVELS = ['great', 'good', 'ok', 'bad'];
 const isGreen = r => r === 'great' || r === 'good';
+const freeSwitch = (title = '🌴 Domingos libres', sub = 'No se valoran y no cuentan para la racha ni los porcentajes') =>
+  `<div class="opt-row"><div><b>${title}</b><span>${sub}</span></div><button class="switch ${freeOn() ? 'on' : ''}" role="switch" aria-checked="${freeOn()}" aria-label="Domingos libres" data-act="free-sun"></button></div>`;
+function freeCard(k, i, inModal) {
+  const today = k === todayKey();
+  return `<div class="card free-card ${inModal ? 'free-box' : ''}" ${i != null ? `style="--i:${i}"` : ''}>
+    <h3>${today ? '🌴 Hoy es tu día libre' : '🌴 Domingo libre'}</h3>
+    <p>Los domingos <b>no cuentan</b>: no hace falta valorar el día y tu racha no se rompe. ${today ? 'Descansa, sal, haz lo que te apetezca.' : 'Es tu día para descansar.'}</p>
+    <div class="free-tags"><span>🔥 La racha sigue</span><span>📊 Fuera de los porcentajes</span><span>✅ Tareas opcionales</span></div>
+    ${inModal ? freeSwitch('Domingos libres', 'Desactívalo si quieres que vuelvan a contar') : ''}
+  </div>`;
+}
 const rateButtons = (k, r) => RLEVELS.map(x => `<button class="rate-btn rb-${x} ${r === x ? 'sel' : ''} ${r && r !== x ? 'dim' : ''}" data-act="rate" data-day="${k}" data-r="${x}"><span class="re">${RATINGS[x].emoji}</span><span class="rl">${RATINGS[x].short}</span></button>`).join('');
 const chip = g => { const i = deadlineInfo(g); return `<span class="dl ${i.c}">${i.t}</span>`; };
 const mstep = (label, act, extra = '') => `<div class="mstep"><button data-act="${act}" data-d="-1" ${extra} title="Mes anterior">${ICON.left}</button><span>${label}</span><button data-act="${act}" data-d="1" ${extra} title="Mes siguiente">${ICON.right}</button></div>`;
@@ -1775,10 +1837,10 @@ function viewHoy() {
   </header>
   <div class="hoy-grid">
     <div class="col">
-      <div class="card rate-card ${d.rating ? 'r-' + d.rating : ''}" style="--i:1">
+      ${isFree(k) ? freeCard(k, 1) : `<div class="card rate-card ${d.rating ? 'r-' + d.rating : ''}" style="--i:1">
         <div class="card-head"><div><h3>¿Cómo va tu día?</h3><span class="muted">${d.rating ? RATINGS[d.rating].emoji + ' ' + RATINGS[d.rating].label : 'Aún sin valorar: elige un color'}</span></div></div>
         <div class="rate-row big">${rateButtons(k, d.rating)}</div>
-      </div>
+      </div>`}
       <div class="card" style="--i:2">
         <div class="card-head">
           <div><h3>Tareas de hoy</h3><span class="muted">${tTot ? `${tDone} de ${tTot} completadas` : 'Planifica tu día'}</span></div>
@@ -1794,7 +1856,7 @@ function viewHoy() {
       ${statusHero(0, true)}
       <div class="stats">
         ${stat('🟢', ms.great + ms.good, ms.great + ms.good === 1 ? 'día verde este mes' : 'días verdes este mes', `${ms.rated} de ${elapsedDays(now.getFullYear(), now.getMonth())} días valorados`, 1)}
-        ${stat('🔥', streak, streak === 1 ? 'día de racha' : 'días de racha', 'días verdes seguidos', 2)}
+        ${stat('🔥', streak, streak === 1 ? 'día de racha' : 'días de racha', freeOn() ? 'verdes seguidos · sin domingos' : 'días verdes seguidos', 2)}
         ${stat('✅', `${ms.tdone}<small>/${ms.ttotal}</small>`, 'tareas del mes', ms.ttotal ? Math.round(ms.tdone / ms.ttotal * 100) + '% completadas' : 'sin tareas aún', 3)}
         ${stat('🎯', active.length, active.length === 1 ? 'meta en curso' : 'metas en curso', `progreso medio ${avg}%`, 4)}
       </div>
@@ -1803,7 +1865,7 @@ function viewHoy() {
         <div class="week">${week.map(wk => {
           const dd = getDay(wk), dt = parseKey(wk), n = dd ? dd.tasks.length : 0;
           if (isPre(wk)) return `<span class="wday pre" title="Antes de empezar a usar Rumbo"><span class="wl">${DOW_SHORT[(dt.getDay() + 6) % 7]}</span><span class="wc">${dt.getDate()}</span><span class="wt">—</span></span>`;
-          return `<button class="wday ${wk === k ? 'today' : ''} ${wk > k ? 'future' : ''}" data-act="open-day" data-day="${wk}" data-origin="wk-${wk}"><span class="wl">${DOW_SHORT[(dt.getDay() + 6) % 7]}</span><span class="wc ${dd && dd.rating ? 'r-' + dd.rating : ''}">${dt.getDate()}</span><span class="wt">${n ? plural(n, 'tarea', 'tareas') : '·'}</span></button>`;
+          return `<button class="wday ${wk === k ? 'today' : ''} ${wk > k ? 'future' : ''}" data-act="open-day" data-day="${wk}" data-origin="wk-${wk}"><span class="wl">${DOW_SHORT[(dt.getDay() + 6) % 7]}</span><span class="wc ${isFree(wk) ? 'free' : dd && dd.rating ? 'r-' + dd.rating : ''}">${dt.getDate()}</span><span class="wt ${isFree(wk) && !n ? 'free' : ''}">${n ? plural(n, 'tarea', 'tareas') : isFree(wk) ? '🌴 libre' : '·'}</span></button>`;
         }).join('')}</div>
       </div>
       ${pathCard(4)}
@@ -1842,7 +1904,7 @@ function viewCal() {
   const body = c.level === 'year' ? yearBody() : c.level === 'month' ? monthBody() : weekBody();
   return `
   <header class="vhead">
-    <div class="z-fade"><div class="kicker">${t.k}</div><h1>${t.h}</h1>${c.level === 'year' ? '<div class="legend-inline"><span><i class="dot r-great"></i>Excelente</span><span><i class="dot r-good"></i>Bueno</span><span><i class="dot r-ok"></i>Regular</span><span><i class="dot r-bad"></i>Malo</span><span><i class="dot"></i>Sin valorar</span>' + (state.settings.since > (c.span === 'path' ? pathMonths()[0] : c.y + '-01') + '-01' ? '<span><i class="dot pre"></i>Antes de empezar</span>' : '') + '</div>' : ''}</div>
+    <div class="z-fade"><div class="kicker">${t.k}</div><h1>${t.h}</h1>${c.level === 'year' ? '<div class="legend-inline"><span><i class="dot r-great"></i>Excelente</span><span><i class="dot r-good"></i>Bueno</span><span><i class="dot r-ok"></i>Regular</span><span><i class="dot r-bad"></i>Malo</span><span><i class="dot"></i>Sin valorar</span>' + (freeOn() ? '<span><i class="dot free"></i>Domingo libre</span>' : '') + (state.settings.since > (c.span === 'path' ? pathMonths()[0] : c.y + '-01') + '-01' ? '<span><i class="dot pre"></i>Antes de empezar</span>' : '') + '</div>' : ''}</div>
     <div class="hbtns">
       ${c.level === 'year' ? `<div class="seg sm">${[['path', '🧭 Camino'], ['year', `Año ${c.y}`]].map(([v, l]) => `<button class="${c.span === v ? 'on' : ''}" data-act="cal-span" data-s="${v}">${l}</button>`).join('')}</div>` : ''}
       ${zoomCtl()}
@@ -1863,12 +1925,12 @@ function touchTip() {
   return '<b>Abre dos dedos</b> sobre un día para ampliarlo y <b>júntalos</b> para volver al mes. <b>Desliza de lado</b> para cambiar de semana.';
 }
 function calCell(k, out, today, i) {
-  const d = getDay(k), dt = parseKey(k), r = d && d.rating, tasks = d ? d.tasks : [];
+  const d = getDay(k), dt = parseKey(k), free = isFree(k), r = !free && d && d.rating, tasks = d ? d.tasks : [];
   if (isPre(k)) return `<div class="cal-cell pre ${out ? 'out' : ''}" style="--i:${i}" data-zday="${k}" title="Antes de empezar a usar Rumbo"><div class="cc-top"><span class="cc-num">${dt.getDate()}</span></div>${out ? '' : '<span class="cc-pre">Antes de empezar</span>'}</div>`;
   const done = tasks.filter(t => t.done).length;
-  return `<button class="cal-cell ${r ? 'rated r-' + r : ''} ${out ? 'out' : ''} ${today ? 'today' : ''}" style="--i:${i}" data-act="open-day" data-day="${k}" data-origin="cal-${k}" data-zday="${k}">
-    <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Actualizaste tu estado este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}</div>
-    <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>
+  return `<button class="cal-cell ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${out ? 'out' : ''} ${today ? 'today' : ''}" style="--i:${i}" data-act="open-day" data-day="${k}" data-origin="cal-${k}" data-zday="${k}" ${free ? 'title="Domingo libre: no cuenta"' : ''}>
+    <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Actualizaste tu estado este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}${free ? '<span class="cc-free">🌴</span>' : ''}</div>
+    <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>${free && !out ? '<span class="cc-free-l">Libre</span>' : ''}
     ${d && (d.note || '').trim() ? '<span class="cc-note" title="Tiene notas">✎</span>' : ''}
     ${tasks.length ? `<div class="cc-bar"><i style="width:${done / tasks.length * 100}%"></i></div>` : ''}
   </button>`;
@@ -1913,6 +1975,7 @@ function monthBody() {
         <div class="legend">
           ${RLEVELS.map(r => `<div class="lg-row"><span class="dot r-${r}"></span><span>${RATINGS[r].label}</span><b>${s[r]}</b></div>`).join('')}
           <div class="lg-row muted"><span class="dot"></span><span>Sin valorar</span><b>${unrated}</b></div>
+          ${freeOn() && freeDays(y, m) ? `<div class="lg-row muted" title="No cuentan para la racha ni los porcentajes"><span class="dot free"></span><span>Domingos libres</span><b>${freeDays(y, m)}</b></div>` : ''}
           ${preDays(y, m) ? `<div class="lg-row muted"><span class="dot pre"></span><span>Antes de empezar</span><b>${preDays(y, m)}</b></div>` : ''}
         </div>
       </div>
@@ -1941,6 +2004,7 @@ function yearBody() {
     for (let dd = 1; dd <= n; dd++) {
       const k = `${mk}-${pad(dd)}`, D = getDay(k), r = D && D.rating, nt = D ? D.tasks.length : 0;
       if (isPre(k)) { sq += `<span class="sq pre" data-zday="${k}" title="${dd} de ${name} · antes de empezar"></span>`; continue; }
+      if (isFree(k)) { sq += `<button class="sq free ${k === tk ? 'today' : ''} ${k > tk ? 'future' : ''} ${nt ? 'has-t' : ''}" data-act="open-day" data-day="${k}" data-origin="sq-${k}" data-zday="${k}" data-tip="${k}"></button>`; continue; }
       sq += `<button class="sq ${r ? 'rated r-' + r : ''} ${k === tk ? 'today' : ''} ${k > tk ? 'future' : ''} ${nt ? 'has-t' : ''}" data-act="open-day" data-day="${k}" data-origin="sq-${k}" data-zday="${k}" data-tip="${k}"></button>`;
     }
     return `<div class="mm card ${mk === nm ? 'now' : ''} ${preDays(y, m) === n ? 'allpre' : ''}" data-zgroup data-y="${y}" data-m="${m}" data-mi="${y}-${m}" style="--m:${i};--i:${i}">
@@ -1965,16 +2029,16 @@ function yearBody() {
   <div class="year-grid">${months}</div>`;
 }
 function weekCol(k, tk, i) {
-  const d = getDay(k), dt = parseKey(k), r = d && d.rating, ts = d ? d.tasks : [], dn = ts.filter(t => t.done).length;
+  const d = getDay(k), dt = parseKey(k), free = isFree(k), r = !free && d && d.rating, ts = d ? d.tasks : [], dn = ts.filter(t => t.done).length;
   if (isPre(k)) return `<div class="wcol pre" style="--i:${i}" data-zday="${k}"><div class="wcol-head"><span class="wch-dow">${DOW[dt.getDay()]}</span><span class="wch-num">${dt.getDate()}</span><span class="wch-sub">${cap(MONTHS[dt.getMonth()])}</span></div><div class="wcol-pre">Antes de empezar<br>a usar Rumbo</div></div>`;
-  return `<div class="wcol ${r ? 'rated r-' + r : ''} ${k === tk ? 'today' : ''}" style="--i:${i}" data-zday="${k}" data-origin="wc-${k}">
+  return `<div class="wcol ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${k === tk ? 'today' : ''}" style="--i:${i}" data-zday="${k}" data-origin="wc-${k}">
     <button class="wcol-head" data-act="open-day" data-day="${k}" title="Ampliar el día">
       <span class="wch-dow">${DOW[dt.getDay()]}${k === tk ? ' · hoy' : ''}</span>
       <span class="wch-num">${dt.getDate()}</span>
-      <span class="wch-sub">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].short : cap(MONTHS[dt.getMonth()])}</span>
+      <span class="wch-sub">${free ? '🌴 Día libre' : r ? RATINGS[r].emoji + ' ' + RATINGS[r].short : cap(MONTHS[dt.getMonth()])}</span>
       <i class="wch-zoom">${ICON.expand}</i>
     </button>
-    <div class="wcol-rate">${RLEVELS.map(x => `<button class="rdot rd-${x} ${r === x ? 'on' : ''}" data-act="rate" data-day="${k}" data-r="${x}" title="${RATINGS[x].label}"></button>`).join('')}${ts.length ? `<span class="wcol-count">${dn}/${ts.length}</span>` : ''}</div>
+    ${free ? `<div class="wcol-free">No cuenta · descansa${ts.length ? `<span class="wcol-count">${dn}/${ts.length}</span>` : ''}</div>` : `<div class="wcol-rate">${RLEVELS.map(x => `<button class="rdot rd-${x} ${r === x ? 'on' : ''}" data-act="rate" data-day="${k}" data-r="${x}" title="${RATINGS[x].label}"></button>`).join('')}${ts.length ? `<span class="wcol-count">${dn}/${ts.length}</span>` : ''}</div>`}
     <div class="wcol-body">${taskList(k, true)}</div>
     <div class="wcol-add"><input class="input sm" data-bind="draft" data-day="${k}" data-ctx="w" data-fk="w-add-${k}" placeholder="+ Añadir tarea" value="${esc(ui.draft[k] || '')}" autocomplete="off"></div>
     ${ts.length ? `<div class="wcol-bar"><i style="width:${dn / ts.length * 100}%"></i></div>` : ''}
@@ -2063,10 +2127,10 @@ function viewMetas() {
 /* ================= modales ================= */
 function dayModal(k) {
   const d = getDay(k) || { rating: null, note: '', tasks: [] }, dt = parseKey(k), tk = todayKey();
-  const r = d.rating, n = d.tasks.length, dn = d.tasks.filter(t => t.done).length;
+  const free = isFree(k), r = free ? null : d.rating, n = d.tasks.length, dn = d.tasks.filter(t => t.done).length;
   const rel = k === tk ? 'Hoy' : k === addDays(tk, -1) ? 'Ayer' : k === addDays(tk, 1) ? 'Mañana' : '';
   return `
-  <div class="mhead day-head ${r ? 'r-' + r : ''} ${ui.justRated === k ? 'flash' : ''}">
+  <div class="mhead day-head ${free ? 'free' : r ? 'r-' + r : ''} ${ui.justRated === k ? 'flash' : ''}">
     <div class="dh-deco">${dt.getDate()}</div>
     <div class="dh-top">
       <span class="pill">${rel ? rel + ' · ' : ''}${cap(DOW[dt.getDay()])}</span>
@@ -2077,11 +2141,11 @@ function dayModal(k) {
       </div>
     </div>
     <div class="dh-title">${dt.getDate()} de ${MONTHS[dt.getMonth()]} <span>${dt.getFullYear()}</span></div>
-    <div class="dh-sub">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Aún sin valorar'}${n ? ` · ${dn}/${n} tareas hechas` : ''}</div>
+    <div class="dh-sub">${free ? '🌴 Día libre · no cuenta' : r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Aún sin valorar'}${n ? ` · ${dn}/${n} tareas hechas` : ''}</div>
   </div>
   <div class="mbody">
-    <div class="sec-h"><h4>¿Cómo fue el día?</h4><span class="hint-k">teclas 1 · 2 · 3 · 4</span></div>
-    <div class="rate-row">${rateButtons(k, r)}</div>
+    ${free ? freeCard(k, null, true) : `<div class="sec-h"><h4>¿Cómo fue el día?</h4><span class="hint-k">teclas 1 · 2 · 3 · 4</span></div>
+    <div class="rate-row">${rateButtons(k, r)}</div>`}
     <div class="sec-h"><h4>Tareas</h4><span class="count">${dn}/${n}</span></div>
     ${n ? `<span class="bar big"><i style="width:${dn / n * 100}%"></i></span>` : ''}
     ${taskList(k)}
@@ -2932,6 +2996,7 @@ function acctModal() {
   const head = `<div class="mhead acct-head"><div class="dh-top"><span class="pill">☁️ ${s ? 'Cuenta' : 'Sincronización'}</span><div class="dh-nav"><button class="icon-btn ghost" data-act="close" title="Cerrar (Esc)">${ICON.x}</button></div></div>
     <h2>${title}</h2><p>${s ? esc(s.user.email || '') : 'Tus metas, tus días y tu estado, iguales en el Mac, el móvil y cualquier navegador.'}</p></div>`;
   const msgs = `${a.err ? `<div class="au-err">${esc(a.err)}</div>` : ''}${a.info ? `<div class="au-info">${esc(a.info)}</div>` : ''}`;
+  const opts = `<div class="sec-h" style="margin-top:22px"><h4>⚙️ Ajustes</h4></div>${freeSwitch()}`;
   const theme = `<div class="au-theme"><span>Apariencia</span><button class="btn sm" data-act="theme">${state.settings.theme === 'light' ? `${ICON.moon} Tema oscuro` : `${ICON.sun} Tema claro`}</button></div>`;
   if (s && a.mode === 'newpass') {
     return `${head}<div class="mbody"><div class="au-form">
@@ -2949,6 +3014,7 @@ function acctModal() {
       <div class="sec-h" style="margin-top:22px"><h4>📱 Úsalo en el móvil y en otros dispositivos</h4></div>
       <div class="au-url"><code>${CLOUD.web}</code><button class="btn sm" data-act="au-copy">Copiar</button></div>
       <ol class="au-steps"><li>Abre el enlace en <b>Safari</b> (iPhone) o <b>Chrome</b> (Android u ordenador).</li><li>Entra con <b>este mismo email</b> y tu contraseña.</li><li>En el iPhone pulsa <b>Compartir → «Añadir a pantalla de inicio»</b>: tendrás Rumbo como una app.</li></ol>
+      ${opts}
       ${theme}
     </div>
     <div class="mfoot"><button class="btn" data-act="au-out">Cerrar sesión</button><span class="spacer"></span><button class="btn btn-primary" data-act="close">Listo</button></div>`;
@@ -2963,6 +3029,7 @@ function acctModal() {
       ${a.mode === 'in' ? '<button class="link au-forgot" data-act="au-forgot">¿Has olvidado la contraseña?</button>' : ''}
     </div>
     <div class="au-note">🔒 Tus datos se guardan en tu propio proyecto de Supabase y solo tu cuenta puede leerlos. Sin cuenta, Rumbo sigue funcionando igual, pero solo en este dispositivo.</div>
+    ${opts}
     ${theme}
   </div>`;
 }
@@ -2987,7 +3054,7 @@ function renderSidebar() {
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.view === ui.view));
   const s = currentStreak(), tk = todayKey();
   let mini = '';
-  for (let i = 13; i >= 0; i--) { const dk = addDays(tk, -i), d = getDay(dk); mini += `<i class="${isPre(dk) ? 'pre' : d && d.rating ? 'r-' + d.rating : ''}"></i>`; }
+  for (let i = 13; i >= 0; i--) { const dk = addDays(tk, -i), d = getDay(dk); mini += `<i class="${isPre(dk) ? 'pre' : isFree(dk) ? 'free' : d && d.rating ? 'r-' + d.rating : ''}"></i>`; }
   $('#streak').innerHTML = `<div class="streak-top"><span class="flame ${s ? 'lit' : ''}">🔥</span><b>${s}</b></div><div class="streak-lbl">${s === 1 ? 'día verde seguido' : 'días verdes seguidos'}</div><div class="mini14" title="Últimos 14 días">${mini}</div>`;
   $('#themeBtn').innerHTML = state.settings.theme === 'light' ? `${ICON.moon} Tema oscuro` : `${ICON.sun} Tema claro`;
   renderAcct();
@@ -3106,7 +3173,14 @@ const act = {
     render(); toast('Sesión cerrada');
   },
   'open-day'(el) { if (isPre(el.dataset.day) || (el.classList.contains('sq') && phoneMonthTap(el))) return; openDay(el.dataset.day, el); },
+  'free-sun'(el) {
+    state.settings.freeSundays = !freeOn();
+    buzz(8);
+    commit();
+    toast(freeOn() ? '🌴 Domingos libres: ya no cuentan para la racha ni los porcentajes' : 'Los domingos vuelven a contar como un día normal');
+  },
   rate(el) {
+    if (isFree(el.dataset.day)) return;
     const k = el.dataset.day, r = el.dataset.r, d = ensureDay(k);
     d.rating = d.rating === r ? null : r;
     ui.justRated = d.rating ? k : null;
@@ -3397,7 +3471,7 @@ document.addEventListener('mouseover', e => {
   if (!el || modal) { tip.classList.remove('on'); return; }
   const k = el.dataset.tip, d = getDay(k), dt = parseKey(k), r = d && d.rating;
   const n = d ? d.tasks.length : 0, dn = d ? d.tasks.filter(t => t.done).length : 0;
-  tip.innerHTML = `<b>${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}</b><span class="${r ? 'tr-' + r : 'muted'}">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Sin valorar'}</span>${n ? `<span class="muted">${dn}/${n} tareas hechas</span>` : ''}`;
+  tip.innerHTML = `<b>${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}</b>${isFree(k) ? '<span style="color:#38bdf8">🌴 Domingo libre · no cuenta</span>' : `<span class="${r ? 'tr-' + r : 'muted'}">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Sin valorar'}</span>`}${n ? `<span class="muted">${dn}/${n} tareas hechas</span>` : ''}`;
   tip.classList.add('on');
   const rc = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = clamp(rc.left + rc.width / 2 - tw / 2, 8, innerWidth - tw - 8) + 'px';
