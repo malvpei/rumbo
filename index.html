@@ -329,6 +329,13 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .task-text{flex:1;min-width:0;outline:none;padding:3px 6px;margin:-3px -6px;border-radius:7px;word-break:break-word;cursor:text;transition:color .2s}
 .task-text:focus{background:var(--empty);box-shadow:0 0 0 2px rgba(139,92,246,.4)}
 .task.done .task-text{text-decoration:line-through;text-decoration-color:rgba(140,149,171,.8);color:var(--muted)}
+.task[data-act]{cursor:pointer}
+.task[data-act] .task-text{cursor:pointer}
+.task:focus-visible{outline:2px solid rgba(139,92,246,.6);outline-offset:1px}
+.task-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.task-spec{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.done .task-spec{opacity:.7}
+.task-has{font-style:normal;font-size:10.5px;margin-left:3px;opacity:.85}
 .task-del{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--muted);opacity:0;transition:opacity .15s,background .15s,color .15s;flex:none}
 .task:hover .task-del{opacity:1}
 .task-del:hover{background:rgba(239,68,68,.15);color:#ef4444}
@@ -573,6 +580,22 @@ body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
 .ev-sw:hover{transform:scale(1.15)}
 .ev-sw.on{box-shadow:0 0 0 2px var(--solid),0 0 0 4px var(--ec)}
 .ev-notes{min-height:62px;resize:vertical;line-height:1.5}
+/* ventana de una tarea */
+.modal.ev-modal.tk-modal{width:min(560px,calc(100vw - 48px))}
+.tk-title-row{display:flex;align-items:flex-start;gap:12px;margin-top:14px}
+.tk-head .check{width:30px;height:30px;margin-top:3px;border-color:rgba(255,255,255,.6);color:transparent}
+.tk-head .check svg{width:16px;height:16px}
+.tk-head .check:hover{border-color:#fff;color:rgba(255,255,255,.7)}
+.tk-head .check.on{background:linear-gradient(135deg,#4ade80,#059669);border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px rgba(16,185,129,.8)}
+.tk-title{margin-top:0;resize:none;overflow:hidden;line-height:1.25;padding-top:2px;transition:opacity .2s}
+.tk-head.done .tk-title{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.6);opacity:.75}
+.tk-sec{display:flex;align-items:baseline;gap:10px;margin:6px 0 -2px}
+.tk-sec h4{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tk-saved{margin-left:auto;font-size:12px;color:var(--faint);opacity:0;transition:opacity .3s}
+.tk-saved.on{opacity:1}
+textarea.input.tk-spec{resize:none;min-height:190px}
+.tk-spec{min-height:190px;resize:none;overflow:hidden;font-size:15px;line-height:1.65;padding:14px 16px}
+.tk-body .note-tip{margin:-4px 0 0}
 .ostrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border);flex:none}
 .ostrip-l{font-weight:700;font-size:13px;margin-right:4px}
 .week-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
@@ -1189,6 +1212,9 @@ button.rm-goal:hover{background:var(--panel-2)}
   .ev-dur{padding:5px 9px;font-size:11.5px}
   .ev-colors{gap:7px}
   .ev-sw{width:24px;height:24px}
+  .modal.ev-modal,.modal.ev-modal.tk-modal{width:100vw}
+  textarea.input.tk-spec{min-height:150px;font-size:16px}
+  .task-spec{font-size:13px}
   .week-grid{display:flex;flex-direction:column;gap:10px}
   .wcol{min-height:0;flex:none}
   .wcol-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num dow zoom" "num sub zoom";column-gap:12px;row-gap:1px;align-items:center;padding:11px 14px}
@@ -1719,7 +1745,8 @@ function taskList(k, compact = false) {
   return `<div class="task-list">${ts.map(t => {
     const g = t.goalId && goalById(t.goalId);
     const tag = g ? (compact ? `<i class="gdot" style="--gc:${g.color}" title="${esc(g.title)}"></i>` : `<span class="gchip" style="--gc:${g.color}">${g.emoji} ${esc(g.title || 'Meta')}</span>`) : '';
-    return `<div class="task ${t.done ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}"><button class="check ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-toggle" data-day="${k}" data-id="${t.id}" title="Marcar como hecha">${ICON.check}</button><span class="task-text" contenteditable="plaintext-only" spellcheck="false" data-bind="task-text" data-day="${k}" data-id="${t.id}">${esc(t.text)}</span>${t.from && !compact ? `<span class="from">desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
+    const sp = (t.spec || '').trim(), sp1 = sp && plainText(sp).split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean).join(' · ');
+    return `<div class="task ${t.done ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-toggle" data-day="${k}" data-id="${t.id}" title="Marcar como hecha">${ICON.check}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${t.from && !compact ? `<span class="from">desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
   }).join('')}</div>`;
 }
 function goalOptions(k, sel) {
@@ -2928,6 +2955,11 @@ function renderModal() {
   const box = $('#modal');
   if (modal.type === 'note') { box.className = 'modal note-modal'; box.style.removeProperty('--gc'); box.innerHTML = noteModal(); noteGrow($('#modal .note-body')); noteGrow($('#modal .note-title-in')); noteSavedLabel(); return; }
   if (modal.type === 'nt') { box.className = 'modal note-modal nt-modal'; box.style.removeProperty('--gc'); box.innerHTML = ntModal(); noteGrow($('#modal .note-body')); noteGrow($('#modal .note-title-in')); ntLabel(ntWords()); return; }
+  if (modal.type === 'task') {
+    if (!findTask(modal.k, modal.id)) { const mm = modal; setTimeout(() => { if (modal === mm) closeModal(true); }); return; }
+    box.className = 'modal ev-modal tk-modal'; box.style.removeProperty('--gc'); box.innerHTML = taskModal();
+    noteGrow($('#modal .tk-title')); noteGrow($('#modal .tk-spec')); return;
+  }
   if (modal.type === 'ev') { box.className = 'modal ev-modal'; box.style.removeProperty('--gc'); box.innerHTML = evModal(); return; }
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
   if (modal.type === 'path') { box.className = 'modal path-modal'; box.style.removeProperty('--gc'); box.innerHTML = pathModal(); return; }
@@ -2989,6 +3021,7 @@ function closeModal(instant) {
   if (m.type === 'day') tidy(m.day);
   if (m.type === 'note') noteLeave(m);
   if (m.type === 'nt') ntLeave(m);
+  if (m.type === 'task') tkLeave(m);
   modal = null; ui.emojiOpen = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   commit();
@@ -3016,8 +3049,61 @@ function closeModal(instant) {
   ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 340, easing: 'ease-in', fill: 'forwards' });
   box.animate(frames, { duration: 340, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).onfinish = finish;
 }
+// Ventana de una tarea: se abre al hacer clic en ella; todo se guarda solo mientras escribes
+function tkWhen(k) {
+  const dt = parseKey(k), tk = todayKey(), rel = k === tk ? 'Hoy' : k === addDays(tk, 1) ? 'Mañana' : k === addDays(tk, -1) ? 'Ayer' : '';
+  return `${rel ? rel + ' · ' : ''}${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}`;
+}
+function openTask(k, id, el) {
+  const t = findTask(k, id); if (!t) return;
+  const back = modal && modal.type === 'day' ? modal : null;
+  const oEl = el && el.closest ? el.closest('[data-origin]') : null;
+  openModal({ type: 'task', k, id, back, orig: t.text, origin: back ? null : (oEl ? oEl.dataset.origin : null) }, oEl);
+  if (PHONE.matches) return; // en el móvil no se abre el teclado hasta que tocas donde quieres escribir
+  const sp = $('#modal .tk-spec');
+  if (sp) { sp.focus({ preventScroll: true }); const L = sp.value.length; sp.setSelectionRange(L, L); }
+}
+function taskModal() {
+  const m = modal, t = findTask(m.k, m.id), g = t.goalId && goalById(t.goalId);
+  let opts = goalOptions(m.k, t.goalId || '');
+  if (g && !opts.includes(`value="${g.id}"`)) opts += `<option value="${g.id}" selected>${g.emoji} ${esc(trunc(g.title || 'Sin título', 24))}</option>`;
+  return `
+  <div class="mhead ev-head tk-head ${t.done ? 'done' : ''}" style="--ec:${g ? g.color : COLORS[0]}">
+    <div class="dh-top"><span class="pill tk-pill">✅ ${tkWhen(m.k)}</span><div class="dh-nav"><button class="icon-btn ghost" data-act="close" title="Cerrar (Esc)">${ICON.x}</button></div></div>
+    <div class="tk-title-row">
+      <button class="check ${t.done ? 'on' : ''}" data-act="tk-done" title="${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}">${ICON.check}</button>
+      <textarea class="ev-title tk-title" rows="1" data-bind="tk-text" data-fk="tk-text" placeholder="¿Qué hay que hacer?" maxlength="300" spellcheck="false">${esc(t.text)}</textarea>
+    </div>
+  </div>
+  <div class="mbody ev-body tk-body">
+    <div class="ev-row"><span class="ev-ic">📅</span><input class="input" type="date" data-bind="tk-day" value="${m.k}" min="${state.settings.since}" aria-label="Día"></div>
+    <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="tk-goal" aria-label="Meta"><option value="">Sin meta</option>${opts}</select></div>
+    <div class="tk-sec"><h4>📝 Especificaciones</h4><span class="tk-saved">Guardado</span></div>
+    <textarea class="input tk-spec" data-bind="tk-spec" data-fk="tk-spec" placeholder="Detalles, pasos, enlaces, cantidades… todo lo que necesites para hacerla bien.">${esc(t.spec || '')}</textarea>
+    <p class="note-tip">Se guarda sola mientras escribes.</p>
+  </div>
+  <div class="mfoot"><button class="btn ghost-danger" data-act="tk-del">${ICON.trash} Eliminar</button><span class="spacer"></span><button class="btn btn-primary" data-act="close">${ICON.check} Listo</button></div>`;
+}
+let tkSavedT = null;
+function tkSaved() {
+  const el = $('#modal .tk-saved'); if (!el) return;
+  el.classList.add('on'); clearTimeout(tkSavedT); tkSavedT = setTimeout(() => el.classList.remove('on'), 1600);
+}
+// Al salir: el título no se queda vacío y unas especificaciones en blanco no se guardan
+function tkLeave(m) {
+  if (!m || m.type !== 'task' || m.left) return;
+  m.left = true;
+  if (m.deleted) return;
+  const t = findTask(m.k, m.id); if (!t) return;
+  t.text = (t.text || '').trim() || m.orig || 'Tarea';
+  if (t.spec != null && !String(t.spec).trim()) delete t.spec;
+}
 // Cerrar, o volver a la ventana anterior (p. ej. de "camino" a la meta desde la que se abrió).
-function closeOrBack() { if (modal && modal.back) openModal(modal.back); else closeModal(); }
+function closeOrBack() {
+  const m = modal;
+  if (m && m.type === 'task') tkLeave(m);
+  if (m && m.back) { openModal(m.back); if (m.type === 'task') save(); } else closeModal();
+}
 function openDay(k, el) {
   const oEl = el && (el.dataset.origin ? el : el.closest('#main [data-origin]'));
   const o = oEl && oEl.dataset.origin;
@@ -4078,6 +4164,25 @@ const act = {
     if (row) row.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(30px) scale(.95)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = go; else go();
   },
   'task-add'(el) { addTask(el.dataset.day, el.dataset.ctx); },
+  'task-open'(el) { openTask(el.dataset.day, el.dataset.id, el); },
+  'tk-done'(el) {
+    const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
+    t.done = !t.done;
+    el.classList.toggle('on', t.done); el.title = t.done ? 'Marcar como pendiente' : 'Marcar como hecha';
+    const h = $('#modal .tk-head'); if (h) h.classList.toggle('done', t.done);
+    el.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.6)' });
+    if (t.done) { buzz(9); burst(el, CONF.good, 14); } else buzz(5);
+    save();
+  },
+  async 'tk-del'() {
+    const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
+    if ((t.spec || '').trim() && !await confirmBox('¿Eliminar esta tarea?', 'Se borrarán también sus especificaciones. No se puede deshacer.', 'Eliminar')) return;
+    if (modal !== m) return;
+    const d = getDay(m.k); if (d) { d.tasks = d.tasks.filter(x => x !== t); tidy(m.k); }
+    m.deleted = true; m.origin = null; buzz(8);
+    if (m.back) { openModal(m.back); save(); } else closeModal();
+    toast('Tarea eliminada');
+  },
   'day-prev'() { shiftDay(-1); },
   'day-next'() { shiftDay(1); },
   close() { closeOrBack(); },
@@ -4253,6 +4358,14 @@ document.addEventListener('input', e => {
   switch (b) {
     case 'draft': ui.draft[k] = el.value; break;
     case 'ev-t': if (modal && modal.type === 'ev') modal.d.t = el.value; break;
+    case 'tk-text': case 'tk-spec': {
+      if (!modal || modal.type !== 'task') break;
+      const t = findTask(modal.k, modal.id); if (!t) break;
+      if (b === 'tk-text') { if (el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' '); t.text = el.value; }
+      else t.spec = el.value;
+      noteGrow(el); tkSaved(); save();
+      break;
+    }
     case 'nt-title': case 'nt-text': {
       if (!modal || modal.type !== 'nt') break;
       if (b === 'nt-title' && el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' ');
@@ -4302,6 +4415,21 @@ document.addEventListener('change', e => {
     else { d.g = el.value; d.c = null; evRefresh(); } // al elegir meta, el bloque toma su color
     return;
   }
+  if (modal && modal.type === 'task' && (b === 'tk-goal' || b === 'tk-day')) {
+    const m = modal, t = findTask(m.k, m.id); if (!t) return;
+    if (b === 'tk-goal') {
+      t.goalId = el.value || null;
+      const g = t.goalId && goalById(t.goalId), h = $('#modal .tk-head'); if (h) h.style.setProperty('--ec', g ? g.color : COLORS[0]);
+    } else {
+      const k2 = el.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k2) || k2 === m.k) return;
+      const from = getDay(m.k); if (from) { from.tasks = from.tasks.filter(x => x !== t); tidy(m.k); }
+      ensureDay(k2).tasks.push(t); m.k = k2;
+      const pl = $('#modal .tk-pill'); if (pl) { pl.textContent = '✅ ' + tkWhen(k2); pl.animate([{ transform: 'scale(.85)' }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1.5)' }); }
+      toast(`📅 Tarea movida al ${fmtShort(k2)}`);
+    }
+    buzz(5); tkSaved(); save(); return;
+  }
   if (modal && modal.type === 'nt' && b === 'nt-stage') {
     modal.d.stage = el.value;
     const ic = $('#modal .note-icon');
@@ -4343,6 +4471,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.isComposing && (b === 'au-email' || b === 'au-pass')) { e.preventDefault(); authSubmit(); return; }
   if (e.key === 'Enter' && !e.isComposing && modal && modal.type === 'ev' && (b === 'ev-t' || b === 'ev-s' || b === 'ev-e' || (b === 'ev-n' && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); evSave(); return; }
   if (e.key === 'Enter' && el.matches && el.matches('#main .ev[data-act]')) { e.preventDefault(); act['ev-open'](el); return; }
+  if (e.key === 'Enter' && el.matches && el.matches('.task[data-act="task-open"]')) { e.preventDefault(); act['task-open'](el); return; }
+  if (modal && modal.type === 'task' && e.key === 'Enter' && !e.isComposing) {
+    if (e.metaKey || e.ctrlKey) { e.preventDefault(); closeOrBack(); return; }
+    if (b === 'tk-text') { e.preventDefault(); const sp = $('#modal .tk-spec'); if (sp) { sp.focus(); const L = sp.value.length; sp.setSelectionRange(L, L); } return; }
+  }
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
     if (b === 'draft') { e.preventDefault(); addTask(el.dataset.day, el.dataset.ctx); return; }
     if (b === 'ms-draft') { e.preventDefault(); addMilestone(); return; }
