@@ -349,14 +349,9 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .lvl-month,.lvl-week{flex:1;min-height:0;display:flex;flex-direction:column}
 .mes{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;flex:1;min-height:560px}
 .cal-wrap{display:flex;flex-direction:column;padding:16px 16px 16px 10px;min-height:0}
-.cal-dow{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));gap:8px;padding:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 .cal-dow span{padding-left:10px}
-.cal-dow span:first-child{padding:0}
-.cal{flex:1;display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));gap:8px;min-height:0}
-.wk-gutter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:10px;color:var(--faint);font-size:10px;font-weight:750;letter-spacing:.03em;transition:background .2s,color .2s}
-.wk-gutter svg{width:15px;height:15px;opacity:.35;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.6)}
-.wk-gutter:hover{background:var(--panel-2);color:var(--accent-2)}
-.wk-gutter:hover svg{opacity:1;transform:scale(1.25)}
+.cal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-height:0}
 .cal-cell{position:relative;display:flex;flex-direction:column;gap:4px;padding:8px 9px 14px;border-radius:14px;background:var(--empty);border:1px solid var(--border);overflow:hidden;min-height:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s,opacity .2s}
 .cal-cell.rated::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 46%);pointer-events:none}
 .cal-cell:hover{transform:scale(1.12);z-index:4;box-shadow:0 24px 46px -14px rgba(0,0,0,.75);background-color:var(--solid-2)}
@@ -465,26 +460,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .legend-inline{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 .legend-inline span{display:flex;align-items:center;gap:6px}
 
-/* ---------- CALENDARIO: semana ---------- */
-.wk-wrap{flex:1;min-height:520px;display:flex;flex-direction:column;gap:14px}
-/* ===== horario por horas ===== */
-.wk-top{display:flex;align-items:center;gap:10px;flex:none}
-.wk-top .ostrip{flex:1;min-width:0}
-.wk-mode{flex:none}
+/* ===== horario por horas (dentro de la ventana de cada día) ===== */
 .tg{--hh:52px;flex:1;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
-.tg-head{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));gap:0;padding:8px 10px 8px 0;border-bottom:1px solid var(--border);flex:none}
-.tg-dh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;margin:0 3px;border-radius:14px;transition:background .2s}
-.tg-dh:hover{background:var(--panel-2)}
-.tg-dh[disabled]{opacity:.4;cursor:default}
-.tg-dh[disabled]:hover{background:none}
-.tg-dow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.tg-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:780;letter-spacing:-.02em;transition:transform .25s cubic-bezier(.2,.9,.3,1.6)}
-.tg-dh:hover .tg-num{transform:scale(1.08)}
-.tg-dh.today .tg-dow{color:var(--accent-2)}
-.tg-dh.today .tg-num{background:var(--accent-2);color:#03252d;box-shadow:0 6px 16px -6px rgba(34,211,238,.8)}
-.tg-meta{display:flex;align-items:center;justify-content:center;gap:5px;min-height:15px;font-size:11px;color:var(--muted);white-space:nowrap}
-.tg-meta .dot{width:9px;height:9px;border-radius:3px}
-.tg-meta em{font-style:normal}
 .tg-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative}
 .tg-grid{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);height:calc(var(--hh) * 24);margin:12px 10px 14px 0}
 .tg-gut{position:relative}
@@ -514,21 +491,31 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .ev.dragging{z-index:6;box-shadow:0 20px 44px -12px rgba(0,0,0,.75);filter:brightness(1.1);transition:none}
 .tg-ghost{background:color-mix(in srgb,var(--accent) 20%,var(--solid));border:1.5px dashed var(--accent);z-index:5}
 body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
-/* móvil: un día cada vez, con la semana arriba */
-.tg-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:10px 8px 4px;flex:none}
-.tg-sd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 5px;border-radius:14px}
-.tg-sd span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-.tg-sd b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:780;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.9,.3,1.6)}
-.tg-sd i{width:6px;height:6px;border-radius:50%}
-.tg-sd i.r-great{background:#15803d}.tg-sd i.r-good{background:#86efac}.tg-sd i.r-ok{background:#fbbf24}.tg-sd i.r-bad{background:#f43f5e}.tg-sd i.free{background:#38bdf8}
-.tg-sd.today b{color:var(--accent-2)}
-.tg-sd.on b{background:var(--text);color:var(--bg);transform:scale(1.06)}
-.tg-sd.on.today b{background:var(--accent-2);color:#03252d}
-.tg-sd.pre{opacity:.4}
-.tg-dayline{display:flex;align-items:baseline;gap:8px;padding:4px 14px 10px;border-bottom:1px solid var(--border);flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.tg-dayline b{font-size:15px;color:var(--text)}
-.tg-dayline span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tg-dayline .link{margin-left:auto;flex:none}
+/* ventana del día: el día a la izquierda y su horario por horas a la derecha */
+.dm-split{flex:1;min-height:0;display:flex}
+.dm-split>.mbody{flex:1 1 0;min-width:0}
+.dm-sched{flex:0 0 47%;min-width:0;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.dm-sh{display:flex;align-items:center;gap:12px;padding:16px 18px 13px 20px;border-bottom:1px solid var(--border);flex:none}
+.dm-sh h4{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.dm-sh span{display:block;font-size:12.5px;color:var(--faint);margin-top:2px}
+.dm-sh .btn{margin-left:auto;flex:none}
+.dm-sched .tg{--hh:50px}
+.dm-sched .tg-grid{margin:12px 14px 16px 0}
+.dh-tabs{position:relative;z-index:1;display:inline-flex;gap:2px;margin-top:14px;padding:3px;border-radius:13px;background:rgba(0,0,0,.2)}
+.dh-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 16px;border-radius:10px;font-size:13.5px;font-weight:700;color:inherit;opacity:.82;transition:background .2s,color .2s,opacity .2s}
+.dh-tabs button:hover{opacity:1}
+.dh-tabs button.on{background:rgba(255,255,255,.95);color:#151a2c;opacity:1;box-shadow:0 2px 10px -3px rgba(0,0,0,.4)}
+.dh-tabs em{font-style:normal;font-size:11px;font-weight:800;min-width:19px;padding:1px 6px;border-radius:999px;background:rgba(127,127,127,.28)}
+@media (min-width:1000px){
+  .modal.day-modal{width:min(1120px,calc(100vw - 48px));height:min(880px,calc(100vh - 72px))}
+  .dh-tabs,.dm-agenda{display:none}
+}
+@media (max-width:999px){
+  .day-modal.tab-day .dm-sched,.day-modal.tab-sched .dm-split>.mbody{display:none}
+  .dm-sched{flex:1 1 auto;border-left:0}
+  .modal.day-modal.tab-sched{height:min(880px,calc(100vh - 72px))}
+}
+
 /* agenda (Hoy y ventana del día) */
 .ag-list{display:flex;flex-direction:column;gap:6px}
 .ag-row{display:grid;grid-template-columns:46px 4px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px 9px 8px;border-radius:14px;background:var(--empty);border:1px solid var(--border);transition:background .2s,transform .25s cubic-bezier(.2,.9,.3,1.4),opacity .2s}
@@ -598,51 +585,10 @@ textarea.input.tk-spec{resize:none;min-height:190px}
 .tk-body .note-tip{margin:-4px 0 0}
 .ostrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border);flex:none}
 .ostrip-l{font-weight:700;font-size:13px;margin-right:4px}
-.week-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.wcol{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:18px;background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:box-shadow .3s}
-.wcol:hover{box-shadow:var(--sh)}
-.wcol.free{background:linear-gradient(180deg,rgba(56,189,248,.13),var(--panel) 46%);border:1px dashed rgba(56,189,248,.42)}
-.wcol.free .wcol-head{background:rgba(56,189,248,.1)}
-.wcol-free{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;flex:none;font-size:12px;font-weight:650;color:#38bdf8}
-.wcol-free .wcol-count{margin-left:auto}
-.wcol.pre{background:var(--hatch);border-style:dashed;opacity:.6}
-.wcol.pre:hover{box-shadow:none}
-.wcol.pre .wcol-head{background:none;cursor:default;color:var(--muted)}
-.wcol.pre .wcol-head:hover{filter:none}
-.wcol-pre{flex:1;display:grid;place-items:center;padding:14px;font-size:12px;color:var(--faint);text-align:center}
-.wcol.today{box-shadow:0 0 0 2px var(--accent-2),0 0 26px -6px rgba(34,211,238,.6)}
-.wcol-head{display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.07),transparent);transition:filter .2s;flex:none;text-align:left}
-.wcol-head:hover{filter:brightness(1.1)}
-.wcol.rated .wcol-head::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
-.wcol.r-great .wcol-head{background:var(--g-great);color:#fff}
-.wcol.r-good .wcol-head{background:var(--g-good);color:#053b1d}
-.wcol.r-ok .wcol-head{background:var(--g-ok);color:#3a2500}
-.wcol.r-bad .wcol-head{background:var(--g-bad);color:#fff}
-.wch-dow{font-size:11px;font-weight:760;text-transform:uppercase;letter-spacing:.07em;opacity:.8;position:relative}
-.wch-num{font-size:34px;font-weight:850;letter-spacing:-.04em;line-height:1.05;position:relative}
-.wch-sub{font-size:11.5px;font-weight:620;opacity:.88;position:relative}
-.wch-zoom{position:absolute;right:10px;top:10px;opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.6)}
-.wch-zoom svg{width:16px;height:16px}
-.wcol-head:hover .wch-zoom{opacity:.9;transform:scale(1.15)}
-.wcol-rate{display:flex;align-items:center;gap:5px;padding:10px 12px 4px;flex:none}
 .rdot{width:19px;height:19px;flex:none;border-radius:50%;border:2px solid var(--rc);opacity:.5;transition:transform .25s cubic-bezier(.2,.9,.3,1.7),opacity .2s,background .2s,box-shadow .2s}
 .rd-great{--rc:#16a34a}.rd-good{--rc:#86efac}.rd-ok{--rc:#fbbf24}.rd-bad{--rc:#f43f5e}
 .rdot:hover{transform:scale(1.25);opacity:1}
 .rdot.on{background:var(--rc);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--rc) 30%,transparent)}
-.wcol-count{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
-.wcol-body{flex:1;min-height:0;overflow:auto;padding:2px 7px}
-.wcol .task-list{gap:5px;margin:6px 0}
-.wcol .task{padding:7px 8px;gap:7px;font-size:12.5px;border-radius:10px;align-items:flex-start;position:relative}
-.wcol .task:hover{transform:scale(1.03)}
-.wcol .task-text{padding-right:8px;line-height:1.35}
-.wcol .check{width:19px;height:19px;border-width:1.8px}
-.wcol .check svg{width:11px;height:11px}
-.wcol .task .gdot{position:absolute;right:6px;top:6px;margin:0;width:6px;height:6px}
-.wcol .task-del{position:absolute;right:4px;bottom:4px;width:22px;height:22px;background:var(--solid-2);box-shadow:0 2px 8px -2px rgba(0,0,0,.5)}
-.wcol .task-del svg{width:12px;height:12px}
-.wcol-add{padding:8px 10px 10px;flex:none}
-.wcol-bar{height:3px;background:var(--ringbg);flex:none}
-.wcol-bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#10b981)}
 
 /* ---------- METAS ---------- */
 .gsec{margin-bottom:30px}
@@ -1169,7 +1115,6 @@ button.rm-goal:hover{background:var(--panel-2)}
   .mes{min-height:0}
   .cal-wrap{padding:10px 8px}
   .cal-dow,.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-  .cal-dow span:first-child,.wk-gutter{display:none}
   .cal-dow span{padding:0;text-align:center;font-size:10px;letter-spacing:.03em}
   .cal{grid-template-rows:none!important;grid-auto-rows:56px}
   .cal-cell{padding:5px 6px;border-radius:11px;gap:2px}
@@ -1196,13 +1141,13 @@ button.rm-goal:hover{background:var(--panel-2)}
   .mm-head i{grid-row:1;grid-column:2}
   .sq:not(.blank):hover{transform:none;box-shadow:none}
   .legend-inline{gap:10px;font-size:11.5px}
-  /* calendario: semana (lista de días, de arriba abajo) */
-  .wk-wrap{min-height:0}
-  .wk-top{flex-direction:column;align-items:stretch;gap:10px}
-  .wk-mode{display:flex}
-  .wk-mode button{flex:1}
-  .tg{--hh:60px;flex:none;height:calc(100dvh - 150px - env(safe-area-inset-bottom));min-height:440px}
-  .tg-grid{grid-template-columns:50px minmax(0,1fr);margin:10px 10px 12px 0}
+  /* ventana del día: pestañas Día / Horario */
+  .tg{--hh:58px}
+  .dm-sched .tg-grid,.tg-grid{grid-template-columns:50px minmax(0,1fr);margin:10px 10px 12px 0}
+  .modal.day-modal.tab-sched{height:calc(100dvh - 24px - env(safe-area-inset-top))}
+  .dh-tabs{display:flex;margin-top:12px}
+  .dh-tabs button{flex:1;padding:8px 10px}
+  .dm-sh{padding:14px 16px 12px}
   .tg-grid .tg-gut span{right:9px}
   .ev{font-size:13px;padding:6px 10px 5px 10px;border-radius:10px}
   .ev-h,.ev-g{font-size:12px}
@@ -1215,27 +1160,6 @@ button.rm-goal:hover{background:var(--panel-2)}
   .modal.ev-modal,.modal.ev-modal.tk-modal{width:100vw}
   textarea.input.tk-spec{min-height:150px;font-size:16px}
   .task-spec{font-size:13px}
-  .week-grid{display:flex;flex-direction:column;gap:10px}
-  .wcol{min-height:0;flex:none}
-  .wcol-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num dow zoom" "num sub zoom";column-gap:12px;row-gap:1px;align-items:center;padding:11px 14px}
-  .wch-num{grid-area:num;font-size:32px}
-  .wch-dow{grid-area:dow;align-self:end}
-  .wch-sub{grid-area:sub;align-self:start;font-size:12.5px}
-  .wch-zoom{grid-area:zoom;position:static;opacity:.65}
-  .wch-zoom svg{width:18px;height:18px}
-  .wcol-rate{gap:14px;padding:12px 14px 4px}
-  .wcol-free{padding:10px 14px 4px}
-  .rdot{width:28px;height:28px;border-width:2.5px}
-  .wcol-count{font-size:12.5px}
-  .wcol-body{overflow:visible;flex:none;padding:0 9px}
-  .wcol .task-list{margin:6px 0 2px}
-  .wcol .task{font-size:14.5px;padding:9px 8px 9px 10px;gap:10px;align-items:center}
-  .wcol .check{width:22px;height:22px}
-  .wcol .task .gdot{position:static;width:7px;height:7px}
-  .wcol .task-del{position:static;width:30px;height:30px;background:none;box-shadow:none}
-  .wcol-add{padding:6px 10px 12px}
-  .wcol.pre .wcol-head{padding:9px 14px}
-  .wcol-pre{padding:0 14px 12px;place-items:start;text-align:left}
   /* metas y estado */
   .ggrid.long,.ggrid.short{grid-template-columns:minmax(0,1fr)}
   .gcard{padding:16px;gap:9px;border-radius:18px}
@@ -1397,8 +1321,8 @@ const DOW_SHORT = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const fmtShort = k => { const d = parseKey(k); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
 const monthLabel = mk => { const [y, m] = mkParts(mk); return `${cap(MONTHS[m])} ${y}`; };
 const shortLabel = mk => { const [y, m] = mkParts(mk); return `${cap(MONTHS[m].slice(0, 3))} ${y}`; };
-const LEVELS = ['year', 'month', 'week'];
-const LEVEL_NAMES = { year: 'Año', month: 'Mes', week: 'Semana' };
+const LEVELS = ['year', 'month'];
+const LEVEL_NAMES = { year: 'Año', month: 'Mes' };
 const RATINGS = {
   great: { label: 'Día excelente', short: 'Excelente', emoji: '🤩', color: '#15803d' },
   good: { label: 'Buen día', short: 'Bueno', emoji: '😄', color: '#86efac' },
@@ -2263,7 +2187,7 @@ function viewHoy() {
         ${stat('🎯', active.length, active.length === 1 ? 'meta en curso' : 'metas en curso', `progreso medio ${avg}%`, 4)}
       </div>
       <div class="card" style="--i:3">
-        <div class="card-head"><h3>Esta semana</h3><button class="link" data-act="zoom-level" data-l="week">Ampliar semana →</button></div>
+        <div class="card-head"><h3>Esta semana</h3><button class="link" data-act="zoom-level" data-l="month">Ver el mes →</button></div>
         <div class="week">${week.map(wk => {
           const dd = getDay(wk), dt = parseKey(wk), n = dd ? dd.tasks.length : 0;
           if (isPre(wk)) return `<span class="wday pre" title="Antes de empezar a usar Rumbo"><span class="wl">${DOW_SHORT[(dt.getDay() + 6) % 7]}</span><span class="wc">${dt.getDate()}</span><span class="wt">—</span></span>`;
@@ -2279,31 +2203,26 @@ function viewHoy() {
   </div>`;
 }
 
-/* ================= vista: CALENDARIO (año ↔ mes ↔ semana) ================= */
+/* ================= vista: CALENDARIO (camino/año ↔ mes) ================= */
 function calTitle() {
   const c = ui.cal;
   if (c.level === 'year') {
     const p = state.settings.path;
     return c.span === 'path' ? { k: 'Calendario · Tu camino', h: `${shortLabel(p.from)} <span class="thin">→</span> ${shortLabel(p.to)}` } : { k: 'Calendario · Año', h: `${c.y}` };
   }
-  if (c.level === 'month') return { k: 'Calendario · Mes', h: `${cap(MONTHS[c.m])} <span class="thin">${c.y}</span>` };
-  const a = parseKey(c.week), b = parseKey(addDays(c.week, 6));
-  const h = a.getMonth() === b.getMonth()
-    ? `${a.getDate()} – ${b.getDate()} <span class="thin">${MONTHS[b.getMonth()].slice(0, 3)} ${b.getFullYear()}</span>`
-    : `${a.getDate()} ${MONTHS[a.getMonth()].slice(0, 3)} – ${b.getDate()} ${MONTHS[b.getMonth()].slice(0, 3)} <span class="thin">${b.getFullYear()}</span>`;
-  return { k: `Calendario · Semana ${isoWeek(c.week)}`, h };
+  return { k: 'Calendario · Mes', h: `${cap(MONTHS[c.m])} <span class="thin">${c.y}</span>` };
 }
 function zoomCtl() {
   const i = LEVELS.indexOf(ui.cal.level);
   return `<div class="zoomctl" id="zoomctl">
     <button class="icon-btn" data-act="zoom" data-dir="-1" title="Alejar  ( − )" ${i === 0 ? 'disabled' : ''}>${ICON.zoomOut}</button>
     <div class="ztrack">${LEVELS.map(l => `<button class="${l === ui.cal.level ? 'on' : ''}" data-act="zoom-level" data-l="${l}">${l === 'year' && ui.cal.span === 'path' ? 'Camino' : LEVEL_NAMES[l]}</button>`).join('')}<i class="zthumb" style="transform:translateX(${i * 100}%)"></i></div>
-    <button class="icon-btn" data-act="zoom" data-dir="1" title="Acercar  ( + )" ${i === 2 ? 'disabled' : ''}>${ICON.zoomIn}</button>
+    <button class="icon-btn" data-act="zoom" data-dir="1" title="Acercar  ( + )" ${i === LEVELS.length - 1 ? 'disabled' : ''}>${ICON.zoomIn}</button>
   </div>`;
 }
 function viewCal() {
   const c = ui.cal, t = calTitle();
-  const body = c.level === 'year' ? yearBody() : c.level === 'month' ? monthBody() : weekBody();
+  const body = c.level === 'year' ? yearBody() : monthBody();
   return `
   <header class="vhead">
     <div class="z-fade"><div class="kicker">${t.k}</div><h1>${t.h}</h1>${c.level === 'year' ? '<div class="legend-inline"><span><i class="dot r-great"></i>Excelente</span><span><i class="dot r-good"></i>Bueno</span><span><i class="dot r-ok"></i>Regular</span><span><i class="dot r-bad"></i>Malo</span><span><i class="dot"></i>Sin valorar</span>' + (freeOn() ? '<span><i class="dot free"></i>Domingo libre</span>' : '') + (state.settings.since > (c.span === 'path' ? pathMonths()[0] : c.y + '-01') + '-01' ? '<span><i class="dot pre"></i>Antes de empezar</span>' : '') + '</div>' : ''}</div>
@@ -2323,9 +2242,8 @@ function viewCal() {
 function touchTip() {
   const c = ui.cal;
   if (c.level === 'year') return `Toca un mes o <b>abre dos dedos</b> sobre él para acercarte.${c.span === 'year' ? ' <b>Desliza de lado</b> para cambiar de año.' : ''}`;
-  if (c.level === 'month') return '<b>Abre dos dedos</b> sobre un día para ver su semana y <b>júntalos</b> para alejarte. <b>Desliza de lado</b> para cambiar de mes.';
-  if (state.settings.weekMode !== 'tasks') return '<b>Toca una hora libre</b> para añadir un bloque y <b>mantén pulsado</b> uno para moverlo. <b>Desliza de lado</b> para cambiar de día.';
-  return '<b>Abre dos dedos</b> sobre un día para ampliarlo y <b>júntalos</b> para volver al mes. <b>Desliza de lado</b> para cambiar de semana.';
+
+  return '<b>Toca un día</b> para ver sus tareas y su horario. <b>Junta dos dedos</b> para alejarte y <b>desliza de lado</b> para cambiar de mes.';
 }
 function calCell(k, out, today, i) {
   const d = getDay(k), dt = parseKey(k), free = isFree(k), r = !free && d && d.rating, tasks = d ? d.tasks : [];
@@ -2354,8 +2272,6 @@ function monthBody() {
   const weeks = Math.ceil((off + n) / 7);
   let cells = '';
   for (let w = 0; w < weeks; w++) {
-    const mon = keyOf(new Date(y, m, 1 - off + w * 7));
-    cells += `<button class="wk-gutter" data-act="zoom-week" data-week="${mon}" title="Ampliar la semana ${isoWeek(mon)}"><span>S${isoWeek(mon)}</span>${ICON.zoomIn}</button>`;
     for (let i = 0; i < 7; i++) {
       const dt = new Date(y, m, 1 - off + w * 7 + i), k = keyOf(dt);
       cells += calCell(k, dt.getMonth() !== m, k === tk, w * 7 + i);
@@ -2367,7 +2283,7 @@ function monthBody() {
   return `
   <div class="mes">
     <div class="cal-wrap card">
-      <div class="cal-dow"><span></span>${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="cal-dow">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(x => `<span>${x}</span>`).join('')}</div>
       <div class="cal" style="grid-template-rows:repeat(${weeks},minmax(84px,1fr))">${cells}</div>
     </div>
     <aside class="mes-side">
@@ -2386,7 +2302,7 @@ function monthBody() {
         <div><span class="muted">Tareas completadas</span><b>${s.tdone}/${s.ttotal}</b><span class="bar"><i style="width:${s.ttotal ? s.tdone / s.ttotal * 100 : 0}%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)"></i></span></div>
         <div><span class="muted">Mejor racha verde</span><b>${plural(best, 'día', 'días')}</b></div>
       </div>
-      <div class="tip-card z-fade">🔍 <b>Pellizca</b> el trackpad o usa <b>+ / −</b> para acercar y alejar. La lupa de cada fila amplía esa semana.</div>
+      <div class="tip-card z-fade">🔍 <b>Pellizca</b> el trackpad o usa <b>+ / −</b> para acercar y alejar. <b>Haz clic en un día</b> para ver sus tareas y su horario.</div>
     </aside>
   </div>`;
 }
@@ -2431,35 +2347,6 @@ function yearBody() {
   </div>
   <div class="year-grid">${months}</div>`;
 }
-function weekCol(k, tk, i) {
-  const d = getDay(k), dt = parseKey(k), free = isFree(k), r = !free && d && d.rating, ts = d ? d.tasks : [], dn = ts.filter(t => t.done).length;
-  if (isPre(k)) return `<div class="wcol pre" style="--i:${i}" data-zday="${k}"><div class="wcol-head"><span class="wch-dow">${DOW[dt.getDay()]}</span><span class="wch-num">${dt.getDate()}</span><span class="wch-sub">${cap(MONTHS[dt.getMonth()])}</span></div><div class="wcol-pre">Antes de empezar<br>a usar Rumbo</div></div>`;
-  return `<div class="wcol ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${k === tk ? 'today' : ''}" style="--i:${i}" data-zday="${k}" data-origin="wc-${k}">
-    <button class="wcol-head" data-act="open-day" data-day="${k}" title="Ampliar el día">
-      <span class="wch-dow">${DOW[dt.getDay()]}${k === tk ? ' · hoy' : ''}</span>
-      <span class="wch-num">${dt.getDate()}</span>
-      <span class="wch-sub">${free ? '🌴 Día libre' : r ? RATINGS[r].emoji + ' ' + RATINGS[r].short : cap(MONTHS[dt.getMonth()])}</span>
-      <i class="wch-zoom">${ICON.expand}</i>
-    </button>
-    ${free ? `<div class="wcol-free">No cuenta · descansa${ts.length ? `<span class="wcol-count">${dn}/${ts.length}</span>` : ''}</div>` : `<div class="wcol-rate">${RLEVELS.map(x => `<button class="rdot rd-${x} ${r === x ? 'on' : ''}" data-act="rate" data-day="${k}" data-r="${x}" title="${RATINGS[x].label}"></button>`).join('')}${ts.length ? `<span class="wcol-count">${dn}/${ts.length}</span>` : ''}</div>`}
-    <div class="wcol-body">${taskList(k, true)}</div>
-    <div class="wcol-add"><input class="input sm" data-bind="draft" data-day="${k}" data-ctx="w" data-fk="w-add-${k}" placeholder="+ Añadir tarea" value="${esc(ui.draft[k] || '')}" autocomplete="off"></div>
-    ${ts.length ? `<div class="wcol-bar"><i style="width:${dn / ts.length * 100}%"></i></div>` : ''}
-  </div>`;
-}
-function weekBody() {
-  const tk = todayKey(), days = Array.from({ length: 7 }, (_, i) => addDays(ui.cal.week, i));
-  const mk = mkOf(ui.cal.y, ui.cal.m), list = monthGoals(mk);
-  const hmode = state.settings.weekMode !== 'tasks';
-  return `<div class="wk-wrap">
-    <div class="wk-top">
-      <div class="ostrip z-fade"><span class="ostrip-l">🎯 Objetivos de ${MONTHS[ui.cal.m]}</span>${list.map(g => pchip(g, `oc-${g.id}`)).join('')}<button class="pchip add" data-act="goal-new" data-type="month" data-month="${mk}">${ICON.plus}${list.length ? '' : ' Añadir objetivo del mes'}</button></div>
-      <div class="seg sm wk-mode z-fade"><button class="${hmode ? 'on' : ''}" data-act="wk-mode" data-m="h">🕒 Horario</button><button class="${hmode ? '' : 'on'}" data-act="wk-mode" data-m="t">✅ Tareas</button></div>
-    </div>
-    ${hmode ? schedBody() : `<div class="week-grid">${days.map((k, i) => weekCol(k, tk, i)).join('')}</div>`}
-  </div>`;
-}
-
 /* ================= vista: METAS ================= */
 function monthStrip(g) {
   const nm = nowMk(), dl = g.deadline ? g.deadline.slice(0, 7) : '';
@@ -2585,63 +2472,36 @@ function evBlock({ ev, l, w }, k) {
     <span class="ev-t">${ev.rid ? '<i class="ev-rep">↻</i>' : ''}<span>${t}</span></span><span class="ev-h">${hm(ev.s)} – ${hm(ev.e)}</span>${g && len >= 75 ? `<span class="ev-g">${g.emoji} ${esc(g.title || '')}</span>` : ''}<span class="ev-rz"></span>
   </div>`;
 }
-function tgHead(k, tk) {
-  const dt = parseKey(k), d = getDay(k), free = isFree(k), r = !free && d && d.rating, n = d ? d.tasks.length : 0;
-  return `<button class="tg-dh ${k === tk ? 'today' : ''}" ${isPre(k) ? 'disabled title="Antes de empezar a usar Rumbo"' : `data-act="open-day" data-day="${k}" data-origin="tgh-${k}" title="Abrir el día"`}>
-    <span class="tg-dow">${DOW[dt.getDay()].slice(0, 3)}</span><span class="tg-num">${dt.getDate()}</span>
-    <span class="tg-meta">${free ? '🌴' : r ? `<i class="dot r-${r}"></i>` : ''}${n ? `<em>${plural(n, 'tarea', 'tareas')}</em>` : ''}</span>
-  </button>`;
-}
 function tgCol(k, tk) {
   const pre = isPre(k);
   return `<div class="tg-col ${k === tk ? 'today' : ''} ${pre ? 'pre' : ''} ${isFree(k) ? 'free' : ''}" data-zday="${k}" data-tday="${k}">${pre ? '' : layoutDay(eventsOn(k)).map(p => evBlock(p, k)).join('')}${k === tk ? `<div class="tg-now" style="top:calc(var(--hh) * ${nowMin() / 60})"><i></i></div>` : ''}</div>`;
 }
-function tgStrip(days, sel, tk) {
-  const d0 = parseKey(sel), D = getDay(sel), free = isFree(sel), r = !free && D && D.rating, n = D ? D.tasks.length : 0;
-  return `<div class="tg-strip">${days.map(k => {
-    const dt = parseKey(k), dd = getDay(k), fr = isFree(k), rr = !fr && dd && dd.rating;
-    return `<button class="tg-sd ${k === sel ? 'on' : ''} ${k === tk ? 'today' : ''} ${isPre(k) ? 'pre' : ''}" data-act="tg-day" data-day="${k}"><span>${DOW_SHORT[(dt.getDay() + 6) % 7]}</span><b>${dt.getDate()}</b><i class="${fr ? 'free' : rr ? 'r-' + rr : ''}"></i></button>`;
-  }).join('')}</div>
-  <div class="tg-dayline"><b>${cap(DOW[d0.getDay()])} ${d0.getDate()}</b><span>${[free ? '🌴 Libre' : r ? RATINGS[r].emoji + ' ' + RATINGS[r].short : '', n ? plural(n, 'tarea', 'tareas') : ''].filter(Boolean).join(' · ')}</span>${isPre(sel) ? '' : `<button class="link" data-act="open-day" data-day="${sel}" data-origin="tgd-${sel}">Abrir día →</button>`}</div>`;
-}
-const tgOne = () => ui.view === 'cal' && ui.cal.level === 'week' && state.settings.weekMode !== 'tasks' && PHONE.matches;
-function schedBody() {
-  const tk = todayKey(), days = Array.from({ length: 7 }, (_, i) => addDays(ui.cal.week, i));
-  const one = PHONE.matches;
-  const sel = days.includes(ui.cal.hday) ? ui.cal.hday : days.includes(tk) ? tk : days[0];
-  ui.cal.hday = sel;
-  const cols = one ? [sel] : days;
-  return `<div class="tg card ${one ? 'one' : ''}">
-    ${one ? tgStrip(days, sel, tk) : `<div class="tg-head"><div></div>${days.map(k => tgHead(k, tk)).join('')}</div>`}
-    <div class="tg-body"><div class="tg-grid">
+// Horario de un día (en su ventana): una columna de 24 h para crear, mover y estirar bloques
+function daySched(k) {
+  const evs = eventsOn(k), tot = evs.reduce((n, x) => n + x.e - x.s, 0);
+  return `<div class="dm-sched">
+    <div class="dm-sh"><div><h4>🕒 Horario</h4><span>${evs.length ? `${plural(evs.length, 'bloque', 'bloques')} · ${durLabel(tot)}` : PHONE.matches ? 'Toca una hora libre para añadir un bloque' : 'Haz clic o arrastra en una hora libre'}</span></div><button class="btn sm" data-act="ag-add" data-day="${k}">${ICON.plus} Bloque</button></div>
+    <div class="tg"><div class="tg-body" data-day="${k}"><div class="tg-grid">
       <div class="tg-gut">${Array.from({ length: 23 }, (_, i) => `<span style="top:calc(var(--hh) * ${i + 1})">${i + 1}:00</span>`).join('')}</div>
-      <div class="tg-cols" style="--n:${cols.length}">${cols.map(k => tgCol(k, tk)).join('')}</div>
-    </div></div>
+      <div class="tg-cols" style="--n:1">${tgCol(k, todayKey())}</div>
+    </div></div></div>
   </div>`;
 }
-// Al pintar: mantiene la hora que estabas viendo; la primera vez, va a la hora actual o al primer bloque
-function tgScroll(prev) {
-  const b = $('#main .tg-body'); if (!b) return;
-  const hh = b.querySelector('.tg-grid').offsetHeight / 24;
-  let m;
-  if (ui.tgFocus != null) { m = ui.tgFocus; ui.tgFocus = null; }
-  else if (prev != null) { b.scrollTop = prev; return; }
-  else {
-    const ks = $$('#main .tg-col').map(c => c.dataset.tday), first = Math.min(...ks.flatMap(k => eventsOn(k).map(x => x.s)));
-    m = ks.includes(todayKey()) ? nowMin() - 90 : isFinite(first) ? first - 30 : 8 * 60;
-  }
-  b.scrollTop = Math.max(0, m / 60 * hh);
+// Al pintar: mantiene la hora que estabas viendo en ese día; si no, va a la hora actual o al primer bloque.
+// Un bloque recién añadido que quede fuera de la vista se trae a ella.
+function tgScroll(keep) {
+  const b = $('#modal .tg-body'); if (!b || !b.offsetHeight) return;
+  const hh = b.querySelector('.tg-grid').offsetHeight / 24, k = b.dataset.day, evs = eventsOn(k);
+  if (keep != null) b.scrollTop = keep;
+  else { const m = k === todayKey() ? nowMin() - 90 : evs.length ? evs[0].s - 30 : 8 * 60; b.scrollTop = Math.max(0, m / 60 * hh); }
+  const pop = b.querySelector('.ev.pop');
+  if (pop) { const br = b.getBoundingClientRect(), pr = pop.getBoundingClientRect(); if (pr.top < br.top || pr.bottom > br.bottom) b.scrollTop += pr.top - br.top - br.height / 3; }
 }
-function tgSlide(dir) {
-  const b = $('#main .tg-body'), l = $('#main .tg-dayline');
-  [b, l].forEach(el => el && el.animate([{ opacity: 0, transform: `translateX(${dir * 34}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' }));
-}
-function tgShiftDay(n) {
-  const c = ui.cal, k = addDays(c.hday || c.week, n);
-  c.hday = k;
-  if (mondayOf(k) !== c.week) { c.week = mondayOf(k); const th = parseKey(addDays(c.week, 3)); c.y = th.getFullYear(); c.m = th.getMonth(); }
-  hideTip(); render(); tgSlide(n);
-}
+// recuerda por dónde ibas en el horario del día (para volver ahí al cerrar un bloque)
+document.addEventListener('scroll', e => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('tg-body') && modal && modal.type === 'day' && t.offsetHeight) modal.tgTop = { k: t.dataset.day, top: t.scrollTop };
+}, true);
 // Agenda de un día: la usan Hoy y la ventana del día
 function agendaList(k, where) {
   const evs = eventsOn(k), tk = todayKey(), now = nowMin(), today = k === tk;
@@ -2668,7 +2528,7 @@ function agendaList(k, where) {
 }
 function hoyAgenda(k, i) {
   const evs = eventsOn(k), tot = evs.reduce((n, x) => n + x.e - x.s, 0);
-  return `<div class="card agenda" id="hoyAgenda" style="--i:${i}">
+  return `<div class="card agenda" id="hoyAgenda" style="--i:${i}" data-origin="hoyag-${k}">
     <div class="card-head"><div><h3>🕒 Horario de hoy</h3><span class="muted">${evs.length ? `${plural(evs.length, 'bloque', 'bloques')} · ${durLabel(tot)} planificadas` : 'Organiza tu día hora a hora'}</span></div><button class="link" data-act="open-sched" data-day="${k}">Abrir horario →</button></div>
     ${agendaList(k, 'h')}
     <button class="btn dashed" data-act="ag-add" data-day="${k}">${ICON.plus} Añadir bloque</button>
@@ -2820,6 +2680,7 @@ function dayModal(k) {
   const d = getDay(k) || { rating: null, note: '', tasks: [] }, dt = parseKey(k), tk = todayKey();
   const free = isFree(k), r = free ? null : d.rating, n = d.tasks.length, dn = d.tasks.filter(t => t.done).length;
   const rel = k === tk ? 'Hoy' : k === addDays(tk, -1) ? 'Ayer' : k === addDays(tk, 1) ? 'Mañana' : '';
+  const nev = eventsOn(k).length, sched = ui.dayTab === 'sched', pre = isPre(k);
   return `
   <div class="mhead day-head ${free ? 'free' : r ? 'r-' + r : ''} ${ui.justRated === k ? 'flash' : ''}">
     <div class="dh-deco">${dt.getDate()}</div>
@@ -2833,7 +2694,9 @@ function dayModal(k) {
     </div>
     <div class="dh-title">${dt.getDate()} de ${MONTHS[dt.getMonth()]} <span>${dt.getFullYear()}</span></div>
     <div class="dh-sub">${free ? '🌴 Día libre · no cuenta' : r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Aún sin valorar'}${n ? ` · ${dn}/${n} tareas hechas` : ''}</div>
+    ${pre ? '' : `<div class="dh-tabs" role="tablist"><button class="${sched ? '' : 'on'}" data-act="day-tab" data-t="day" role="tab">✅ Día</button><button class="${sched ? 'on' : ''}" data-act="day-tab" data-t="sched" role="tab">🕒 Horario${nev ? ` <em>${nev}</em>` : ''}</button></div>`}
   </div>
+  <div class="dm-split">
   <div class="mbody">
     ${free ? freeCard(k, null, true) : `<div class="sec-h"><h4>¿Cómo fue el día?</h4><span class="hint-k">teclas 1 · 2 · 3 · 4</span></div>
     <div class="rate-row">${rateButtons(k, r)}</div>`}
@@ -2841,12 +2704,16 @@ function dayModal(k) {
     ${n ? `<span class="bar big"><i style="width:${dn / n * 100}%"></i></span>` : ''}
     ${taskList(k)}
     ${addRow(k, 'm')}
-    <div class="sec-h"><h4>Horario</h4><button class="link" data-act="open-sched" data-day="${k}">Ver en la semana →</button></div>
-    ${agendaList(k, 'm')}
-    <button class="btn dashed sm ag-add" data-act="ag-add" data-day="${k}">${ICON.plus} Añadir bloque</button>
+    <div class="dm-agenda">
+      <div class="sec-h"><h4>Horario</h4><button class="link" data-act="day-tab" data-t="sched">Ver por horas →</button></div>
+      ${agendaList(k, 'm')}
+      <button class="btn dashed sm ag-add" data-act="ag-add" data-day="${k}">${ICON.plus} Añadir bloque</button>
+    </div>
     <div class="sec-h"><h4>Notas del día</h4></div>
     <textarea class="input note" rows="3" data-bind="note" data-day="${k}" data-fk="m-note-${k}" placeholder="¿Qué salió bien? ¿Qué aprendiste? ¿Qué mejorarías mañana?">${esc(d.note)}</textarea>
     ${dayStatus(k)}
+  </div>
+  ${pre ? '' : daySched(k)}
   </div>`;
 }
 function pace(g, p) {
@@ -2964,9 +2831,11 @@ function renderModal() {
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
   if (modal.type === 'path') { box.className = 'modal path-modal'; box.style.removeProperty('--gc'); box.innerHTML = pathModal(); return; }
   if (modal.type === 'day') {
-    box.className = 'modal day-modal';
+    const t = modal.tgTop, keep = t && t.k === modal.day ? t.top : null;
+    box.className = `modal day-modal ${ui.dayTab === 'sched' && !isPre(modal.day) ? 'tab-sched' : 'tab-day'}`;
     box.style.removeProperty('--gc');
     box.innerHTML = dayModal(modal.day);
+    tgScroll(keep);
   } else {
     const g = goalById(modal.id);
     if (!g) { modal = null; return; }
@@ -3117,10 +2986,10 @@ function shiftDay(n) {
   if (modal.prefix) modal.origin = modal.prefix + modal.day;
   if (ui.view === 'cal') {
     const dt = parseKey(modal.day);
-    ui.cal.y = dt.getFullYear(); ui.cal.m = dt.getMonth(); ui.cal.week = mondayOf(modal.day);
+    ui.cal.y = dt.getFullYear(); ui.cal.m = dt.getMonth();
   }
   render();
-  $$('#modal .mbody, #modal .dh-title, #modal .dh-sub, #modal .dh-deco').forEach(el => el.animate([{ opacity: 0, transform: `translateX(${n * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  $$('#modal .mbody, #modal .dm-sched, #modal .dh-title, #modal .dh-sub, #modal .dh-deco').forEach(el => el.animate([{ opacity: 0, transform: `translateX(${n * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }));
 }
 function newGoal(type, parentId, el, month) {
   type = TYPES[type] ? type : 'long';
@@ -3141,21 +3010,13 @@ function newGoal(type, parentId, el, month) {
 }
 
 /* ================= zoom del calendario ================= */
-function weekForZoom() {
-  const c = ui.cal, mk = mkOf(c.y, c.m);
-  const th = parseKey(addDays(c.week, 3));
-  if (mkOf(th.getFullYear(), th.getMonth()) === mk) return c.week;
-  const tk = todayKey();
-  return tk.slice(0, 7) === mk ? mondayOf(tk) : mondayOf(`${mk}-01`);
-}
 function zoomTo(level, patch) {
   const c = ui.cal, from = LEVELS.indexOf(c.level), to = LEVELS.indexOf(level);
   if (to < 0 || (to === from && !patch)) return;
   // al acercarte desde el camino sin elegir mes: este mes si está en el camino, si no el primero del camino
-  if (from === 0 && to > 0 && c.span === 'path' && !(patch && ('m' in patch || 'week' in patch)) && !inPath(mkOf(c.y, c.m))) {
+  if (from === 0 && to > 0 && c.span === 'path' && !(patch && 'm' in patch) && !inPath(mkOf(c.y, c.m))) {
     const [y, m] = mkParts(inPath(nowMk()) ? nowMk() : state.settings.path.from); c.y = y; c.m = m;
   }
-  if (level === 'week' && !(patch && patch.week)) patch = { ...(patch || {}), week: weekForZoom() };
   const before = new Map();
   $$('#main [data-zday]').forEach(el => { if (inView(el)) before.set(el.dataset.zday, el.getBoundingClientRect()); });
   Object.assign(c, patch || {});
@@ -3211,36 +3072,31 @@ function morph(before, zoomingIn) {
 }
 function pinchZoom(dir, x, y) {
   if (ui.view !== 'cal' || modal) return;
-  if (dir > 0 && ui.cal.level === 'week' && x != null) {
-    const hit = document.elementFromPoint(x, y), w = hit && hit.closest('#main .wcol[data-zday], #main .tg-col[data-zday]');
-    if (w && !isPre(w.dataset.zday)) return openDay(w.dataset.zday, w);
-  }
-  const i = LEVELS.indexOf(ui.cal.level), ni = clamp(i + dir, 0, 2);
-  if (ni === i) { const z = $('#zoomctl'); if (z) { z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); } return; }
   const el = x != null ? document.elementFromPoint(x, y) : null;
+  // en el mes, acercarte sobre un día abre su ventana (tareas y horario)
+  if (dir > 0 && ui.cal.level === 'month') {
+    const c = el && el.closest('#main .cal-cell[data-act="open-day"]');
+    if (c) return openDay(c.dataset.day, c);
+  }
+  const i = LEVELS.indexOf(ui.cal.level), ni = clamp(i + dir, 0, LEVELS.length - 1);
+  if (ni === i) { const z = $('#zoomctl'); if (z) { z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); } return; }
   if (dir > 0 && ui.cal.level === 'year') {
     const mm = el && el.closest('.mm');
     return zoomTo('month', mm ? { y: +mm.dataset.y, m: +mm.dataset.m } : null);
-  }
-  if (dir > 0 && ui.cal.level === 'month') {
-    const c = el && el.closest('[data-zday]');
-    if (c) ui.cal.hday = c.dataset.zday;
-    return zoomTo('week', { week: c ? mondayOf(c.dataset.zday) : weekForZoom() });
   }
   zoomTo(LEVELS[ni]);
 }
 function calShift(n) {
   const c = ui.cal, tk = todayKey(), t = parseKey(tk);
   if (c.level === 'year' && c.span === 'path') return;
-  const keyNow = () => (c.level === 'year' ? `${c.y}` : c.level === 'month' ? mkOf(c.y, c.m) : c.week);
+  const keyNow = () => (c.level === 'year' ? `${c.y}` : mkOf(c.y, c.m));
   let dir = n;
   if (!n) {
     const prev = keyNow();
-    c.y = t.getFullYear(); c.m = t.getMonth(); c.week = mondayOf(tk); c.hday = tk;
+    c.y = t.getFullYear(); c.m = t.getMonth();
     const now = keyNow(); dir = now > prev ? 1 : now < prev ? -1 : 0;
   } else if (c.level === 'year') c.y += n;
-  else if (c.level === 'month') { const d = new Date(c.y, c.m + n, 1); c.y = d.getFullYear(); c.m = d.getMonth(); }
-  else { c.week = addDays(c.week, 7 * n); if (c.hday) c.hday = addDays(c.hday, 7 * n); const th = parseKey(addDays(c.week, 3)); c.y = th.getFullYear(); c.m = th.getMonth(); }
+  else { const d = new Date(c.y, c.m + n, 1); c.y = d.getFullYear(); c.m = d.getMonth(); }
   hideTip(); render();
   const E = 'cubic-bezier(.2,.85,.25,1)';
   const b = $('#main .cal-body'), h = $('#main .vhead .z-fade');
@@ -3280,8 +3136,8 @@ document.addEventListener('wheel', e => {
 }, { passive: false });
 
 /* ================= móvil: gestos con los dedos, botón atrás y teclado ================= */
-// Calendario: abrir dos dedos acerca (camino/año → mes → semana → día) y juntarlos aleja.
-// Deslizar de lado cambia de mes, semana o año; en la ficha de un día, al día anterior o siguiente.
+// Calendario: abrir dos dedos acerca (camino/año → mes → día) y juntarlos aleja.
+// Deslizar de lado cambia de mes o año; en la ficha de un día, al día anterior o siguiente.
 // Las fichas se cierran arrastrándolas hacia abajo, juntando los dedos (la del día) o con «atrás».
 const PHONE = matchMedia('(max-width:760px)');
 let lastPtr = 'mouse';
@@ -3299,7 +3155,7 @@ function gWhere(t) {
   return null;
 }
 const swipeEls = () => G.where === 'day'
-  ? $$('#modal .mbody, #modal .dh-title, #modal .dh-sub, #modal .dh-deco')
+  ? $$('#modal .mbody, #modal .dm-sched, #modal .dh-title, #modal .dh-sub, #modal .dh-deco')
   : [$('#main .cal-body'), $('#main .vhead .z-fade')].filter(Boolean);
 function springBack(els) {
   (els || []).forEach(el => {
@@ -3318,8 +3174,8 @@ const swipeOk = dir => G.where === 'day'
 // --- pellizco ---
 function levelAfter(dir) {
   const i = LEVELS.indexOf(ui.cal.level), ni = i + dir;
-  if (dir > 0 && i === 2) return 'Día';
-  if (ni < 0 || ni > 2) return null;
+  if (dir > 0 && i === LEVELS.length - 1) return 'Día';
+  if (ni < 0 || ni > LEVELS.length - 1) return null;
   return LEVELS[ni] === 'year' && ui.cal.span === 'path' ? 'Camino' : LEVEL_NAMES[LEVELS[ni]];
 }
 function zhint(sc) {
@@ -3454,7 +3310,7 @@ function touchEnd(e, cancel) {
     const ax = Math.abs(G.dx), dir = G.dx < 0 ? 1 : -1;
     if (!cancel && (ax > 70 || (ax > 32 && ax / dt > .5)) && swipeOk(dir)) {
       noClickUntil = performance.now() + 400;
-      if (G.where === 'cal') { if (tgOne()) tgShiftDay(dir); else calShift(dir); buzz(6); return; }
+      if (G.where === 'cal') { calShift(dir); buzz(6); return; }
       const k = modal.day; shiftDay(dir);
       if (modal && modal.day !== k) { buzz(6); return; }
     }
@@ -3481,7 +3337,6 @@ window.addEventListener('popstate', () => {
   BACK.armed = false;
   if (confirmResolve) confirmResolve(false);
   else if (modal) closeOrBack();
-  else if (ui.view === 'cal' && ui.cal.level === 'week') zoomTo('month');
   else if (ui.view !== 'hoy') setView('hoy');
   syncBack();
 });
@@ -3512,9 +3367,9 @@ const SNAP = 15;
 const snapM = m => Math.round(m / SNAP) * SNAP;
 function minAt(col, y) { const r = col.getBoundingClientRect(); return clamp((y - r.top) / r.height * 1440, 0, 1440); }
 function place(el, s, e) { el.style.top = `calc(var(--hh) * ${s / 60})`; el.style.height = `calc(var(--hh) * ${(e - s) / 60} - 2px)`; }
-const tgColAt = x => $$('#main .tg-col:not(.pre)').find(c => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right; }) || null;
+const tgColAt = x => $$('#modal .tg-col:not(.pre)').find(c => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right; }) || null;
 function tgGhost(col, s, e, quiet) {
-  $$('#main .tg-ghost').forEach(g => g.remove());
+  $$('#modal .tg-ghost').forEach(g => g.remove());
   const g = document.createElement('div');
   g.className = 'ev tg-ghost'; g.dataset.act = 'tg-new'; g.dataset.day = col.dataset.tday; g.dataset.s = s; g.dataset.e = e;
   g.style.left = '2px'; g.style.width = 'calc(100% - 5px)'; place(g, s, e);
@@ -3532,8 +3387,8 @@ function sdReset(rerender) {
 function sdLabel(st) { const h = st.el && st.el.querySelector('.ev-h'); if (h) h.textContent = `${hm(st.s)} – ${hm(st.e)}`; }
 function sdStart(st) {
   SD.on = true; clearTimeout(SD.timer);
-  $$('#main .tg-ghost').forEach(g => g.remove());
-  const hv = $('#main .tg-hover'); if (hv) hv.classList.remove('on');
+  $$('#modal .tg-ghost').forEach(g => g.remove());
+  const hv = $('#modal .tg-hover'); if (hv) hv.classList.remove('on');
   if (!st.touch) { try { st.col.setPointerCapture(st.id); } catch (e) { /* sin captura */ } }
   if (st.ev) { st.mode = st.rz ? 'rz' : 'mv'; st.s = st.ev.s; st.e = st.ev.e; }
   else {
@@ -3562,9 +3417,9 @@ function sdMove(x, y) {
 // cerca del borde, el horario se desplaza solo mientras arrastras
 function sdAuto() {
   const st = SD.pend; if (!SD.on || !st) return;
-  const b = $('#main .tg-body');
+  const b = $('#modal .tg-body');
   if (b && st.ly != null) {
-    const r = b.getBoundingClientRect(), top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight - (PHONE.matches ? 90 : 0)), E = 48;
+    const r = b.getBoundingClientRect(), top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight), E = 48;
     const v = st.ly < top + E ? (st.ly - top - E) / 3 : st.ly > bot - E ? (st.ly - bot + E) / 3 : 0;
     if (v) { const s0 = b.scrollTop; b.scrollTop += clamp(v, -16, 16); if (b.scrollTop !== s0) sdMove(st.lx, st.ly); }
   }
@@ -3581,8 +3436,8 @@ async function sdEnd(st) {
   await moveEvent(ev, st.k, st.s, st.e);
 }
 document.addEventListener('pointerdown', e => {
-  if (e.button !== 0 || modal || SD.on || !e.target.closest) return;
-  const col = e.target.closest('#main .tg-col');
+  if (e.button !== 0 || !modal || modal.type !== 'day' || SD.on || !e.target.closest) return;
+  const col = e.target.closest('#modal .tg-col');
   if (!col || col.classList.contains('pre') || e.target.closest('.tg-ghost')) return;
   const k = col.dataset.tday, evEl = e.target.closest('.ev'), ev = evEl ? findEv(k, evEl.dataset.key) : null;
   if (evEl && !ev) return;
@@ -3615,12 +3470,12 @@ document.addEventListener('pointerup', e => {
 });
 document.addEventListener('pointercancel', e => { const st = SD.pend; if (st && e.pointerId === st.id) sdReset(true); });
 document.addEventListener('touchmove', e => { if (SD.on && e.cancelable) e.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#main .tg-col')) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#modal .tg-col')) e.preventDefault(); });
 // con el ratón, un recuadro suave indica dónde se crearía el bloque
 function tgHoverAt(e) {
   if (e.pointerType !== 'mouse') return;
   const t = e.target, col = t.classList && t.classList.contains('tg-col') && !t.classList.contains('pre') ? t : null;
-  let h = $('#main .tg-hover');
+  let h = $('#modal .tg-hover');
   if (!col) { if (h) h.classList.remove('on'); return; }
   if (!h) { h = document.createElement('div'); h.className = 'tg-hover'; }
   if (h.parentNode !== col) col.appendChild(h);
@@ -3628,13 +3483,12 @@ function tgHoverAt(e) {
   if (h.dataset.m !== String(m)) { h.dataset.m = m; place(h, m, m + 60); h.textContent = `＋ ${hm(m)}`; }
   h.classList.add('on');
 }
-PHONE.addEventListener('change', () => { if (ui.view === 'cal' && ui.cal.level === 'week' && !SD.on) render(); });
 // cada medio minuto: la línea de «ahora» y la agenda de Hoy
 let tickDay = todayKey();
 setInterval(() => {
   if (SD.on) return;
   if (todayKey() !== tickDay) { tickDay = todayKey(); if (!modal) render(); return; }
-  $$('#main .tg-now').forEach(n => { n.style.top = `calc(var(--hh) * ${nowMin() / 60})`; });
+  $$('#modal .tg-now').forEach(n => { n.style.top = `calc(var(--hh) * ${nowMin() / 60})`; });
   const a = $('#hoyAgenda');
   if (a && !a.contains(document.activeElement)) a.outerHTML = hoyAgenda(todayKey(), a.style.getPropertyValue('--i') || 3);
 }, 30000);
@@ -3965,24 +3819,10 @@ function render() {
   let s0 = null, s1 = null;
   if (fk && typeof a.selectionStart === 'number') { s0 = a.selectionStart; s1 = a.selectionEnd; }
   const mb = $('#modal .mbody'), mScroll = mb ? mb.scrollTop : 0;
-  const wScroll = new Map($$('#main .wcol-body').map(el => [el.closest('[data-zday]').dataset.zday, el.scrollTop]));
-  const wg0 = $('#main .week-grid'), sameWeek = !!wg0 && wg0.dataset.week === ui.cal.week;
-  const tgb0 = $('#main .tg-body'), tgPrev = tgb0 ? tgb0.scrollTop : null;
   renderSidebar();
   renderView();
-  tgScroll(tgPrev);
-  const wg = $('#main .week-grid');
-  if (wg) {
-    wg.dataset.week = ui.cal.week;
-    // en el móvil la semana es una lista: al llegar a ella se baja hasta el día de hoy
-    if (!sameWeek && PHONE.matches) {
-      const t = wg.querySelector('.wcol.today'), main = $('#main');
-      if (t) { const mr = main.getBoundingClientRect(), tr = t.getBoundingClientRect(); if (tr.bottom > mr.bottom - 96) main.scrollTop += tr.top - mr.top - 14; }
-    }
-  }
   if (modal) renderModal();
   const mb2 = $('#modal .mbody'); if (mb2) mb2.scrollTop = mScroll;
-  $$('#main .wcol-body').forEach(el => { const v = wScroll.get(el.closest('[data-zday]').dataset.zday); if (v) el.scrollTop = v; });
   if (fk) {
     const n = document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);
     if (n) { n.focus({ preventScroll: true }); if (s0 != null && n.setSelectionRange) { try { const L = n.value.length; n.setSelectionRange(Math.min(s0, L), Math.min(s1, L)); } catch (e) { /* tipo sin selección */ } } }
@@ -4081,23 +3921,14 @@ const act = {
   'ev-color'(el) { const d = modal && modal.type === 'ev' && modal.d; if (!d) return; d.c = el.dataset.c; buzz(5); evRefresh(); },
   'ev-save'() { evSave(); },
   'ev-del'() { evDelete(); },
-  'wk-mode'(el) {
-    const v = el.dataset.m === 't' ? 'tasks' : 'h';
-    if ((state.settings.weekMode !== 'tasks') === (v === 'h')) return;
-    state.settings.weekMode = v; buzz(5); commit();
-    const b = $('#main .tg, #main .week-grid');
-    if (b) b.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  },
-  'tg-day'(el) { const k = el.dataset.day, c = ui.cal; if (k === c.hday) return; const dir = k > c.hday ? 1 : -1; c.hday = k; buzz(4); render(); tgSlide(dir); },
-  'open-sched'(el) {
-    const k = el.dataset.day, c = ui.cal;
-    if (modal) closeModal(true);
-    c.level = 'week'; state.settings.calLevel = 'week'; c.week = mondayOf(k); c.hday = k;
-    const th = parseKey(addDays(c.week, 3)); c.y = th.getFullYear(); c.m = th.getMonth();
-    state.settings.weekMode = 'h';
-    const evs = eventsOn(k);
-    ui.tgFocus = k === todayKey() ? nowMin() - 90 : evs.length ? evs[0].s - 30 : 8 * 60;
-    setView('cal');
+  // «Abrir horario»: la ventana del día, en la pestaña del horario
+  'open-sched'(el) { ui.dayTab = 'sched'; openDay(el.dataset.day, el); },
+  'day-tab'(el) {
+    const t = el.dataset.t === 'sched' ? 'sched' : 'day';
+    if ((ui.dayTab === 'sched' ? 'sched' : 'day') === t) return;
+    ui.dayTab = t; buzz(4); render();
+    const p = $(t === 'sched' ? '#modal .dm-sched' : '#modal .dm-split > .mbody');
+    if (p) p.animate([{ opacity: 0, transform: `translateX(${t === 'sched' ? 22 : -22}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' });
   },
   'nt-new'(el) {
     let st = el.dataset.stage;
@@ -4224,7 +4055,6 @@ const act = {
     } else zoomTo(l);
   },
   'zoom-month'(el) { zoomTo('month', { y: +el.dataset.y, m: +el.dataset.m }); },
-  'zoom-week'(el) { zoomTo('week', { week: el.dataset.week }); },
   'goal-new'(el) { newGoal(el.dataset.type, el.dataset.parent || null, el, el.dataset.month); },
   'open-goal'(el) { openModal({ type: 'goal', id: el.dataset.id, origin: el.dataset.origin || `gc-${el.dataset.id}` }, el); },
   'goal-filter'(el) { ui.goalFilter = el.dataset.f; ui.entering = true; render(); },
@@ -4470,7 +4300,7 @@ document.addEventListener('keydown', e => {
   }
   if (e.key === 'Enter' && !e.isComposing && (b === 'au-email' || b === 'au-pass')) { e.preventDefault(); authSubmit(); return; }
   if (e.key === 'Enter' && !e.isComposing && modal && modal.type === 'ev' && (b === 'ev-t' || b === 'ev-s' || b === 'ev-e' || (b === 'ev-n' && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); evSave(); return; }
-  if (e.key === 'Enter' && el.matches && el.matches('#main .ev[data-act]')) { e.preventDefault(); act['ev-open'](el); return; }
+  if (e.key === 'Enter' && el.matches && el.matches('#modal .ev[data-act]')) { e.preventDefault(); act['ev-open'](el); return; }
   if (e.key === 'Enter' && el.matches && el.matches('.task[data-act="task-open"]')) { e.preventDefault(); act['task-open'](el); return; }
   if (modal && modal.type === 'task' && e.key === 'Enter' && !e.isComposing) {
     if (e.metaKey || e.ctrlKey) { e.preventDefault(); closeOrBack(); return; }
