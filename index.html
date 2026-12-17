@@ -127,6 +127,8 @@ h1 .thin{font-weight:350;color:var(--muted)}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .card h3{font-size:16px;font-weight:720;letter-spacing:-.01em}
 .card-head .muted{display:block;font-size:12.5px;margin-top:1px}
+.card-head.task-head{flex-wrap:nowrap}
+.task-head>div:first-child{min-width:0}
 .muted{color:var(--muted)}
 .wave{display:inline-block;animation:wave 2.4s ease-in-out 1;transform-origin:70% 70%}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
@@ -326,6 +328,40 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .check:hover{border-color:#22c55e;transform:scale(1.15);color:rgba(34,197,94,.6)}
 .task.done .check,.mobj-row.done .check,.pchip.done .pc-check{background:linear-gradient(135deg,#4ade80,#059669);border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px rgba(16,185,129,.8)}
 .check.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.6)}
+/* estados de una tarea: verde acabada · amarilla en progreso (pasa al día siguiente) · roja no hecha */
+.check.s-done{background:linear-gradient(135deg,#4ade80,#059669);border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px rgba(16,185,129,.8)}
+.check.s-prog{background:linear-gradient(135deg,#fcd34d,#f59e0b);border-color:transparent;color:#422006;box-shadow:0 4px 12px -4px rgba(245,158,11,.8)}
+.check.s-bad{background:linear-gradient(135deg,#fb7185,#e11d48);border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px rgba(244,63,94,.8)}
+.check.s-prog svg,.check.s-bad svg{width:13px;height:13px}
+.task.st-prog,.task.st-prog:hover{border-color:rgba(245,158,11,.38);background:color-mix(in srgb,#f59e0b 8%,var(--panel))}
+.task.st-bad,.task.st-bad:hover{border-color:rgba(244,63,94,.34);background:color-mix(in srgb,#f43f5e 7%,var(--panel))}
+.task.st-bad .task-text{color:var(--muted)}
+.t-next{font-size:11px;font-weight:720;color:#f59e0b;background:rgba(245,158,11,.14);padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none}
+[data-theme=light] .t-next{color:#b45309}
+.stmenu{position:fixed;z-index:140;left:0;top:0;width:250px;padding:6px;border-radius:17px;background:var(--solid-2);border:1px solid var(--border-2);box-shadow:0 26px 60px -16px rgba(0,0,0,.7);display:none;flex-direction:column;gap:2px}
+.stmenu.on{display:flex}
+.stmenu button{display:flex;align-items:center;gap:11px;width:100%;padding:8px 12px 8px 8px;border-radius:12px;text-align:left;transition:background .15s}
+.stmenu button:hover,.stmenu button.on{background:var(--panel-2)}
+.stmenu i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-style:normal}
+.stmenu i svg{width:14px;height:14px}
+.stmenu b{display:block;font-size:13.5px;font-weight:680}
+.stmenu small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.stmenu .on b::after{content:" ✓";color:var(--muted);font-weight:600}
+.sm-done i{background:linear-gradient(135deg,#4ade80,#059669)}
+.sm-prog i{background:linear-gradient(135deg,#fcd34d,#f59e0b);color:#422006}
+.sm-bad i{background:linear-gradient(135deg,#fb7185,#e11d48)}
+.stmenu .sm-none{margin-top:3px;border-top:1px solid var(--border);border-radius:0 0 12px 12px;padding-top:9px}
+.sm-none i{border:2px dashed var(--border-2);width:24px;height:24px;margin:0 2px}
+.sm-none b{color:var(--muted);font-weight:620}
+.tbar{display:flex;gap:2px;height:8px;margin:10px 0 2px;border-radius:8px;background:var(--ringbg);overflow:hidden}
+.tbar i{display:block;height:100%;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.tb-done{background:linear-gradient(90deg,#4ade80,#10b981)}
+.tb-prog{background:#f59e0b}
+.tb-bad{background:#f43f5e}
+.tsum{display:inline-flex;align-items:center;gap:3px 11px;flex-wrap:wrap}
+.tsum>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tsum i{width:8px;height:8px;border-radius:50%}
+.tsum .d-done{background:#22c55e}.tsum .d-prog{background:#f59e0b}.tsum .d-bad{background:#f43f5e}
 .task-text{flex:1;min-width:0;outline:none;padding:3px 6px;margin:-3px -6px;border-radius:7px;word-break:break-word;cursor:text;transition:color .2s}
 .task-text:focus{background:var(--empty);box-shadow:0 0 0 2px rgba(139,92,246,.4)}
 .task.done .task-text{text-decoration:line-through;text-decoration-color:rgba(140,149,171,.8);color:var(--muted)}
@@ -380,6 +416,10 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .cc-t{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;padding-left:9px;position:relative}
 .cc-t::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.7}
 .cc-t.done{text-decoration:line-through;opacity:.55}
+.cc-t[class*=st-]::before{content:"";width:auto;height:auto;background:none;top:0;left:0;font-size:9px;font-weight:900;opacity:.9}
+.cc-t.st-done::before{content:"✓"}.cc-t.st-prog::before{content:"→"}.cc-t.st-bad::before{content:"✕"}
+.cc-t.st-bad{opacity:.55}
+.cal-cell:not(.rated) .cc-t.st-done::before{color:#22c55e;opacity:1}.cal-cell:not(.rated) .cc-t.st-prog::before{color:#f59e0b;opacity:1}.cal-cell:not(.rated) .cc-t.st-bad::before{color:#f43f5e;opacity:1}
 .cc-more{font-size:10.5px;opacity:.7;padding-left:9px;font-weight:600}
 .cc-bar{position:absolute;left:9px;right:9px;bottom:7px;height:3px;border-radius:3px;background:rgba(140,149,171,.22);overflow:hidden}
 .cc-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
@@ -574,6 +614,21 @@ body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
 .tk-head .check svg{width:16px;height:16px}
 .tk-head .check:hover{border-color:#fff;color:rgba(255,255,255,.7)}
 .tk-head .check.on{background:linear-gradient(135deg,#4ade80,#059669);border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px rgba(16,185,129,.8)}
+.tk-head .check.s-prog{background:linear-gradient(135deg,#fcd34d,#f59e0b);border-color:transparent;color:#422006}
+.tk-head .check.s-bad{background:linear-gradient(135deg,#fb7185,#e11d48);border-color:transparent;color:#fff}
+.tk-states{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tks{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:9px 8px;border-radius:12px;border:1px solid var(--border);background:var(--empty);font-size:13px;font-weight:680;color:var(--muted);white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.2,.9,.3,1.6)}
+.tks:hover{background:var(--panel-2);color:var(--text)}
+.tks:active{transform:scale(.96)}
+.tks i{width:10px;height:10px;border-radius:50%;flex:none}
+.tks-done i{background:#22c55e}.tks-prog i{background:#f59e0b}.tks-bad i{background:#f43f5e}
+.tks-done.on{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.55);color:#4ade80}
+.tks-prog.on{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.55);color:#fbbf24}
+.tks-bad.on{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.5);color:#fb7185}
+[data-theme=light] .tks-done.on{color:#15803d}[data-theme=light] .tks-prog.on{color:#b45309}[data-theme=light] .tks-bad.on{color:#be123c}
+.tk-carry{margin:-2px 0 6px 38px;font-size:12.5px;color:var(--muted)}
+.tk-carry b{color:#f59e0b;font-weight:700}
+[data-theme=light] .tk-carry b{color:#b45309}
 .tk-title{margin-top:0;resize:none;overflow:hidden;line-height:1.25;padding-top:2px;transition:opacity .2s}
 .tk-head.done .tk-title{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.6);opacity:.75}
 .tk-sec{display:flex;align-items:baseline;gap:10px;margin:6px 0 -2px}
@@ -1159,7 +1214,16 @@ button.rm-goal:hover{background:var(--panel-2)}
   .ev-sw{width:24px;height:24px}
   .modal.ev-modal,.modal.ev-modal.tk-modal{width:100vw}
   textarea.input.tk-spec{min-height:150px;font-size:16px}
+  .tks{font-size:12px;gap:5px;padding:10px 4px}
+  .tk-carry{margin-left:0}
   .task-spec{font-size:13px}
+  /* tareas: las etiquetas (meta, «→ mañana», «desde») van debajo del texto */
+  .task{flex-wrap:wrap;row-gap:6px}
+  .task>.check{order:0}
+  .task>.task-main{order:1;flex:1 1 calc(100% - 80px)}
+  .task>.task-del{order:2}
+  .task>.t-next,.task>.from,.task>.gchip{order:3;max-width:calc(100% - 35px)}
+  .task>.t-next,.task>.from,.task>.task-main+.gchip{margin-left:35px}
   /* metas y estado */
   .ggrid.long,.ggrid.short{grid-template-columns:minmax(0,1fr)}
   .gcard{padding:16px;gap:9px;border-radius:18px}
@@ -1277,6 +1341,7 @@ button.rm-goal:hover{background:var(--panel-2)}
 <div id="overlay" class="overlay"><div class="modal" id="modal"></div></div>
 <div id="confirm"></div>
 <div id="tip"></div>
+<div id="stmenu" class="stmenu" role="menu" aria-label="Estado de la tarea"></div>
 <div id="toast"></div>
 <div id="zhint"></div>
 <div id="pullsync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.6-4.5M4 5v4h4"/><path d="M4 13a8 8 0 0014.6 4.5M20 19v-4h-4"/></svg></div>
@@ -1360,6 +1425,7 @@ const ICON = {
   x: sv('<path d="M6 6l12 12M18 6L6 18"/>', 2.2),
   left: sv('<path d="M15 18l-6-6 6-6"/>', 2.4),
   right: sv('<path d="M9 18l6-6-6-6"/>', 2.4),
+  arrowR: sv('<path d="M5 12h13M13 6l6 6-6 6"/>', 3),
   trash: sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/>'),
   expand: sv('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
   zoomIn: sv('<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6M11 8v6M8 11h6"/>'),
@@ -1426,6 +1492,12 @@ function parseState(raw) {
     // horario: el morado de antes era el color por defecto; ahora el color sale solo (meta, morado o rosa)
     for (const v of Object.values(st.days)) for (const x of (v && v.events) || []) if (x.c === COLORS[0]) delete x.c;
     for (const r of st.repeats) if (r.c === COLORS[0]) delete r.c;
+    // tareas: «done» es la verde; «st» guarda la amarilla (prog) o la roja (bad); «next» apunta a su copia del día siguiente
+    for (const v of Object.values(st.days)) for (const t of (v && Array.isArray(v.tasks) && v.tasks) || []) {
+      if (!t) continue;
+      if ('st' in t && (t.done || !['prog', 'bad'].includes(t.st))) delete t.st;
+      if ('next' in t && !(t.st === 'prog' && t.next && typeof t.next.k === 'string' && typeof t.next.id === 'string')) delete t.next;
+    }
     // desde cuándo usas Rumbo: los días anteriores salen en gris y no cuentan
     const okD = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
     let since = okD(d.settings && d.settings.since) ? d.settings.since : todayKey();
@@ -1484,6 +1556,52 @@ const ensureDay = k => state.days[k] || (state.days[k] = { rating: null, note: '
 function tidy(k) { const d = state.days[k]; if (d && !d.rating && !(d.note || '').trim() && !(d.tasks || []).length && !(d.events || []).length) delete state.days[k]; }
 const goalById = id => state.goals.find(g => g.id === id);
 const findTask = (k, id) => { const d = getDay(k); return d ? d.tasks.find(t => t.id === id) : null; };
+// Estado de una tarea: verde (acabada), amarilla (en progreso: sigue sola el siguiente día) o roja (no hecha o mal hecha)
+const TST = { done: { label: 'Acabada', short: 'Acabada' }, prog: { label: 'En progreso', short: 'En progreso' }, bad: { label: 'No hecha / mal hecha', short: 'No hecha' } };
+const tSt = t => (t.done ? 'done' : t.st === 'prog' || t.st === 'bad' ? t.st : null);
+// «hoy», «mañana», «ayer» o «el viernes 18»
+function dayRef(k) { const tk = todayKey(); if (k === tk) return 'hoy'; if (k === addDays(tk, 1)) return 'mañana'; if (k === addDays(tk, -1)) return 'ayer'; const d = parseKey(k); return `el ${DOW[d.getDay()]} ${d.getDate()}`; }
+const toDay = k => { const r = dayRef(k); return r.startsWith('el ') ? 'al ' + r.slice(3) : 'a ' + r; };
+const fromDay = k => { const r = dayRef(k); return r.startsWith('el ') ? 'del ' + r.slice(3) : 'de ' + r; };
+// a qué día pasa una tarea en progreso: el siguiente (sin domingos libres) y nunca antes de hoy
+function carryDay(k) {
+  let k2 = addDays(k, 1); const tk = todayKey();
+  if (k2 < tk) k2 = tk;
+  while (isFree(k2)) k2 = addDays(k2, 1);
+  return k2;
+}
+function setTaskState(k, id, s) {
+  const t = findTask(k, id); if (!t) return null;
+  const was = tSt(t);
+  if (s === was) return t;
+  // si deja de estar en progreso, se quita su copia del día siguiente (si aún no la has tocado)
+  if (was === 'prog' && t.next) {
+    const c = findTask(t.next.k, t.next.id), d2 = getDay(t.next.k);
+    if (c && !tSt(c)) { d2.tasks = d2.tasks.filter(x => x !== c); tidy(t.next.k); }
+    delete t.next;
+  }
+  t.done = s === 'done';
+  if (s === 'prog' || s === 'bad') t.st = s; else delete t.st;
+  if (s === 'prog') {
+    const k2 = carryDay(k), c = { id: uid(), text: t.text, done: false, goalId: t.goalId || null, from: t.from || k };
+    if ((t.spec || '').trim()) c.spec = t.spec;
+    ensureDay(k2).tasks.push(c); t.next = { k: k2, id: c.id };
+  }
+  return t;
+}
+const stIcon = s => (s === 'prog' ? ICON.arrowR : s === 'bad' ? ICON.x : ICON.check);
+function tBar(ts) {
+  const n = ts.length, c = { done: 0, prog: 0, bad: 0 };
+  ts.forEach(t => { const x = tSt(t); if (x) c[x]++; });
+  return `<span class="tbar">${['done', 'prog', 'bad'].map(x => c[x] ? `<i class="tb-${x}" style="width:${c[x] / n * 100}%"></i>` : '').join('')}</span>`;
+}
+// «2 de 4 acabadas» y, si hay, cuántas en progreso o sin hacer
+function tSummary(ts) {
+  const n = ts.length, c = { done: 0, prog: 0, bad: 0 };
+  ts.forEach(t => { const x = tSt(t); if (x) c[x]++; });
+  if (!c.prog && !c.bad) return `${c.done} de ${n} completadas`;
+  return `<span class="tsum"><span><i class="d-done"></i>${c.done} ${c.done === 1 ? 'acabada' : 'acabadas'}</span>${c.prog ? `<span><i class="d-prog"></i>${c.prog} en progreso</span>` : ''}${c.bad ? `<span><i class="d-bad"></i>${c.bad} ${c.bad === 1 ? 'no hecha' : 'no hechas'}</span>` : ''}</span>`;
+}
 function allTasks() { const out = []; for (const k in state.days) for (const t of state.days[k].tasks || []) out.push({ k, t }); return out; }
 const monthGoals = mk => state.goals.filter(g => g.type === 'month' && g.month === mk);
 const kidsOf = (g, type) => state.goals.filter(c => c.parentId === g.id && (!type || c.type === type));
@@ -1670,7 +1788,8 @@ function taskList(k, compact = false) {
     const g = t.goalId && goalById(t.goalId);
     const tag = g ? (compact ? `<i class="gdot" style="--gc:${g.color}" title="${esc(g.title)}"></i>` : `<span class="gchip" style="--gc:${g.color}">${g.emoji} ${esc(g.title || 'Meta')}</span>`) : '';
     const sp = (t.spec || '').trim(), sp1 = sp && plainText(sp).split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean).join(' · ');
-    return `<div class="task ${t.done ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-toggle" data-day="${k}" data-id="${t.id}" title="Marcar como hecha">${ICON.check}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${t.from && !compact ? `<span class="from">desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
+    const st = tSt(t), nx = st === 'prog' && t.next;
+    return `<div class="task ${st ? 'st-' + st : ''} ${st === 'done' ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${st ? 's-' + st : ''} ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-st-menu" data-day="${k}" data-id="${t.id}" title="${st ? TST[st].label + ' · cambiar' : 'Marcar: acabada, en progreso o no hecha'}" aria-haspopup="menu">${stIcon(st)}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${nx && !compact ? `<span class="t-next" title="En progreso: la tienes también ${dayRef(nx.k)}">→ ${dayRef(nx.k).replace(/^el /, '')}</span>` : t.from && !compact ? `<span class="from">↪ desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
   }).join('')}</div>`;
 }
 function goalOptions(k, sel) {
@@ -2146,7 +2265,7 @@ function viewHoy() {
   const tDone = d.tasks.filter(t => t.done).length, tTot = d.tasks.length;
   const pct = tTot ? Math.round(tDone / tTot * 100) : 0;
   let overdue = 0;
-  for (let i = 1; i <= 14; i++) { const dd = getDay(addDays(k, -i)); if (dd) overdue += dd.tasks.filter(t => !t.done).length; }
+  for (let i = 1; i <= 14; i++) { const dd = getDay(addDays(k, -i)); if (dd) overdue += dd.tasks.filter(t => !tSt(t)).length; }
   const monday = mondayOf(k);
   const week = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const finals = active.filter(g => g.type === 'long').sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999')).slice(0, 4);
@@ -2167,8 +2286,8 @@ function viewHoy() {
         <div class="rate-row big">${rateButtons(k, d.rating)}</div>
       </div>`}
       <div class="card" style="--i:2">
-        <div class="card-head">
-          <div><h3>Tareas de hoy</h3><span class="muted">${tTot ? `${tDone} de ${tTot} completadas` : 'Planifica tu día'}</span></div>
+        <div class="card-head task-head">
+          <div><h3>Tareas de hoy</h3><span class="muted">${tTot ? tSummary(d.tasks) : 'Planifica tu día'}</span></div>
           ${ring(pct, 54, pct === 100 ? '#22c55e' : '#8b5cf6')}
         </div>
         ${taskList(k)}
@@ -2251,7 +2370,7 @@ function calCell(k, out, today, i) {
   const done = tasks.filter(t => t.done).length;
   return `<button class="cal-cell ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${out ? 'out' : ''} ${today ? 'today' : ''}" style="--i:${i}" data-act="open-day" data-day="${k}" data-origin="cal-${k}" data-zday="${k}" ${free ? 'title="Domingo libre: no cuenta"' : ''}>
     <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Empezaste una etapa este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}${free ? '<span class="cc-free">🌴</span>' : ''}</div>
-    <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>${free && !out ? '<span class="cc-free-l">Libre</span>' : ''}
+    <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${tSt(t) ? 'st-' + tSt(t) : ''} ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>${free && !out ? '<span class="cc-free-l">Libre</span>' : ''}
     ${d && (d.note || '').trim() ? '<span class="cc-note" title="Tiene notas">✎</span>' : ''}
     ${tasks.length ? `<div class="cc-bar"><i style="width:${done / tasks.length * 100}%"></i></div>` : ''}
   </button>`;
@@ -2701,7 +2820,7 @@ function dayModal(k) {
     ${free ? freeCard(k, null, true) : `<div class="sec-h"><h4>¿Cómo fue el día?</h4><span class="hint-k">teclas 1 · 2 · 3 · 4</span></div>
     <div class="rate-row">${rateButtons(k, r)}</div>`}
     <div class="sec-h"><h4>Tareas</h4><span class="count">${dn}/${n}</span></div>
-    ${n ? `<span class="bar big"><i style="width:${dn / n * 100}%"></i></span>` : ''}
+    ${n ? tBar(d.tasks) : ''}
     ${taskList(k)}
     ${addRow(k, 'm')}
     <div class="dm-agenda">
@@ -2789,7 +2908,7 @@ function goalModal(g) {
       ? `<div class="field" style="margin-top:16px;margin-bottom:0"><span>Progreso manual <b id="gp-val">${prog}%</b></span><input type="range" min="0" max="100" step="5" value="${prog}" data-bind="g-progress" data-fk="g-progress" class="range" style="background:linear-gradient(90deg,var(--gc) ${prog}%,var(--ringbg) ${prog}%)"></div>`
       : `<p class="hint">El progreso se calcula solo ${mode === 'ms' ? 'con los hitos completados' : 'con el avance de sus metas a corto plazo'}.</p>`}
     ${g.type === 'long' ? `<div class="sec-h"><h4>Metas a corto plazo</h4><span class="count">${shortKids.length}</span></div><div class="kids">${shortKids.map(c => focusRow(c, false)).join('')}<button class="btn dashed" data-act="g-new-child">${ICON.plus} Añadir meta a corto plazo</button></div>` : ''}
-    ${linked.length ? `<div class="sec-h"><h4>Tareas vinculadas</h4><span class="count">${ldone}/${linked.length}</span></div><div class="linked">${linked.slice(0, 6).map(x => `<button class="lk ${x.t.done ? 'done' : ''}" data-act="open-day" data-day="${x.k}"><span class="lk-d">${fmtShort(x.k)}</span><span>${x.t.done ? '✓ ' : ''}${esc(x.t.text)}</span></button>`).join('')}</div>` : ''}
+    ${linked.length ? `<div class="sec-h"><h4>Tareas vinculadas</h4><span class="count">${ldone}/${linked.length}</span></div><div class="linked">${linked.slice(0, 6).map(x => `<button class="lk ${x.t.done ? 'done' : ''}" data-act="open-day" data-day="${x.k}"><span class="lk-d">${fmtShort(x.k)}</span><span>${({ done: '✓ ', prog: '→ ', bad: '✕ ' })[tSt(x.t)] || ''}${esc(x.t.text)}</span></button>`).join('')}</div>` : ''}
   </div>
   <div class="mfoot">
     <button class="btn ghost-danger" data-act="g-del">${ICON.trash} Eliminar</button>
@@ -2864,7 +2983,7 @@ function openModal(next, originEl) {
   box.getAnimations().forEach(a => a.cancel());
   hideTip();
   const oRect = originEl && inView(originEl) ? originEl.getBoundingClientRect() : null;
-  modal = next; ui.emojiOpen = false; ui.msDraft = '';
+  modal = next; ui.emojiOpen = false; ui.msDraft = ''; closeStMenu();
   ov.classList.add('open'); ov.classList.remove('closing');
   render();
   if (wasOpen) {
@@ -2891,7 +3010,7 @@ function closeModal(instant) {
   if (m.type === 'note') noteLeave(m);
   if (m.type === 'nt') ntLeave(m);
   if (m.type === 'task') tkLeave(m);
-  modal = null; ui.emojiOpen = false;
+  modal = null; ui.emojiOpen = false; closeStMenu();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   commit();
   const ov = $('#overlay'), box = $('#modal');
@@ -2936,15 +3055,18 @@ function taskModal() {
   const m = modal, t = findTask(m.k, m.id), g = t.goalId && goalById(t.goalId);
   let opts = goalOptions(m.k, t.goalId || '');
   if (g && !opts.includes(`value="${g.id}"`)) opts += `<option value="${g.id}" selected>${g.emoji} ${esc(trunc(g.title || 'Sin título', 24))}</option>`;
+  const st = tSt(t);
   return `
-  <div class="mhead ev-head tk-head ${t.done ? 'done' : ''}" style="--ec:${g ? g.color : COLORS[0]}">
+  <div class="mhead ev-head tk-head ${st === 'done' ? 'done' : ''}" style="--ec:${g ? g.color : COLORS[0]}">
     <div class="dh-top"><span class="pill tk-pill">✅ ${tkWhen(m.k)}</span><div class="dh-nav"><button class="icon-btn ghost" data-act="close" title="Cerrar (Esc)">${ICON.x}</button></div></div>
     <div class="tk-title-row">
-      <button class="check ${t.done ? 'on' : ''}" data-act="tk-done" title="${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}">${ICON.check}</button>
+      <button class="check ${st ? 's-' + st : ''} ${st === 'done' ? 'on' : ''}" data-act="task-st-menu" data-day="${m.k}" data-id="${t.id}" title="${st ? TST[st].label + ' · cambiar' : 'Marcar: acabada, en progreso o no hecha'}" aria-haspopup="menu">${stIcon(st)}</button>
       <textarea class="ev-title tk-title" rows="1" data-bind="tk-text" data-fk="tk-text" placeholder="¿Qué hay que hacer?" maxlength="300" spellcheck="false">${esc(t.text)}</textarea>
     </div>
   </div>
   <div class="mbody ev-body tk-body">
+    <div class="ev-row"><span class="ev-ic">🚦</span><div class="tk-states" role="radiogroup" aria-label="Estado">${['done', 'prog', 'bad'].map(x => `<button class="tks tks-${x} ${st === x ? 'on' : ''}" data-act="tk-st" data-s="${x}" role="radio" aria-checked="${st === x}"><i></i>${TST[x].short}</button>`).join('')}</div></div>
+    ${st === 'prog' && t.next ? `<p class="tk-carry"><b>→ Sigue ${dayRef(t.next.k)}:</b> ya la tienes también en ese día.</p>` : t.from ? `<p class="tk-carry">↪ Viene ${fromDay(t.from)}, que quedó en progreso.</p>` : ''}
     <div class="ev-row"><span class="ev-ic">📅</span><input class="input" type="date" data-bind="tk-day" value="${m.k}" min="${state.settings.since}" aria-label="Día"></div>
     <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="tk-goal" aria-label="Meta"><option value="">Sin meta</option>${opts}</select></div>
     <div class="tk-sec"><h4>📝 Especificaciones</h4><span class="tk-saved">Guardado</span></div>
@@ -3977,16 +4099,16 @@ const act = {
     else if (d.rating) el.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 300 });
     tidy(k); commit();
   },
-  'task-toggle'(el) {
-    const k = el.dataset.day, t = findTask(k, el.dataset.id); if (!t) return;
-    t.done = !t.done; ui.justToggled = t.id;
-    if (t.done) buzz(9);
-    const d = getDay(k);
-    if (t.done) {
-      if (d.tasks.length > 1 && d.tasks.every(x => x.done)) { burst(el, CONF.party, 40); toast('¡Todas las tareas del día completadas! 🎉'); }
-      else burst(el, CONF.good, 12);
-    }
-    commit();
+  'task-st-menu'(el) { if (stMenu && stMenu.el === el) closeStMenu(); else openStMenu(el); },
+  'task-st'(el) {
+    const k = el.dataset.day, id = el.dataset.id, anchor = stMenu && stMenu.el && stMenu.el.isConnected ? stMenu.el : null;
+    closeStMenu();
+    applyTaskState(k, id, el.dataset.s === 'none' ? null : el.dataset.s, anchor);
+  },
+  'tk-st'(el) {
+    const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
+    const s = el.dataset.s === tSt(t) ? null : el.dataset.s;
+    applyTaskState(m.k, m.id, s, s ? el : null);
   },
   'task-del'(el) {
     const k = el.dataset.day, d = getDay(k); if (!d) return;
@@ -3996,15 +4118,6 @@ const act = {
   },
   'task-add'(el) { addTask(el.dataset.day, el.dataset.ctx); },
   'task-open'(el) { openTask(el.dataset.day, el.dataset.id, el); },
-  'tk-done'(el) {
-    const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
-    t.done = !t.done;
-    el.classList.toggle('on', t.done); el.title = t.done ? 'Marcar como pendiente' : 'Marcar como hecha';
-    const h = $('#modal .tk-head'); if (h) h.classList.toggle('done', t.done);
-    el.animate([{ transform: 'scale(.7)' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.6)' });
-    if (t.done) { buzz(9); burst(el, CONF.good, 14); } else buzz(5);
-    save();
-  },
   async 'tk-del'() {
     const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
     if ((t.spec || '').trim() && !await confirmBox('¿Eliminar esta tarea?', 'Se borrarán también sus especificaciones. No se puede deshacer.', 'Eliminar')) return;
@@ -4154,7 +4267,7 @@ const act = {
     for (let i = 1; i <= 14; i++) {
       const kk = addDays(k, -i), dd = getDay(kk); if (!dd) continue;
       const keep = [];
-      for (const t of dd.tasks) { if (t.done) keep.push(t); else { d.tasks.push({ ...t, id: uid(), from: t.from || kk }); n++; } }
+      for (const t of dd.tasks) { if (tSt(t)) keep.push(t); else { d.tasks.push({ ...t, id: uid(), from: t.from || kk }); n++; } }
       dd.tasks = keep; tidy(kk);
     }
     toast(`${plural(n, 'tarea traída', 'tareas traídas')} a hoy`);
@@ -4163,6 +4276,50 @@ const act = {
   theme() { state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light'; applyTheme(); commit(); },
   reveal() { if (NATIVE && window.webkit.messageHandlers.reveal) { flush(); window.webkit.messageHandlers.reveal.postMessage('datos'); } },
 };
+
+/* ================= estado de las tareas: menú y efectos ================= */
+let stMenu = null; // { k, id, el } mientras está abierto el menú de colores de una tarea
+function openStMenu(el) {
+  const k = el.dataset.day, id = el.dataset.id, t = findTask(k, id); if (!t) return;
+  const s = tSt(t), box = $('#stmenu'), k2 = s === 'prog' && t.next ? t.next.k : carryDay(k);
+  const item = (v, sub) => `<button class="sm-${v} ${s === v ? 'on' : ''}" data-act="task-st" data-day="${k}" data-id="${id}" data-s="${v}" role="menuitemradio" aria-checked="${s === v}"><i>${stIcon(v)}</i><span><b>${TST[v].label}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  box.innerHTML = item('done') + item('prog', s === 'prog' ? `Sigue ${dayRef(k2)}` : `Pasa sola ${toDay(k2)}`) + item('bad')
+    + (s ? `<button class="sm-none" data-act="task-st" data-day="${k}" data-id="${id}" data-s="none"><i></i><span><b>Quitar estado</b></span></button>` : '');
+  stMenu = { k, id, el };
+  hideTip();
+  box.classList.add('on');
+  placeStMenu();
+  box.animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  buzz(4);
+}
+// el menú va pegado al círculo de la tarea (debajo, o encima si no cabe) y lo sigue si se desplaza la página
+function placeStMenu() {
+  const box = $('#stmenu'), r = stMenu.el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+  const below = r.bottom + 8 + h <= innerHeight - 8 - (PHONE.matches && !modal ? 84 : 0); // en el móvil, sin tapar la barra de pestañas
+  box.style.left = clamp(r.left - 8, 8, innerWidth - w - 8) + 'px';
+  box.style.top = Math.max(8, below ? r.bottom + 8 : r.top - h - 8) + 'px';
+  box.style.transformOrigin = `${r.left + r.width / 2 - parseFloat(box.style.left)}px ${below ? 0 : h}px`;
+}
+function closeStMenu() { if (!stMenu) return; stMenu = null; $('#stmenu').classList.remove('on'); }
+document.addEventListener('pointerdown', e => { if (stMenu && e.target.closest && !e.target.closest('#stmenu') && !e.target.closest('[data-act="task-st-menu"]')) closeStMenu(); }, true);
+document.addEventListener('scroll', () => {
+  if (!stMenu) return;
+  const r = stMenu.el.isConnected && stMenu.el.getBoundingClientRect();
+  if (!r || r.bottom < 0 || r.top > innerHeight) closeStMenu(); else placeStMenu();
+}, true);
+addEventListener('resize', () => closeStMenu());
+function applyTaskState(k, id, s, fx) {
+  const t = setTaskState(k, id, s); if (!t) return;
+  ui.justToggled = id;
+  if (s === 'done') {
+    buzz(9);
+    const d = getDay(k);
+    if (fx) { if (d && d.tasks.length > 1 && d.tasks.every(x => x.done)) { burst(fx, CONF.party, 40); toast('¡Todas las tareas del día completadas! 🎉'); } else burst(fx, CONF.good, 12); }
+  } else if (s === 'prog') { buzz(7); if (fx) burst(fx, ['#fcd34d', '#f59e0b', '#fde68a', '#ffffff'], 10); toast(`🟡 En progreso · pasa ${toDay(t.next.k)}`); }
+  else if (s === 'bad') { buzz(12); toast('🔴 Marcada como no hecha'); }
+  else buzz(5);
+  commit();
+}
 
 /* ================= eventos ================= */
 document.addEventListener('click', e => {
@@ -4285,6 +4442,7 @@ document.addEventListener('focusout', e => {
 document.addEventListener('keydown', e => {
   const el = e.target, b = el.dataset && el.dataset.bind;
   if (confirmResolve) { if (e.key === 'Escape') confirmResolve(false); else if (e.key === 'Enter') confirmResolve(true); return; }
+  if (stMenu && e.key === 'Escape') { e.preventDefault(); closeStMenu(); return; }
   if (e.key === 'Enter' && !e.isComposing && b === 'st-title' && !(e.metaKey || e.ctrlKey)) {
     e.preventDefault(); const ta = $('#modal .note-body'); if (ta) { ta.focus(); ta.setSelectionRange(0, 0); } return;
   }
