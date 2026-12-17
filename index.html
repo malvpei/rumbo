@@ -338,6 +338,8 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .task.st-bad .task-text{color:var(--muted)}
 .t-next{font-size:11px;font-weight:720;color:#f59e0b;background:rgba(245,158,11,.14);padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none}
 [data-theme=light] .t-next{color:#b45309}
+.task.st-bad .t-next{color:#fb7185;background:rgba(244,63,94,.14)}
+[data-theme=light] .task.st-bad .t-next{color:#be123c}
 .stmenu{position:fixed;z-index:140;left:0;top:0;width:250px;padding:6px;border-radius:17px;background:var(--solid-2);border:1px solid var(--border-2);box-shadow:0 26px 60px -16px rgba(0,0,0,.7);display:none;flex-direction:column;gap:2px}
 .stmenu.on{display:flex}
 .stmenu button{display:flex;align-items:center;gap:11px;width:100%;padding:8px 12px 8px 8px;border-radius:12px;text-align:left;transition:background .15s}
@@ -629,6 +631,8 @@ body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
 .tk-carry{margin:-2px 0 6px 38px;font-size:12.5px;color:var(--muted)}
 .tk-carry b{color:#f59e0b;font-weight:700}
 [data-theme=light] .tk-carry b{color:#b45309}
+.tk-carry.bad b{color:#fb7185}
+[data-theme=light] .tk-carry.bad b{color:#be123c}
 .tk-title{margin-top:0;resize:none;overflow:hidden;line-height:1.25;padding-top:2px;transition:opacity .2s}
 .tk-head.done .tk-title{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.6);opacity:.75}
 .tk-sec{display:flex;align-items:baseline;gap:10px;margin:6px 0 -2px}
@@ -1496,7 +1500,7 @@ function parseState(raw) {
     for (const v of Object.values(st.days)) for (const t of (v && Array.isArray(v.tasks) && v.tasks) || []) {
       if (!t) continue;
       if ('st' in t && (t.done || !['prog', 'bad'].includes(t.st))) delete t.st;
-      if ('next' in t && !(t.st === 'prog' && t.next && typeof t.next.k === 'string' && typeof t.next.id === 'string')) delete t.next;
+      if ('next' in t && !((t.st === 'prog' || t.st === 'bad') && t.next && typeof t.next.k === 'string' && typeof t.next.id === 'string')) delete t.next;
     }
     // desde cuándo usas Rumbo: los días anteriores salen en gris y no cuentan
     const okD = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -1559,11 +1563,13 @@ const findTask = (k, id) => { const d = getDay(k); return d ? d.tasks.find(t => 
 // Estado de una tarea: verde (acabada), amarilla (en progreso: sigue sola el siguiente día) o roja (no hecha o mal hecha)
 const TST = { done: { label: 'Acabada', short: 'Acabada' }, prog: { label: 'En progreso', short: 'En progreso' }, bad: { label: 'No hecha / mal hecha', short: 'No hecha' } };
 const tSt = t => (t.done ? 'done' : t.st === 'prog' || t.st === 'bad' ? t.st : null);
+// las amarillas y las rojas pasan solas al siguiente día
+const carries = x => x === 'prog' || x === 'bad';
 // «hoy», «mañana», «ayer» o «el viernes 18»
 function dayRef(k) { const tk = todayKey(); if (k === tk) return 'hoy'; if (k === addDays(tk, 1)) return 'mañana'; if (k === addDays(tk, -1)) return 'ayer'; const d = parseKey(k); return `el ${DOW[d.getDay()]} ${d.getDate()}`; }
 const toDay = k => { const r = dayRef(k); return r.startsWith('el ') ? 'al ' + r.slice(3) : 'a ' + r; };
 const fromDay = k => { const r = dayRef(k); return r.startsWith('el ') ? 'del ' + r.slice(3) : 'de ' + r; };
-// a qué día pasa una tarea en progreso: el siguiente (sin domingos libres) y nunca antes de hoy
+// a qué día pasa una tarea en progreso o no hecha: el siguiente (sin domingos libres) y nunca antes de hoy
 function carryDay(k) {
   let k2 = addDays(k, 1); const tk = todayKey();
   if (k2 < tk) k2 = tk;
@@ -1574,15 +1580,15 @@ function setTaskState(k, id, s) {
   const t = findTask(k, id); if (!t) return null;
   const was = tSt(t);
   if (s === was) return t;
-  // si deja de estar en progreso, se quita su copia del día siguiente (si aún no la has tocado)
-  if (was === 'prog' && t.next) {
+  // si pasa a verde o a sin marcar, se quita su copia del día siguiente (si aún no la has tocado)
+  if (carries(was) && !carries(s) && t.next) {
     const c = findTask(t.next.k, t.next.id), d2 = getDay(t.next.k);
     if (c && !tSt(c)) { d2.tasks = d2.tasks.filter(x => x !== c); tidy(t.next.k); }
     delete t.next;
   }
   t.done = s === 'done';
   if (s === 'prog' || s === 'bad') t.st = s; else delete t.st;
-  if (s === 'prog') {
+  if (carries(s) && !(t.next && findTask(t.next.k, t.next.id))) {
     const k2 = carryDay(k), c = { id: uid(), text: t.text, done: false, goalId: t.goalId || null, from: t.from || k };
     if ((t.spec || '').trim()) c.spec = t.spec;
     ensureDay(k2).tasks.push(c); t.next = { k: k2, id: c.id };
@@ -1788,8 +1794,8 @@ function taskList(k, compact = false) {
     const g = t.goalId && goalById(t.goalId);
     const tag = g ? (compact ? `<i class="gdot" style="--gc:${g.color}" title="${esc(g.title)}"></i>` : `<span class="gchip" style="--gc:${g.color}">${g.emoji} ${esc(g.title || 'Meta')}</span>`) : '';
     const sp = (t.spec || '').trim(), sp1 = sp && plainText(sp).split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean).join(' · ');
-    const st = tSt(t), nx = st === 'prog' && t.next;
-    return `<div class="task ${st ? 'st-' + st : ''} ${st === 'done' ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${st ? 's-' + st : ''} ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-st-menu" data-day="${k}" data-id="${t.id}" title="${st ? TST[st].label + ' · cambiar' : 'Marcar: acabada, en progreso o no hecha'}" aria-haspopup="menu">${stIcon(st)}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${nx && !compact ? `<span class="t-next" title="En progreso: la tienes también ${dayRef(nx.k)}">→ ${dayRef(nx.k).replace(/^el /, '')}</span>` : t.from && !compact ? `<span class="from">↪ desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
+    const st = tSt(t), nx = carries(st) && t.next;
+    return `<div class="task ${st ? 'st-' + st : ''} ${st === 'done' ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${st ? 's-' + st : ''} ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-st-menu" data-day="${k}" data-id="${t.id}" title="${st ? TST[st].label + ' · cambiar' : 'Marcar: acabada, en progreso o no hecha'}" aria-haspopup="menu">${stIcon(st)}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${nx && !compact ? `<span class="t-next" title="${TST[st].label}: la tienes también ${dayRef(nx.k)}">→ ${dayRef(nx.k).replace(/^el /, '')}</span>` : t.from && !compact ? `<span class="from">↪ desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
   }).join('')}</div>`;
 }
 function goalOptions(k, sel) {
@@ -3066,7 +3072,7 @@ function taskModal() {
   </div>
   <div class="mbody ev-body tk-body">
     <div class="ev-row"><span class="ev-ic">🚦</span><div class="tk-states" role="radiogroup" aria-label="Estado">${['done', 'prog', 'bad'].map(x => `<button class="tks tks-${x} ${st === x ? 'on' : ''}" data-act="tk-st" data-s="${x}" role="radio" aria-checked="${st === x}"><i></i>${TST[x].short}</button>`).join('')}</div></div>
-    ${st === 'prog' && t.next ? `<p class="tk-carry"><b>→ Sigue ${dayRef(t.next.k)}:</b> ya la tienes también en ese día.</p>` : t.from ? `<p class="tk-carry">↪ Viene ${fromDay(t.from)}, que quedó en progreso.</p>` : ''}
+    ${carries(st) && t.next ? `<p class="tk-carry ${st}"><b>→ Sigue ${dayRef(t.next.k)}:</b> ya la tienes también en ese día.</p>` : t.from ? `<p class="tk-carry">↪ Viene ${fromDay(t.from)}, que quedó sin acabar.</p>` : ''}
     <div class="ev-row"><span class="ev-ic">📅</span><input class="input" type="date" data-bind="tk-day" value="${m.k}" min="${state.settings.since}" aria-label="Día"></div>
     <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="tk-goal" aria-label="Meta"><option value="">Sin meta</option>${opts}</select></div>
     <div class="tk-sec"><h4>📝 Especificaciones</h4><span class="tk-saved">Guardado</span></div>
@@ -4281,9 +4287,9 @@ const act = {
 let stMenu = null; // { k, id, el } mientras está abierto el menú de colores de una tarea
 function openStMenu(el) {
   const k = el.dataset.day, id = el.dataset.id, t = findTask(k, id); if (!t) return;
-  const s = tSt(t), box = $('#stmenu'), k2 = s === 'prog' && t.next ? t.next.k : carryDay(k);
+  const s = tSt(t), box = $('#stmenu'), k2 = carries(s) && t.next ? t.next.k : carryDay(k), sub = carries(s) && t.next ? `Sigue ${dayRef(k2)}` : `Pasa sola ${toDay(k2)}`;
   const item = (v, sub) => `<button class="sm-${v} ${s === v ? 'on' : ''}" data-act="task-st" data-day="${k}" data-id="${id}" data-s="${v}" role="menuitemradio" aria-checked="${s === v}"><i>${stIcon(v)}</i><span><b>${TST[v].label}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
-  box.innerHTML = item('done') + item('prog', s === 'prog' ? `Sigue ${dayRef(k2)}` : `Pasa sola ${toDay(k2)}`) + item('bad')
+  box.innerHTML = item('done') + item('prog', sub) + item('bad', sub)
     + (s ? `<button class="sm-none" data-act="task-st" data-day="${k}" data-id="${id}" data-s="none"><i></i><span><b>Quitar estado</b></span></button>` : '');
   stMenu = { k, id, el };
   hideTip();
@@ -4316,7 +4322,7 @@ function applyTaskState(k, id, s, fx) {
     const d = getDay(k);
     if (fx) { if (d && d.tasks.length > 1 && d.tasks.every(x => x.done)) { burst(fx, CONF.party, 40); toast('¡Todas las tareas del día completadas! 🎉'); } else burst(fx, CONF.good, 12); }
   } else if (s === 'prog') { buzz(7); if (fx) burst(fx, ['#fcd34d', '#f59e0b', '#fde68a', '#ffffff'], 10); toast(`🟡 En progreso · pasa ${toDay(t.next.k)}`); }
-  else if (s === 'bad') { buzz(12); toast('🔴 Marcada como no hecha'); }
+  else if (s === 'bad') { buzz(12); toast(`🔴 No hecha · pasa ${toDay(t.next.k)}`); }
   else buzz(5);
   commit();
 }
