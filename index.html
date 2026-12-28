@@ -533,6 +533,27 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .ev.dragging{z-index:6;box-shadow:0 20px 44px -12px rgba(0,0,0,.75);filter:brightness(1.1);transition:none}
 .tg-ghost{background:color-mix(in srgb,var(--accent) 20%,var(--solid));border:1.5px dashed var(--accent);z-index:5}
 body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
+/* con el dedo: el bloque elegido se mueve al momento y se estira por sus dos tiradores */
+.ev.sel{z-index:5;touch-action:none;filter:brightness(1.12);box-shadow:0 0 0 2px var(--ec),0 14px 30px -12px rgba(0,0,0,.7)}
+.ev.dragging.lift{animation:evlift .2s cubic-bezier(.2,.9,.3,1.5) forwards}
+@keyframes evlift{to{transform:scale(1.025)}}
+.ev-grips{position:absolute;z-index:7;pointer-events:none}
+.ev-grip{position:absolute;width:64px;height:44px;margin-top:-22px;display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:ns-resize}
+.ev-grip.s{top:0;right:0}
+.ev-grip.e{top:100%;left:0}
+.ev-grip i{width:18px;height:18px;border-radius:50%;background:var(--ec);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.tg-mk{position:absolute;right:3px;z-index:3;transform:translateY(-50%);padding:2px 5px;border-radius:7px;background:var(--accent);color:#fff;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg-line{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--accent);opacity:.75;z-index:4;pointer-events:none}
+.tg-hint{display:none}
+@media (pointer:coarse){
+  .tg-hint{display:flex;align-items:center;gap:8px;height:56px;padding:0 10px 0 16px;border-bottom:1px solid var(--border);background:var(--panel);font-size:13px;line-height:1.3;color:var(--muted);flex:none}
+  .tg-hint>span{flex:1;min-width:0}
+  .tg-hint b{display:block;color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+  .tg-hint .btn{flex:none;color:var(--text)}
+  .tg-hint .btn-primary{color:#fff}
+  .tg-hint .tg-add{display:none}
+  .tg-hint.on{background:color-mix(in srgb,var(--accent) 15%,var(--solid))}
+}
 /* ventana del día: el día a la izquierda y su horario por horas a la derecha */
 .dm-split{flex:1;min-height:0;display:flex}
 .dm-split>.mbody{flex:1 1 0;min-width:0}
@@ -609,8 +630,19 @@ body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
 .ev-sw:hover{transform:scale(1.15)}
 .ev-sw.on{box-shadow:0 0 0 2px var(--solid),0 0 0 4px var(--ec)}
 .ev-notes{min-height:62px;resize:vertical;line-height:1.5}
+/* aviso de versión nueva de la app de Android */
+.upd{display:flex;align-items:center;gap:13px;padding:14px 16px;margin-bottom:16px;border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.upd-ic{font-size:22px;flex:none}
+.upd-t{flex:1;min-width:0}
+.upd-t b{display:block;font-size:14.5px}
+.upd-t span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.upd-bar{display:block;height:5px;margin-top:8px;border-radius:4px;background:var(--ringbg);overflow:hidden}
+.upd-bar i{display:block;height:100%;border-radius:4px;background:var(--grad);transition:width .25s}
+.upd .btn{flex:none}
+.mbody .upd{margin:12px 0 0}
+a.btn{text-decoration:none}
 /* ventana de una tarea */
-.modal.ev-modal.tk-modal{width:min(560px,calc(100vw - 48px))}
+.modal.ev-modal.tk-modal{width:min(720px,calc(100vw - 48px))}
 .tk-title-row{display:flex;align-items:flex-start;gap:12px;margin-top:14px}
 .tk-head .check{width:30px;height:30px;margin-top:3px;border-color:rgba(255,255,255,.6);color:transparent}
 .tk-head .check svg{width:16px;height:16px}
@@ -639,9 +671,62 @@ body.tg-dragging,body.tg-dragging *{cursor:grabbing!important}
 .tk-sec h4{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tk-saved{margin-left:auto;font-size:12px;color:var(--faint);opacity:0;transition:opacity .3s}
 .tk-saved.on{opacity:1}
-textarea.input.tk-spec{resize:none;min-height:190px}
-.tk-spec{min-height:190px;resize:none;overflow:hidden;font-size:15px;line-height:1.65;padding:14px 16px}
-.tk-body .note-tip{margin:-4px 0 0}
+/* especificaciones: uno o varios textos, que se leen con formato y se editan al tocarlos */
+.tk-sec{align-items:center}
+.tk-sec .btn{flex:none}
+.sp-list{display:flex;flex-direction:column;gap:12px}
+.sp-b{border:1px solid var(--border);border-radius:16px;background:var(--empty);transition:border-color .2s,box-shadow .2s}
+.sp-b:hover{border-color:var(--border-2)}
+.sp-b.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.sp-hd{display:flex;align-items:center;gap:4px;padding:8px 8px 0}
+.sp-b.fold .sp-hd{padding-bottom:8px}
+.sp-hd button{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--muted);transition:background .2s,color .2s}
+.sp-hd button:hover{background:var(--panel-2);color:var(--text)}
+.sp-hd button svg{width:16px;height:16px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.sp-hd .sp-fold svg{transform:rotate(90deg)}
+.sp-b.fold .sp-fold svg{transform:none}
+.sp-t{flex:1;min-width:0;padding:5px 2px;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:15.5px;font-weight:750;text-overflow:ellipsis}
+.sp-t::placeholder{color:var(--faint);font-weight:600}
+.sp-n{flex:none;font-size:11.5px;color:var(--faint);white-space:nowrap;padding:0 4px;font-variant-numeric:tabular-nums}
+.sp-x,.sp-r{display:block;width:100%;min-height:132px;padding:14px 16px 16px;border:0;outline:0;background:none;resize:none;overflow:hidden;color:var(--text);font:inherit;font-size:15.5px;line-height:1.7;word-break:break-word;user-select:text;-webkit-user-select:text}
+.sp-hd+.sp-x,.sp-hd+.sp-r,.sp-fmt+.sp-x{padding-top:8px}
+.sp-r{cursor:text}
+.sp-r.ph{color:var(--faint)}
+.sp-x::placeholder{color:var(--faint)}
+.sp-r a{color:var(--accent-2);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+[data-theme=light] .sp-r a{color:#0e7490}
+.sp-li{display:flex;gap:9px;padding-left:4px}
+.sp-li i{font-style:normal;flex:none;min-width:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sp-r .rt-todo{gap:0;margin:0}
+.sp-ck{flex:none;width:32px;height:1.7em;margin-left:-5px;display:grid;place-items:center;cursor:pointer}
+.sp-ck i{display:grid;place-items:center;width:19px;height:19px;margin:0!important;border-radius:6px!important;color:transparent;transition:background .18s,border-color .18s,transform .25s cubic-bezier(.2,.9,.3,1.8)}
+.sp-ck i svg{width:12px;height:12px}
+.sp-ck:hover i{border-color:#22c55e}
+.sp-ck:active i{transform:scale(.8)}
+.rt-todo.done .sp-ck i{color:#fff}
+.sp-r .rt-gap{height:1.1em}
+.sp-fmt{display:flex;align-items:center;gap:4px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+.sp-fmt::-webkit-scrollbar{display:none}
+.sp-fmt button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:10px;font-size:13px;font-weight:680;color:var(--muted);white-space:nowrap;transition:background .18s,color .18s}
+.sp-fmt button:hover,.sp-fmt button:active{background:var(--panel-2);color:var(--text)}
+.sp-fmt b{min-width:14px;text-align:center;font-size:14.5px;font-weight:800;color:var(--text)}
+.sp-b .sp-fmt{position:sticky;top:0;z-index:3;margin:6px 6px 0;border-radius:12px;background:var(--solid-2);border:1px solid var(--border)}
+.sp-add{width:100%}
+/* a pantalla completa */
+.tk-full{display:flex;flex-direction:column}
+.tk-full>.sp-fmt{flex:none;justify-content:center;border-bottom:1px solid var(--border);padding:6px 12px}
+.tk-full .note-page{padding-top:44px}
+.tk-full .sp-list{gap:26px;margin-top:22px}
+.tk-full .sp-b,.tk-full .sp-b:hover,.tk-full .sp-b.on{border:0;border-radius:0;background:none;box-shadow:none}
+.tk-full .sp-b+.sp-b{border-top:1px solid var(--border);padding-top:20px}
+.tk-full .sp-hd{padding:0;margin-left:-8px}
+.tk-full .sp-t{font-size:21px;font-weight:780;letter-spacing:-.015em}
+.tk-full .sp-x,.tk-full .sp-r{padding:6px 0 0;font-size:17.5px;line-height:1.75}
+.tk-full .sp-x{min-height:5.4em}
+.tk-full .sp-r{min-height:3em}
+.tk-full .sp-add{margin-top:26px}
+.tk-meta{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;margin-top:14px;border-bottom:1px solid var(--border)}
+.tk-meta span{padding:5px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:13px;color:var(--muted)}
 .ostrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border);flex:none}
 .ostrip-l{font-weight:700;font-size:13px;margin-right:4px}
 .rdot{width:19px;height:19px;flex:none;border-radius:50%;border:2px solid var(--rc);opacity:.5;transition:transform .25s cubic-bezier(.2,.9,.3,1.7),opacity .2s,background .2s,box-shadow .2s}
@@ -1207,6 +1292,7 @@ button.rm-goal:hover{background:var(--panel-2)}
   .dh-tabs{display:flex;margin-top:12px}
   .dh-tabs button{flex:1;padding:8px 10px}
   .dm-sh{padding:14px 16px 12px}
+  .dm-sched .tg{--hh:62px}
   .tg-grid .tg-gut span{right:9px}
   .ev{font-size:13px;padding:6px 10px 5px 10px;border-radius:10px}
   .ev-h,.ev-g{font-size:12px}
@@ -1217,7 +1303,18 @@ button.rm-goal:hover{background:var(--panel-2)}
   .ev-colors{gap:7px}
   .ev-sw{width:24px;height:24px}
   .modal.ev-modal,.modal.ev-modal.tk-modal{width:100vw}
-  textarea.input.tk-spec{min-height:150px;font-size:16px}
+  .sp-x,.sp-r{font-size:16px}
+  .sp-r{min-height:96px}
+  .sp-hd button{width:38px;height:38px}
+  .tk-full .sp-x,.tk-full .sp-r{font-size:17px;line-height:1.7}
+  .tk-full .sp-t{font-size:19px}
+  .tk-full .note-page{padding:20px 20px 40vh}
+  .tk-full .note-title-in{font-size:25px}
+  /* escribiendo, los botones de formato quedan justo encima del teclado */
+  .tk-full>.sp-fmt{order:9;justify-content:flex-start;border-bottom:0;border-top:1px solid var(--border);background:var(--solid);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tk-full>.sp-fmt button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;height:46px;padding:0 2px;font-size:11px}
+  .tk-full>.sp-fmt b{font-size:16px;line-height:1.2}
+  body.kb .tk-full>.sp-fmt{padding-bottom:6px}
   .tks{font-size:12px;gap:5px;padding:10px 4px}
   .tk-carry{margin-left:0}
   .task-spec{font-size:13px}
@@ -1299,6 +1396,11 @@ button.rm-goal:hover{background:var(--panel-2)}
 #pullsync svg{width:19px;height:19px}
 #pullsync.spin svg{animation:pspin .8s linear infinite}
 @keyframes pspin{to{transform:rotate(360deg)}}
+/* en el móvil, una sola barra sobre el horario: resumen, ayuda y «＋ Bloque» */
+@media (max-width:760px) and (pointer:coarse){
+  .dm-sh{display:none}
+  .tg-hint .tg-add{display:inline-flex}
+}
 @media (pointer:coarse){
   .view[data-view=cal],.modal.day-modal{touch-action:pan-y}
 }
@@ -1358,6 +1460,11 @@ button.rm-goal:hover{background:var(--panel-2)}
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const NATIVE = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.save);
+// la app de Android: enseña esta misma web y le añade lo que solo puede hacer una app (barras del sistema, actualizarse…)
+const APP = window.RumboAndroid || null;
+const ON_ANDROID = !APP && /Android/i.test(navigator.userAgent);
+const WEB_VER = 10; // sube a la vez que «web» en version.json y que CACHE en sw.js
+const APK_URL = 'https://github.com/malvpei/rumbo/releases/latest/download/Rumbo.apk';
 const pad = n => String(n).padStart(2, '0');
 const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -1446,6 +1553,7 @@ const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: []
 function load() {
   let raw = null;
   if (typeof window.__RUMBO_DATA__ === 'string') raw = window.__RUMBO_DATA__;
+  else if (APP) { try { raw = APP.load() || localStorage.getItem('rumbo-data'); } catch (e) { /* sin acceso */ } }
   else if (!NATIVE) { try { raw = localStorage.getItem('rumbo-data'); } catch (e) { /* sin acceso */ } }
   return parseState(raw);
 }
@@ -1501,6 +1609,12 @@ function parseState(raw) {
       if (!t) continue;
       if ('st' in t && (t.done || !['prog', 'bad'].includes(t.st))) delete t.st;
       if ('next' in t && !((t.st === 'prog' || t.st === 'bad') && t.next && typeof t.next.k === 'string' && typeof t.next.id === 'string')) delete t.next;
+      if ('spec' in t && typeof t.spec !== 'string') delete t.spec;
+      if ('spech' in t && typeof t.spech !== 'string') delete t.spech;
+      if ('more' in t) {
+        t.more = (Array.isArray(t.more) ? t.more : []).filter(b => b && typeof b.id === 'string').map(b => ({ id: b.id, h: typeof b.h === 'string' ? b.h : '', x: typeof b.x === 'string' ? b.x : '' }));
+        if (!t.more.length) delete t.more;
+      }
     }
     // desde cuándo usas Rumbo: los días anteriores salen en gris y no cuentan
     const okD = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -1536,6 +1650,7 @@ function bump() {
 function writeLocal() {
   const json = JSON.stringify(state);
   try {
+    if (APP) APP.save(json); // en la app de Android, también en un archivo suyo (sin el límite de tamaño del navegador)
     if (NATIVE) window.webkit.messageHandlers.save.postMessage(json);
     else localStorage.setItem('rumbo-data', json);
   } catch (e) { console.error('No se pudo guardar', e); }
@@ -1591,6 +1706,8 @@ function setTaskState(k, id, s) {
   if (carries(s) && !(t.next && findTask(t.next.k, t.next.id))) {
     const k2 = carryDay(k), c = { id: uid(), text: t.text, done: false, goalId: t.goalId || null, from: t.from || k };
     if ((t.spec || '').trim()) c.spec = t.spec;
+    if ((t.spech || '').trim()) c.spech = t.spech;
+    if (t.more && t.more.length) c.more = t.more.map(b => ({ ...b, id: uid() }));
     ensureDay(k2).tasks.push(c); t.next = { k: k2, id: c.id };
   }
   return t;
@@ -1751,6 +1868,7 @@ const ui = {
   st: { draft: loadDraft(), editId: null, edit: null },
   nt: { f: 'all', q: '' },
   draft: {}, draftGoal: {}, msDraft: '',
+  spFold: new Set(),
   justAdded: null, justToggled: null, justRated: null,
   emojiOpen: false,
   entering: true,
@@ -1793,7 +1911,7 @@ function taskList(k, compact = false) {
   return `<div class="task-list">${ts.map(t => {
     const g = t.goalId && goalById(t.goalId);
     const tag = g ? (compact ? `<i class="gdot" style="--gc:${g.color}" title="${esc(g.title)}"></i>` : `<span class="gchip" style="--gc:${g.color}">${g.emoji} ${esc(g.title || 'Meta')}</span>`) : '';
-    const sp = (t.spec || '').trim(), sp1 = sp && plainText(sp).split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean).join(' · ');
+    const sp = specAll(t).trim(), sp1 = sp && plainText(sp).split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean).join(' · ');
     const st = tSt(t), nx = carries(st) && t.next;
     return `<div class="task ${st ? 'st-' + st : ''} ${st === 'done' ? 'done' : ''} ${ui.justAdded === t.id ? 'pop' : ''}" data-act="task-open" data-day="${k}" data-id="${t.id}" data-origin="tk-${t.id}" role="button" tabindex="0"><button class="check ${st ? 's-' + st : ''} ${ui.justToggled === t.id ? 'bump' : ''}" data-act="task-st-menu" data-day="${k}" data-id="${t.id}" title="${st ? TST[st].label + ' · cambiar' : 'Marcar: acabada, en progreso o no hecha'}" aria-haspopup="menu">${stIcon(st)}</button><span class="task-main"><span class="task-text">${esc(t.text)}${sp && compact ? '<i class="task-has" title="Tiene especificaciones">📝</i>' : ''}</span>${sp && !compact ? `<span class="task-spec">📝 ${esc(trunc(sp1, 110))}</span>` : ''}</span>${nx && !compact ? `<span class="t-next" title="${TST[st].label}: la tienes también ${dayRef(nx.k)}">→ ${dayRef(nx.k).replace(/^el /, '')}</span>` : t.from && !compact ? `<span class="from">↪ desde ${fmtShort(t.from)}</span>` : ''}${tag}<button class="task-del" data-act="task-del" data-day="${k}" data-id="${t.id}" title="Eliminar">${ICON.x}</button></div>`;
   }).join('')}</div>`;
@@ -1988,12 +2106,14 @@ function noteModal() {
 }
 function noteGrow(ta) {
   if (!ta) return;
+  const sc = ta.closest('.mbody'), top = sc ? sc.scrollTop : 0;
   ta.style.height = 'auto';
   ta.style.height = ta.scrollHeight + 'px';
+  if (sc && sc.scrollTop !== top) sc.scrollTop = top; // con textos largos, medir no mueve la página
 }
 // Mantiene el cursor a la vista mientras escribes al final de la nota
 function noteFollow(ta) {
-  const mb = $('#modal .note-scroll');
+  const mb = $('#modal .note-scroll') || $('#modal .tk-body');
   if (!ta || !mb || ta.selectionEnd < ta.value.length - 1) return;
   const r = ta.getBoundingClientRect(), mr = mb.getBoundingClientRect();
   if (r.bottom > mr.bottom - 48) mb.scrollTop += r.bottom - mr.bottom + 48;
@@ -2285,6 +2405,7 @@ function viewHoy() {
     </div>
     <button class="btn btn-primary" data-act="open-day" data-day="${k}" data-origin="today-open">${ICON.expand} Ampliar el día</button>
   </header>
+  ${updCard()}
   <div class="hoy-grid">
     <div class="col">
       ${isFree(k) ? freeCard(k, 1) : `<div class="card rate-card ${d.rating ? 'r-' + d.rating : ''}" style="--i:1">
@@ -2593,7 +2714,7 @@ function layoutDay(evs) {
 }
 function evBlock({ ev, l, w }, k) {
   const len = ev.e - ev.s, g = ev.g && goalById(ev.g), t = esc(ev.t || 'Sin título');
-  return `<div class="ev ${len <= 30 ? 'short' : ''} ${ui.justAdded === ev.key ? 'pop' : ''}" role="button" tabindex="0" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ev-${ev.key}" title="${t} · ${hm(ev.s)} – ${hm(ev.e)}${ev.rid ? ' · se repite' : ''}" style="--ec:${evColor(ev)};top:calc(var(--hh) * ${ev.s / 60});height:calc(var(--hh) * ${len / 60} - 2px);left:calc(${(l * 100).toFixed(3)}% + 2px);width:calc(${(w * 100).toFixed(3)}% - 5px)">
+  return `<div class="ev ${len <= 30 ? 'short' : ''} ${ui.justAdded === ev.key ? 'pop' : ''} ${modal && modal.type === 'day' && modal.sel === ev.key ? 'sel' : ''}" role="button" tabindex="0" data-act="ev-open" data-day="${k}" data-key="${ev.key}" data-origin="ev-${ev.key}" title="${t} · ${hm(ev.s)} – ${hm(ev.e)}${ev.rid ? ' · se repite' : ''}" style="--ec:${evColor(ev)};top:calc(var(--hh) * ${ev.s / 60});height:calc(var(--hh) * ${len / 60} - 2px);left:calc(${(l * 100).toFixed(3)}% + 2px);width:calc(${(w * 100).toFixed(3)}% - 5px)">
     <span class="ev-t">${ev.rid ? '<i class="ev-rep">↻</i>' : ''}<span>${t}</span></span><span class="ev-h">${hm(ev.s)} – ${hm(ev.e)}</span>${g && len >= 75 ? `<span class="ev-g">${g.emoji} ${esc(g.title || '')}</span>` : ''}<span class="ev-rz"></span>
   </div>`;
 }
@@ -2601,11 +2722,49 @@ function tgCol(k, tk) {
   const pre = isPre(k);
   return `<div class="tg-col ${k === tk ? 'today' : ''} ${pre ? 'pre' : ''} ${isFree(k) ? 'free' : ''}" data-zday="${k}" data-tday="${k}">${pre ? '' : layoutDay(eventsOn(k)).map(p => evBlock(p, k)).join('')}${k === tk ? `<div class="tg-now" style="top:calc(var(--hh) * ${nowMin() / 60})"><i></i></div>` : ''}</div>`;
 }
+// En pantallas táctiles: qué se puede hacer con el dedo, o el bloque que tienes elegido
+function tgHint(k) {
+  const ev = modal && modal.type === 'day' && modal.sel ? findEv(k, modal.sel) : null;
+  if (ev) return `<span><b>${hm(ev.s)} – ${hm(ev.e)} · ${durLabel(ev.e - ev.s)}</b>Muévelo, o estíralo por los puntos</span><button class="btn sm" data-act="tg-edit" data-day="${k}">${ICON.edit} Editar</button><button class="btn btn-primary sm" data-act="tg-ok">${ICON.check} Listo</button>`;
+  const evs = eventsOn(k), tot = evs.reduce((n, x) => n + x.e - x.s, 0);
+  return `<span>${evs.length ? `<b>${plural(evs.length, 'bloque', 'bloques')} · ${durLabel(tot)}</b>👆 Mantén pulsado uno para moverlo` : '👆 Toca una hora libre para crear un bloque'}</span><button class="btn sm tg-add" data-act="ag-add" data-day="${k}">${ICON.plus} Bloque</button>`;
+}
+function tgSel(key) {
+  if (!modal || modal.type !== 'day') return;
+  modal.sel = key || null; tgGrips();
+}
+// Pone los tiradores al bloque elegido (y los quita si ya no hay ninguno)
+function tgGrips() {
+  $$('#modal .ev-grips').forEach(g => g.remove());
+  const m = modal, b = $('#modal .tg-body'); if (!m || m.type !== 'day' || !b) return;
+  if (m.sel && !findEv(m.day, m.sel)) m.sel = null;
+  const el = m.sel ? $(`#modal .tg-col .ev[data-key="${CSS.escape(m.sel)}"]`) : null;
+  $$('#modal .tg-col .ev').forEach(x => x.classList.toggle('sel', x === el));
+  if (el) {
+    const g = document.createElement('div');
+    g.className = 'ev-grips'; g.innerHTML = '<span class="ev-grip s" data-g="s"><i></i></span><span class="ev-grip e" data-g="e"><i></i></span>';
+    ['top', 'height', 'left', 'width'].forEach(p => { g.style[p] = el.style[p]; });
+    g.style.setProperty('--ec', el.style.getPropertyValue('--ec'));
+    el.after(g);
+  }
+  const h = $('#modal .tg-hint'); if (h) { h.innerHTML = tgHint(m.day); h.classList.toggle('on', !!el); }
+}
+// Mientras arrastras: la hora exacta, en la columna de las horas (el dedo tapa el bloque)
+function tgMarks(s, e) {
+  $$('#modal .tg-mk, #modal .tg-line').forEach(x => x.remove());
+  const gut = $('#modal .tg-gut'), col = $('#modal .tg-col'); if (s == null || !gut || !col) return;
+  for (const m of e - s < 30 ? [s] : [s, e]) {
+    const y = `calc(var(--hh) * ${m / 60})`, a = document.createElement('b'), l = document.createElement('i');
+    a.className = 'tg-mk'; a.textContent = hm(m); a.style.top = y; gut.append(a);
+    l.className = 'tg-line'; l.style.top = y; col.append(l);
+  }
+}
 // Horario de un día (en su ventana): una columna de 24 h para crear, mover y estirar bloques
 function daySched(k) {
   const evs = eventsOn(k), tot = evs.reduce((n, x) => n + x.e - x.s, 0);
   return `<div class="dm-sched">
     <div class="dm-sh"><div><h4>🕒 Horario</h4><span>${evs.length ? `${plural(evs.length, 'bloque', 'bloques')} · ${durLabel(tot)}` : PHONE.matches ? 'Toca una hora libre para añadir un bloque' : 'Haz clic o arrastra en una hora libre'}</span></div><button class="btn sm" data-act="ag-add" data-day="${k}">${ICON.plus} Bloque</button></div>
+    <div class="tg-hint">${tgHint(k)}</div>
     <div class="tg"><div class="tg-body" data-day="${k}"><div class="tg-grid">
       <div class="tg-gut">${Array.from({ length: 23 }, (_, i) => `<span style="top:calc(var(--hh) * ${i + 1})">${i + 1}:00</span>`).join('')}</div>
       <div class="tg-cols" style="--n:1">${tgCol(k, todayKey())}</div>
@@ -2674,19 +2833,21 @@ function evModal() {
     <div class="ev-when">${evWhen()}</div>
   </div>
   <div class="mbody ev-body">
+    ${m.rid ? '' : `<div class="ev-row"><span class="ev-ic">📅</span><input class="input" type="date" data-bind="ev-day" value="${m.k}" min="${state.settings.since}" aria-label="Día"></div>`}
     <div class="ev-row"><span class="ev-ic">🕒</span><div class="ev-times">
       <input class="input ev-time" type="time" step="300" data-bind="ev-s" data-fk="ev-s" value="${hm2(d.s)}" aria-label="Empieza">
       <span class="ev-to">→</span>
       <input class="input ev-time" type="time" step="300" data-bind="ev-e" data-fk="ev-e" value="${hm2(d.e)}" aria-label="Termina">
     </div></div>
     <div class="ev-durs">${[30, 60, 90, 120, 180].map(x => `<button class="ev-dur ${d.e - d.s === x ? 'on' : ''}" data-act="ev-dur" data-m="${x}">${x === 90 ? '1 h 30' : durLabel(x)}</button>`).join('')}</div>
-    <div class="ev-row"><span class="ev-ic">↻</span><select class="input select" data-bind="ev-rep" aria-label="Repetir">${Object.entries(REPS).map(([v, l]) => `<option value="${v}" ${d.rep === v ? 'selected' : ''}>${v === 'weekly' ? `Cada semana, los ${DOW[dt.getDay()]}${dt.getDay() === 6 || dt.getDay() === 0 ? 's' : ''}` : l}</option>`).join('')}</select></div>
+    <div class="ev-row"><span class="ev-ic">↻</span><select class="input select" data-bind="ev-rep" aria-label="Repetir">${Object.entries(REPS).map(([v, l]) => `<option value="${v}" ${d.rep === v ? 'selected' : ''}>${v === 'weekly' ? weeklyLabel(dt) : l}</option>`).join('')}</select></div>
     <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="ev-g" aria-label="Meta"><option value="">Sin meta</option>${goalOptions(m.k, d.g)}</select></div>
     <div class="ev-row"><span class="ev-ic">🎨</span><div class="ev-colors">${COLORS.map(c => `<button class="ev-sw ${evColor(d) === c ? 'on' : ''}" style="--ec:${c}" data-act="ev-color" data-c="${c}" title="Color" aria-label="Color"></button>`).join('')}</div></div>
     <div class="ev-row top"><span class="ev-ic">📝</span><textarea class="input ev-notes" rows="2" data-bind="ev-n" data-fk="ev-n" placeholder="Notas (opcional)">${esc(d.n)}</textarea></div>
   </div>
   <div class="mfoot">${m.isNew ? '' : `<button class="btn ghost-danger" data-act="ev-del">${ICON.trash} Eliminar</button>`}<span class="spacer"></span><button class="btn" data-act="close">Cancelar</button><button class="btn btn-primary" data-act="ev-save">${ICON.check} Guardar</button></div>`;
 }
+const weeklyLabel = dt => `Cada semana, los ${DOW[dt.getDay()]}${dt.getDay() === 6 || dt.getDay() === 0 ? 's' : ''}`;
 function evWhen() {
   const d = modal.d, dt = parseKey(modal.k);
   return `${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]} · ${d.e > d.s ? `<b>${hm(d.s)} – ${hm(d.e)}</b> · ${durLabel(d.e - d.s)}` : '<span class="bad">La hora de fin tiene que ir después del inicio</span>'}`;
@@ -2719,7 +2880,8 @@ function newEvent(k, s, e, originEl) {
 function openEvent(k, key, el) {
   const ev = findEv(k, key); if (!ev) return;
   const back = modal && modal.type === 'day' ? modal : null;
-  openModal({ type: 'ev', k, key, rid: ev.rid, id: ev.rid ? null : ev.id, isNew: false, back, origin: back ? null : el && el.dataset.origin, d: { t: ev.t || '', s: ev.s, e: ev.e, c: ev.c || null, g: ev.g || '', n: ev.n || '', rep: ev.rid ? ev.rep : 'none' } }, el);
+  if (back) back.sel = null;
+  openModal({ type: 'ev', k, k0: k, key, rid: ev.rid, id: ev.rid ? null : ev.id, isNew: false, back, origin: back ? null : el && el.dataset.origin, d: { t: ev.t || '', s: ev.s, e: ev.e, c: ev.c || null, g: ev.g || '', n: ev.n || '', rep: ev.rid ? ev.rep : 'none' } }, el);
 }
 const addEv = (k, x) => { const d = ensureDay(k); d.events = [...(d.events || []), x]; return x; };
 function evLeave() {
@@ -2738,9 +2900,12 @@ async function evSave() {
   let key = null;
   if (m.isNew) key = d.rep === 'none' ? addEv(k, { id: uid(), ...f }).id : newRep();
   else if (!m.rid) {
-    const day = getDay(k), x = day && (day.events || []).find(o => o.id === m.id);
+    const day = getDay(m.k0), x = day && (day.events || []).find(o => o.id === m.id);
     if (!x) return evLeave();
-    if (d.rep === 'none') { Object.assign(x, f); key = x.id; }
+    if (d.rep === 'none') {
+      Object.assign(x, f); key = x.id;
+      if (k !== m.k0) { day.events = day.events.filter(o => o !== x); tidy(m.k0); addEv(k, x); }
+    }
     else { day.events = day.events.filter(o => o !== x); key = newRep(); }
   } else {
     const r = state.repeats.find(o => o.id === m.rid);
@@ -2761,9 +2926,11 @@ async function evSave() {
     } else key = m.key;
   }
   ui.justAdded = key;
+  const moved = !m.isNew && m.k0 !== k;
+  if (m.back && m.back.type === 'day' && m.back.day !== k) { tidy(m.back.day); m.back.day = k; } // vuelves al día en el que ha quedado
   tidy(k); buzz(8);
   evLeave();
-  toast(m.isNew ? `🕒 Añadido: ${hm(d.s)} – ${hm(d.e)}${d.rep !== 'none' ? ' · se repite' : ''}` : 'Bloque guardado');
+  toast(moved ? `📅 Bloque movido al ${fmtShort(k)}` : m.isNew ? `🕒 Añadido: ${hm(d.s)} – ${hm(d.e)}${d.rep !== 'none' ? ' · se repite' : ''}` : 'Bloque guardado');
 }
 async function evDelete() {
   const m = modal; if (!m || m.type !== 'ev') return;
@@ -2773,12 +2940,13 @@ async function evDelete() {
     if (!c || !modal || modal !== m) return;
     if (r) { if (c === 'a') r.skip = [...(r.skip || []), m.k]; else state.repeats = state.repeats.filter(o => o !== r); }
   } else {
-    const day = getDay(m.k); if (day) { day.events = (day.events || []).filter(o => o.id !== m.id); tidy(m.k); }
+    const day = getDay(m.k0); if (day) { day.events = (day.events || []).filter(o => o.id !== m.id); tidy(m.k0); }
   }
   m.origin = null; buzz(8);
   evLeave();
   toast('Bloque eliminado');
 }
+const keepSel = () => { if (modal && modal.type === 'day' && modal.sel) modal.sel = ui.justAdded; };
 // Mover o estirar un bloque desde el horario
 async function moveEvent(ev, k2, s, e) {
   if (!ev.rid) {
@@ -2786,7 +2954,7 @@ async function moveEvent(ev, k2, s, e) {
     if (!x) return render();
     x.s = s; x.e = e;
     if (k2 !== ev.k) { day.events = day.events.filter(o => o !== x); tidy(ev.k); addEv(k2, x); }
-    ui.justAdded = x.id; commit(); return;
+    ui.justAdded = x.id; keepSel(); commit(); return;
   }
   const r = state.repeats.find(o => o.id === ev.rid); if (!r) return render();
   const c = await choiceBox('Este bloque se repite', `¿Cambiarlo solo el ${dayName(ev.k)} o todos los días en que se repite?`, 'Solo este día', 'Todos los días');
@@ -2797,7 +2965,7 @@ async function moveEvent(ev, k2, s, e) {
     if (k2 !== ev.k && r.rep === 'weekly') { r.dow = parseKey(k2).getDay(); if (k2 < r.from) r.from = k2; }
     ui.justAdded = `${r.id}@${k2}`;
   }
-  commit();
+  keepSel(); commit();
 }
 
 /* ================= modales ================= */
@@ -2949,8 +3117,10 @@ function renderModal() {
   if (modal.type === 'nt') { box.className = 'modal note-modal nt-modal'; box.style.removeProperty('--gc'); box.innerHTML = ntModal(); noteGrow($('#modal .note-body')); noteGrow($('#modal .note-title-in')); ntLabel(ntWords()); return; }
   if (modal.type === 'task') {
     if (!findTask(modal.k, modal.id)) { const mm = modal; setTimeout(() => { if (modal === mm) closeModal(true); }); return; }
-    box.className = 'modal ev-modal tk-modal'; box.style.removeProperty('--gc'); box.innerHTML = taskModal();
-    noteGrow($('#modal .tk-title')); noteGrow($('#modal .tk-spec')); return;
+    box.style.removeProperty('--gc');
+    if (modal.full) { box.className = 'modal note-modal tk-full'; box.innerHTML = taskFull(); noteGrow($('#modal .note-title-in')); }
+    else { box.className = 'modal ev-modal tk-modal'; box.innerHTML = taskModal(); noteGrow($('#modal .tk-title')); }
+    noteGrow($('#modal .sp-x')); return;
   }
   if (modal.type === 'ev') { box.className = 'modal ev-modal'; box.style.removeProperty('--gc'); box.innerHTML = evModal(); return; }
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
@@ -2960,7 +3130,7 @@ function renderModal() {
     box.className = `modal day-modal ${ui.dayTab === 'sched' && !isPre(modal.day) ? 'tab-sched' : 'tab-day'}`;
     box.style.removeProperty('--gc');
     box.innerHTML = dayModal(modal.day);
-    tgScroll(keep);
+    tgScroll(keep); tgGrips();
   } else {
     const g = goalById(modal.id);
     if (!g) { modal = null; return; }
@@ -3052,10 +3222,147 @@ function openTask(k, id, el) {
   const t = findTask(k, id); if (!t) return;
   const back = modal && modal.type === 'day' ? modal : null;
   const oEl = el && el.closest ? el.closest('[data-origin]') : null;
-  openModal({ type: 'task', k, id, back, orig: t.text, origin: back ? null : (oEl ? oEl.dataset.origin : null) }, oEl);
-  if (PHONE.matches) return; // en el móvil no se abre el teclado hasta que tocas donde quieres escribir
-  const sp = $('#modal .tk-spec');
-  if (sp) { sp.focus({ preventScroll: true }); const L = sp.value.length; sp.setSelectionRange(L, L); }
+  // en el móvil no se abre el teclado hasta que tocas donde quieres escribir; si ya hay texto, primero se lee
+  const write = !PHONE.matches && !specAll(t).trim();
+  openModal({ type: 'task', k, id, back, orig: t.text, sp: write ? '0' : null, full: false, origin: back ? null : (oEl ? oEl.dataset.origin : null) }, oEl);
+  const x = write && $('#modal .sp-x'); if (x) x.focus({ preventScroll: true });
+}
+// --- especificaciones: el primer texto vive en t.spec (y su título en t.spech); los demás, en t.more ---
+const spBlocks = t => [{ id: '0', h: t.spech || '', x: t.spec || '' }, ...(t.more || [])];
+const specAll = t => spBlocks(t).flatMap(b => [b.h, b.x]).filter(x => (x || '').trim()).join('\n');
+const SPT = () => (modal && modal.type === 'task' ? findTask(modal.k, modal.id) : null);
+function spSet(t, id, f, v) {
+  if (id === '0') { t[f === 'h' ? 'spech' : 'spec'] = v; return; }
+  const b = (t.more || []).find(o => o.id === id); if (b) b[f] = v;
+}
+const spWords = n => (n ? `${n.toLocaleString('es-ES')} ${n === 1 ? 'palabra' : 'palabras'}` : '');
+// Leer: títulos, listas, casillas que se marcan y enlaces que se abren. Cada línea recuerda su número para editar justo ahí.
+function spRead(src) {
+  const link = u => { const m = u.match(/^(.*?)((?:[.,;:!?)\]]|&#39;|&quot;)*)$/); return `<a href="${m[1]}" target="_blank" rel="noopener noreferrer">${m[1]}</a>${m[2]}`; };
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/https?:\/\/[^\s<]+/g, link);
+  return String(src || '').split('\n').map((ln, i) => {
+    let m;
+    if ((m = ln.match(/^#{1,3}\s+(.+)$/))) return `<div class="rt-h" data-ln="${i}">${inline(m[1])}</div>`;
+    if ((m = ln.match(/^\s*\[( |x|X)\]\s+(.*)$/))) { const on = m[1] !== ' '; return `<div class="rt-todo ${on ? 'done' : ''}" data-ln="${i}"><button class="sp-ck" data-act="sp-tick" data-ln="${i}" role="checkbox" aria-checked="${on}" aria-label="${on ? 'Desmarcar' : 'Marcar'}"><i>${ICON.check}</i></button><span>${inline(m[2])}</span></div>`; }
+    if ((m = ln.match(/^\s*([-•*]|\d+[.)])\s+(.*)$/))) return `<div class="sp-li" data-ln="${i}"><i>${/\d/.test(m[1]) ? m[1] : '•'}</i><span>${inline(m[2])}</span></div>`;
+    return ln.trim() ? `<div data-ln="${i}">${inline(ln)}</div>` : `<div class="rt-gap" data-ln="${i}"></div>`;
+  }).join('');
+}
+const spBar = () => `<div class="sp-fmt" role="toolbar" aria-label="Formato">${[['h', '<b>T</b>Título'], ['li', '<b>•</b>Lista'], ['num', '<b>1.</b>Números'], ['todo', '<b>☐</b>Casilla'], ['b', '<b>B</b>Negrita']].map(([f, l]) => `<button data-act="sp-fmt" data-f="${f}">${l}</button>`).join('')}</div>`;
+function spBlock(b, many) {
+  const m = modal, on = m.sp === b.id, head = many || !!b.h, fold = head && !on && ui.spFold.has(b.id), txt = b.x.trim();
+  return `<section class="sp-b ${on ? 'on' : ''} ${fold ? 'fold' : ''}" data-sp="${b.id}">
+    ${head ? `<div class="sp-hd"><button class="sp-fold" data-act="sp-fold" data-sp="${b.id}" title="${fold ? 'Desplegar' : 'Plegar'}" aria-expanded="${!fold}">${ICON.right}</button><input class="sp-t" data-bind="sp-h" data-sp="${b.id}" data-fk="sp-h-${b.id}" value="${esc(b.h)}" placeholder="Título (opcional)" maxlength="160" autocomplete="off"><span class="sp-n">${spWords(wordCount(b.x))}</span>${many ? `<button data-act="sp-del" data-sp="${b.id}" title="Eliminar este texto">${ICON.trash}</button>` : ''}</div>` : ''}
+    ${on ? `${m.full ? '' : spBar()}<textarea class="sp-x" data-bind="sp-x" data-sp="${b.id}" data-fk="sp-x-${b.id}" placeholder="Detalles, pasos, enlaces, cantidades… escribe todo lo que necesites.">${esc(b.x)}</textarea>`
+      : fold ? '' : `<div class="sp-r ${txt ? '' : 'ph'}" data-act="sp-edit" data-sp="${b.id}">${txt ? spRead(b.x) : 'Detalles, pasos, enlaces, cantidades… toca aquí y escribe todo lo que necesites.'}</div>`}
+  </section>`;
+}
+function spList(t) {
+  const bs = spBlocks(t);
+  return `<div class="sp-list">${bs.map(b => spBlock(b, bs.length > 1)).join('')}</div>`;
+}
+// Repinta solo los textos, sin perder el sitio ni el campo en el que estás
+function spPaint() {
+  const t = SPT(), l = $('#modal .sp-list'); if (!t || !l) return;
+  const mb = $('#modal .mbody'), top = mb.scrollTop, a = document.activeElement, fk = a && a.dataset && l.contains(a) ? a.dataset.fk : null;
+  const sel = fk ? [a.selectionStart, a.selectionEnd] : null;
+  l.outerHTML = spList(t);
+  noteGrow($('#modal .sp-x'));
+  mb.scrollTop = top;
+  const n = fk && $(`#modal [data-fk="${CSS.escape(fk)}"]`);
+  if (n) { n.focus({ preventScroll: true }); n.setSelectionRange(sel[0], sel[1]); }
+}
+function spFull(on) {
+  const m = modal; if (!SPT() || m.full === on) return;
+  const s0 = $('#modal .mbody'), top = s0 ? s0.scrollTop : 0;
+  if (!on) m.sp = null;
+  m.full = on; renderModal();
+  const mb = $('#modal .mbody'); if (mb) mb.scrollTop = on ? 0 : m.top0 || 0;
+  if (on) m.top0 = top;
+  $('#modal').animate([{ opacity: .35, transform: on ? 'scale(.97)' : 'scale(1.02)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+// Empieza a escribir en un texto; ln = línea en la que has tocado
+function spEdit(id, ln) {
+  const t = SPT(), m = modal; if (!t) return;
+  if (PHONE.matches && !m.full) spFull(true); // en el móvil se escribe siempre a pantalla completa
+  m.sp = id; ui.spFold.delete(id); spPaint();
+  const ta = $('#modal .sp-x'); if (!ta) return;
+  const L = ln == null ? ta.value.length : ta.value.split('\n').slice(0, ln + 1).join('\n').length;
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(L, L);
+  spSee(ta, ln);
+}
+// deja a la vista la línea que vas a editar
+function spSee(ta, ln) {
+  const mb = $('#modal .mbody'); if (!mb) return;
+  const n = ta.value.split('\n').length, r = ta.getBoundingClientRect(), mr = mb.getBoundingClientRect();
+  const y = r.top + r.height * (ln == null ? 1 : (ln + .5) / n);
+  if (y > mr.bottom - 60) mb.scrollTop += y - mr.bottom + 90;
+  else if (y < mr.top + 50) mb.scrollTop -= mr.top + 80 - y;
+}
+function spDone() { const m = modal; if (!SPT() || !m.sp) return; m.sp = null; spPaint(); }
+// Cambia un trozo del texto como si lo hubieras tecleado (así «deshacer» sigue funcionando)
+function spPut(ta, a, b, txt) {
+  ta.setSelectionRange(a, b);
+  let ok = false;
+  try { ok = txt ? document.execCommand('insertText', false, txt) : a === b || document.execCommand('delete'); } catch (e) { /* no disponible */ }
+  if (!ok) { ta.setRangeText(txt, a, b, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+}
+const SP_MARK = /^\s*(?:#{1,3}\s+|\[[ xX]\]\s+|[-•*]\s+|\d+[.)]\s+)/;
+const SP_FMT = { h: [/^\s*#{1,3}\s+/, () => '# '], li: [/^\s*[-•*]\s+/, () => '- '], num: [/^\s*\d+[.)]\s+/, i => `${i + 1}. `], todo: [/^\s*\[[ xX]\]\s+/, () => '[ ] '] };
+function spFormat(f) {
+  const t = SPT(); if (!t) return;
+  let ta = $('#modal .sp-x');
+  if (!ta) { const bs = spBlocks(t); spEdit(bs[bs.length - 1].id); ta = $('#modal .sp-x'); if (!ta) return; }
+  ta.focus({ preventScroll: true });
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+  if (f === 'b') {
+    const x = v.slice(a, b), un = /^\*\*[\s\S]+\*\*$/.test(x), y = un ? x.slice(2, -2) : `**${x}**`;
+    spPut(ta, a, b, y);
+    if (x) ta.setSelectionRange(a, a + y.length); else ta.setSelectionRange(a + 2, a + 2);
+    return;
+  }
+  const s = v.lastIndexOf('\n', a - 1) + 1; let e = v.indexOf('\n', b); if (e < 0) e = v.length;
+  const [re, pre] = SP_FMT[f], ls = v.slice(s, e).split('\n'), off = ls.every(l => re.test(l));
+  const out = ls.map((l, i) => { const x = l.replace(SP_MARK, ''); return off ? x : pre(i) + x; }).join('\n');
+  spPut(ta, s, e, out);
+  if (a === b) { const c = Math.max(s, a + out.length - (e - s)); ta.setSelectionRange(c, c); } else ta.setSelectionRange(s, s + out.length);
+}
+// Al pulsar Enter dentro de una lista, la línea nueva sigue la lista; en una línea vacía, la termina
+function spEnter(ta, e) {
+  if (!(e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph' || (e.inputType === 'insertText' && e.data === '\n'))) return;
+  const v = ta.value, c = ta.selectionStart; if (v[c - 1] !== '\n') return;
+  const s = v.lastIndexOf('\n', c - 2) + 1, prev = v.slice(s, c - 1);
+  const m = prev.match(/^(\s*)(\[[ xX]\]|[-•*]|(\d+)([.)]))\s+(.*)$/) || prev.match(/^(\s*)(\[[ xX]\]|[-•*]|(\d+)([.)]))\s*()$/);
+  if (!m) return;
+  if (!m[5].trim()) spPut(ta, s, c, '');
+  else spPut(ta, c, c, m[1] + (m[3] ? `${+m[3] + 1}${m[4]}` : m[2][0] === '[' ? '[ ]' : m[2]) + ' ');
+}
+function spCount(id) {
+  const t = SPT(); if (!t) return;
+  const b = spBlocks(t).find(x => x.id === id), n = $(`#modal .sp-b[data-sp="${CSS.escape(id)}"] .sp-n`);
+  if (n && b) n.textContent = spWords(wordCount(b.x));
+  const w = modal.full && $('#modal .note-saved'); if (w) w.textContent = spWords(wordCount(specAll(t)));
+}
+// Las especificaciones a pantalla completa
+function taskFull() {
+  const m = modal, t = findTask(m.k, m.id), g = t.goalId && goalById(t.goalId), st = tSt(t);
+  return `
+  <div class="mhead note-bar">
+    <button class="icon-btn ghost" data-act="close" title="Volver a la tarea · Esc">${ICON.left}</button>
+    <span class="note-crumb">📝 Especificaciones</span>
+    <span class="note-saved">${spWords(wordCount(specAll(t)))}</span>
+    <button class="btn btn-primary sm" data-act="close" title="Listo (⌘ + Enter)">${ICON.check} Listo</button>
+  </div>
+  ${spBar()}
+  <div class="mbody note-scroll">
+    <div class="note-page">
+      <textarea class="note-title-in" rows="1" data-bind="tk-text" data-fk="tk-text" placeholder="¿Qué hay que hacer?" maxlength="300">${esc(t.text)}</textarea>
+      <div class="tk-meta"><span>📅 ${tkWhen(m.k)}</span>${st ? `<span>${({ done: '🟢', prog: '🟡', bad: '🔴' })[st]} ${TST[st].label}</span>` : ''}${g ? `<span>${g.emoji} ${esc(g.title || 'Meta')}</span>` : ''}</div>
+      ${spList(t)}
+      <button class="btn dashed sp-add" data-act="sp-add">${ICON.plus} Añadir otro texto</button>
+      <p class="note-tip">Se guarda solo mientras escribes.</p>
+    </div>
+  </div>`;
 }
 function taskModal() {
   const m = modal, t = findTask(m.k, m.id), g = t.goalId && goalById(t.goalId);
@@ -3075,9 +3382,9 @@ function taskModal() {
     ${carries(st) && t.next ? `<p class="tk-carry ${st}"><b>→ Sigue ${dayRef(t.next.k)}:</b> ya la tienes también en ese día.</p>` : t.from ? `<p class="tk-carry">↪ Viene ${fromDay(t.from)}, que quedó sin acabar.</p>` : ''}
     <div class="ev-row"><span class="ev-ic">📅</span><input class="input" type="date" data-bind="tk-day" value="${m.k}" min="${state.settings.since}" aria-label="Día"></div>
     <div class="ev-row"><span class="ev-ic">🎯</span><select class="input select" data-bind="tk-goal" aria-label="Meta"><option value="">Sin meta</option>${opts}</select></div>
-    <div class="tk-sec"><h4>📝 Especificaciones</h4><span class="tk-saved">Guardado</span></div>
-    <textarea class="input tk-spec" data-bind="tk-spec" data-fk="tk-spec" placeholder="Detalles, pasos, enlaces, cantidades… todo lo que necesites para hacerla bien.">${esc(t.spec || '')}</textarea>
-    <p class="note-tip">Se guarda sola mientras escribes.</p>
+    <div class="tk-sec"><h4>📝 Especificaciones</h4><span class="tk-saved">Guardado</span><button class="btn sm" data-act="sp-full" title="Escribir a pantalla completa">${ICON.expand} Ampliar</button></div>
+    ${spList(t)}
+    <button class="btn dashed sp-add" data-act="sp-add">${ICON.plus} Añadir otro texto</button>
   </div>
   <div class="mfoot"><button class="btn ghost-danger" data-act="tk-del">${ICON.trash} Eliminar</button><span class="spacer"></span><button class="btn btn-primary" data-act="close">${ICON.check} Listo</button></div>`;
 }
@@ -3093,11 +3400,22 @@ function tkLeave(m) {
   if (m.deleted) return;
   const t = findTask(m.k, m.id); if (!t) return;
   t.text = (t.text || '').trim() || m.orig || 'Tarea';
-  if (t.spec != null && !String(t.spec).trim()) delete t.spec;
+  if (t.more) t.more = t.more.filter(b => (b.h || '').trim() || (b.x || '').trim());
+  if (!(t.spec || '').trim()) delete t.spec;
+  if (!(t.spech || '').trim()) delete t.spech;
+  if (t.more && t.more.length && t.spec == null && t.spech == null) spShift(t);
+  if (t.more && !t.more.length) delete t.more;
+}
+// el primero se ha quitado: el siguiente ocupa su lugar
+function spShift(t) {
+  const b = (t.more || []).shift(); delete t.spec; delete t.spech;
+  if (b) { if (b.x) t.spec = b.x; if (b.h) t.spech = b.h; }
+  if (t.more && !t.more.length) delete t.more;
 }
 // Cerrar, o volver a la ventana anterior (p. ej. de "camino" a la meta desde la que se abrió).
 function closeOrBack() {
   const m = modal;
+  if (m && m.type === 'task' && m.full) { spFull(false); return; }
   if (m && m.type === 'task') tkLeave(m);
   if (m && m.back) { openModal(m.back); if (m.type === 'task') save(); } else closeModal();
 }
@@ -3110,6 +3428,7 @@ function shiftDay(n) {
   if (!modal || modal.type !== 'day') return;
   if (isPre(addDays(modal.day, n))) { const b = $('#modal [data-act="day-prev"]'); if (b) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 240 }); toast('Antes de esta fecha aún no usabas Rumbo'); return; }
   tidy(modal.day);
+  modal.sel = null;
   modal.day = addDays(modal.day, n);
   if (modal.prefix) modal.origin = modal.prefix + modal.day;
   if (ui.view === 'cal') {
@@ -3398,7 +3717,7 @@ document.addEventListener('touchstart', e => {
   if (where === 'day' || where === 'sheet') {
     const mb = $('#modal .mbody');
     // la nota a pantalla completa solo se baja arrastrando su barra de arriba (así no se cierra sin querer al escribir)
-    sheet = PHONE.matches && (!!tg.closest('#modal .mhead') || (modal.type !== 'note' && modal.type !== 'nt' && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
+    sheet = PHONE.matches && ((!modal.full && !!tg.closest('#modal .mhead')) || (modal.type !== 'note' && modal.type !== 'nt' && !modal.full && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
   }
   if (!where && !pull) return;
   Object.assign(G, { mode: 'pending', where, pull, sheet, x0: t.clientX, y0: t.clientY, t0: performance.now(), dx: 0, dy: 0 });
@@ -3455,12 +3774,23 @@ document.addEventListener('touchcancel', e => touchEnd(e, true), { passive: true
 const BACK = { armed: false, skip: 0 };
 const canGoBack = () => !!modal || !!confirmResolve || ui.view !== 'hoy';
 function syncBack() {
-  if (NATIVE) return;
+  if (NATIVE || APP) return;
   const want = canGoBack();
   if (want && !BACK.armed) { history.pushState({ rumbo: 1 }, ''); BACK.armed = true; }
   else if (!want && BACK.armed) { BACK.armed = false; BACK.skip++; history.back(); }
 }
+// en la app de Android el botón «atrás» pregunta aquí: true = ya se ha hecho algo; false = salir
+window.rumboBack = () => {
+  if ($('#stmenu').classList.contains('on')) closeStMenu();
+  else if (confirmResolve) confirmResolve(false);
+  else if (modal) closeOrBack();
+  else if (ui.view !== 'hoy') setView('hoy');
+  else return false;
+  return true;
+};
+window.rumboIr = v => { if (['hoy', 'cal', 'metas', 'estado', 'notas'].includes(v)) setView(v); };
 window.addEventListener('popstate', () => {
+  if (APP) return;
   if (BACK.skip) { BACK.skip--; return; }
   BACK.armed = false;
   if (confirmResolve) confirmResolve(false);
@@ -3509,16 +3839,29 @@ function tgGhost(col, s, e, quiet) {
 function sdReset(rerender) {
   clearTimeout(SD.timer); cancelAnimationFrame(SD.raf);
   const was = SD.on; SD.on = false; SD.pend = null;
-  document.body.classList.remove('tg-dragging');
+  document.body.classList.remove('tg-dragging'); tgMarks();
   if (was && rerender) render();
 }
-function sdLabel(st) { const h = st.el && st.el.querySelector('.ev-h'); if (h) h.textContent = `${hm(st.s)} – ${hm(st.e)}`; }
+function sdLabel(st) {
+  const h = st.el && st.el.querySelector('.ev-h'); if (h) h.textContent = `${hm(st.s)} – ${hm(st.e)}`;
+  if (!st.touch) return;
+  tgMarks(st.s, st.e);
+  if (st.gr) place(st.gr, st.s, st.e);
+  const b = st.ev && $('#modal .tg-hint.on b'); if (b) b.textContent = `${hm(st.s)} – ${hm(st.e)} · ${durLabel(st.e - st.s)}`;
+}
 function sdStart(st) {
   SD.on = true; clearTimeout(SD.timer);
   $$('#modal .tg-ghost').forEach(g => g.remove());
   const hv = $('#modal .tg-hover'); if (hv) hv.classList.remove('on');
   if (!st.touch) { try { st.col.setPointerCapture(st.id); } catch (e) { /* sin captura */ } }
-  if (st.ev) { st.mode = st.rz ? 'rz' : 'mv'; st.s = st.ev.s; st.e = st.ev.e; }
+  if (st.ev) {
+    st.mode = st.rz ? 'rz' : 'mv'; st.s = st.ev.s; st.e = st.ev.e;
+    if (st.touch) {
+      if (modal.sel !== st.ev.key) tgSel(st.ev.key);
+      st.gr = $('#modal .ev-grips');
+      if (st.mode === 'mv') st.el.classList.add('lift');
+    }
+  }
   else {
     const q = st.touch ? 30 : SNAP;
     st.mode = 'new'; st.a = Math.min(Math.floor(minAt(st.col, st.y0) / q) * q, 1440 - SNAP);
@@ -3532,14 +3875,20 @@ function sdStart(st) {
 }
 function sdMove(x, y) {
   const st = SD.pend; if (!st || !SD.on) return;
+  const s0 = st.s, e0 = st.e;
   st.lx = x; st.ly = y;
   if (st.mode === 'mv') {
     const col = (!PHONE.matches && tgColAt(x)) || st.col, len = st.ev.e - st.ev.s;
     st.s = clamp(snapM(minAt(col, y) - st.off), 0, 1440 - len); st.e = st.s + len;
     if (col !== st.col) { st.col = col; st.k = col.dataset.tday; col.appendChild(st.el); }
-    st.el.style.left = '2px'; st.el.style.width = 'calc(100% - 5px)';
-  } else if (st.mode === 'rz') st.e = clamp(snapM(minAt(st.col, y)), st.ev.s + SNAP, 1440);
+    for (const n of [st.el, st.gr]) if (n) { n.style.left = '2px'; n.style.width = 'calc(100% - 5px)'; }
+  } else if (st.mode === 'rz' && st.rz === 's') st.s = clamp(snapM(minAt(st.col, y) - st.off), 0, st.ev.e - SNAP);
+  else if (st.mode === 'rz') st.e = clamp(snapM(minAt(st.col, y) - st.off), st.ev.s + SNAP, 1440);
   else if (!(st.touch && st.still)) { const m = snapM(minAt(st.col, y)); st.s = Math.min(m, st.a); st.e = Math.max(m, st.a + SNAP); }
+  if (st.s === s0 && st.e === e0 && st.drawn) return;
+  if (st.touch && st.drawn) buzz(4); // un toque suave en cada cuarto de hora
+  st.drawn = true;
+  if (st.ev) st.el.classList.toggle('short', st.e - st.s <= 30);
   place(st.el, st.s, st.e); sdLabel(st);
 }
 // cerca del borde, el horario se desplaza solo mientras arrastras
@@ -3555,7 +3904,7 @@ function sdAuto() {
 }
 async function sdEnd(st) {
   cancelAnimationFrame(SD.raf); SD.on = false;
-  document.body.classList.remove('tg-dragging');
+  document.body.classList.remove('tg-dragging'); tgMarks();
   noClickUntil = performance.now() + 400;
   if (st.mode === 'new') return newEvent(st.k, st.s, st.e, st.el);
   const ev = st.ev;
@@ -3567,12 +3916,16 @@ document.addEventListener('pointerdown', e => {
   if (e.button !== 0 || !modal || modal.type !== 'day' || SD.on || !e.target.closest) return;
   const col = e.target.closest('#modal .tg-col');
   if (!col || col.classList.contains('pre') || e.target.closest('.tg-ghost')) return;
-  const k = col.dataset.tday, evEl = e.target.closest('.ev'), ev = evEl ? findEv(k, evEl.dataset.key) : null;
-  if (evEl && !ev) return;
+  const touch = e.pointerType !== 'mouse', grip = e.target.closest('.ev-grip');
+  const k = col.dataset.tday, evEl = grip ? $('#modal .tg-col .ev.sel') : e.target.closest('.ev'), ev = evEl ? findEv(k, evEl.dataset.key) : null;
+  if ((evEl || grip) && !ev) return;
   clearTimeout(SD.timer);
-  SD.pend = { id: e.pointerId, touch: e.pointerType === 'touch', x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, col, k, ev, el: evEl, rz: !!e.target.closest('.ev-rz'), off: ev ? minAt(col, e.clientY) - ev.s : 0, still: true };
-  // con el dedo, hay que mantener pulsado (si no, es desplazar la pantalla)
-  if (SD.pend.touch) SD.timer = setTimeout(() => { const st = SD.pend; if (st && !SD.on) { sdStart(st); buzz(14); } }, 380);
+  const rz = grip ? grip.dataset.g : !touch && e.target.closest('.ev-rz') ? 'e' : null;
+  // el bloque ya elegido y sus tiradores responden al momento
+  const now = touch && !!ev && (!!grip || modal.sel === ev.key);
+  SD.pend = { id: e.pointerId, touch, now, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, col, k, ev, el: evEl, rz, off: ev ? minAt(col, e.clientY) - (rz === 'e' ? ev.e : ev.s) : 0, still: true };
+  // con el dedo, el resto hay que mantenerlo pulsado (si no, es desplazar la pantalla)
+  if (touch && !now) SD.timer = setTimeout(() => { const st = SD.pend; if (st && !SD.on) { sdStart(st); buzz(16); } }, ev ? 260 : 380);
 });
 document.addEventListener('pointermove', e => {
   const st = SD.pend;
@@ -3580,7 +3933,7 @@ document.addEventListener('pointermove', e => {
   if (e.pointerId !== st.id) return;
   const dist = Math.hypot(e.clientX - st.x0, e.clientY - st.y0);
   if (!SD.on) {
-    if (st.touch) { if (dist > 9) sdReset(false); return; }
+    if (st.touch && !st.now) { if (dist > 9) sdReset(false); return; }
     if (dist < 5) return;
     sdStart(st);
   }
@@ -3592,6 +3945,7 @@ document.addEventListener('pointerup', e => {
   clearTimeout(SD.timer); SD.pend = null;
   if (SD.on) { sdEnd(st); return; }
   if (st.ev) return; // un clic en un bloque lo abre el manejador de clics
+  if (st.touch && modal && modal.sel) { tgSel(null); return; } // tocar fuera suelta el bloque elegido
   const m = Math.min(Math.floor(minAt(st.col, st.y0) / 30) * 30, 1410);
   if (st.touch) tgGhost(st.col, m, m + 60);
   else { noClickUntil = performance.now() + 300; newEvent(st.k, m, m + 60, tgGhost(st.col, m, m + 60, true)); }
@@ -3887,9 +4241,10 @@ function acctModal() {
       : esc(cloud.msg || 'Se sincroniza solo cada vez que cambias algo.');
     return `${head}<div class="mbody">
       <div class="au-status"><i class="sdot ${st}"></i><div><b>${ST_LABEL[st]}</b><span>${detail}</span></div><button class="btn sm" data-act="au-sync" ${cloud.busy ? 'disabled' : ''}>Sincronizar ahora</button></div>
-      <div class="sec-h" style="margin-top:22px"><h4>📱 Úsalo en el móvil y en otros dispositivos</h4></div>
+      ${APP || ON_ANDROID ? '' : `<div class="sec-h" style="margin-top:22px"><h4>📱 Úsalo en el móvil y en otros dispositivos</h4></div>
       <div class="au-url"><code>${CLOUD.web}</code><button class="btn sm" data-act="au-copy">Copiar</button></div>
-      <ol class="au-steps"><li>Abre el enlace en <b>Safari</b> (iPhone) o <b>Chrome</b> (Android u ordenador).</li><li>Entra con <b>este mismo email</b> y tu contraseña.</li><li>En el iPhone pulsa <b>Compartir → «Añadir a pantalla de inicio»</b>: tendrás Rumbo como una app.</li></ol>
+      <ol class="au-steps"><li>Abre el enlace en <b>Safari</b> (iPhone) o <b>Chrome</b> (Android u ordenador).</li><li>Entra con <b>este mismo email</b> y tu contraseña.</li><li>En <b>Android</b>, en «Cuenta», pulsa <b>Descargar</b> para instalar la app.</li><li>En el iPhone pulsa <b>Compartir → «Añadir a pantalla de inicio»</b>: tendrás Rumbo como una app.</li></ol>`}
+      ${appRow()}
       ${opts}
       ${theme}
     </div>
@@ -3905,6 +4260,7 @@ function acctModal() {
       ${a.mode === 'in' ? '<button class="link au-forgot" data-act="au-forgot">¿Has olvidado la contraseña?</button>' : ''}
     </div>
     <div class="au-note">🔒 Tus datos se guardan en tu propio proyecto de Supabase y solo tu cuenta puede leerlos. Sin cuenta, Rumbo sigue funcionando igual, pero solo en este dispositivo.</div>
+    ${appRow()}
     ${opts}
     ${theme}
   </div>`;
@@ -3924,6 +4280,51 @@ window.addEventListener('focus', () => sync('focus'));
 window.addEventListener('online', () => sync('online'));
 window.addEventListener('storage', e => { if (e.key === AUTH_KEY) { cloud.session = lsGet(AUTH_KEY); renderAcct(); } });
 setInterval(() => { if (document.visibilityState === 'visible') sync('tick'); }, 60000);
+
+/* ================= actualizaciones ================= */
+// version.json dice cuál es la última versión de la web y de la app de Android.
+// La web se pone al día sola (cuando no estás a medias de nada); la app avisa y se actualiza con un toque.
+const UPD = { at: 0, web: 0, apk: null, st: '', pct: 0, msg: '' };
+const typingNow = () => { const a = document.activeElement; return !!(a && a.matches && a.matches(KB_FIELD)); };
+async function checkUpdates(manual) {
+  if (NATIVE || (!manual && Date.now() - UPD.at < 15 * 60000)) return;
+  UPD.at = Date.now();
+  let v = null;
+  try { const r = await fetch('version.json', { cache: 'no-store' }); if (r.ok) v = await r.json(); } catch (e) { /* sin conexión */ }
+  if (!v) { if (manual) toast('No se pudo comprobar: revisa la conexión'); return; }
+  if (v.web > WEB_VER) UPD.web = v.web;
+  const had = !!UPD.apk;
+  UPD.apk = APP && v.apk && v.apk.code > APP.versionCode() ? v.apk : null;
+  if (!!UPD.apk !== had && !UPD.st) updPaint();
+  if (manual && !UPD.apk) toast(UPD.web ? '⬆️ Poniendo la última versión…' : 'Tienes la última versión ✓');
+  webUpdate(manual);
+}
+function webUpdate(now) {
+  if (!UPD.web || SD.on || (!now && (modal || confirmResolve || typingNow()))) return;
+  try {
+    if (sessionStorage.getItem('rumbo-upd') === String(UPD.web)) return; // ya se intentó: no recargar en bucle
+    sessionStorage.setItem('rumbo-upd', String(UPD.web));
+  } catch (e) { return; }
+  flush(); location.reload();
+}
+function updCard() {
+  const a = UPD.apk; if (!a) return '';
+  const busy = UPD.st === 'down' || UPD.st === 'install';
+  return `<div class="card upd" id="updCard"><span class="upd-ic">⬆️</span><div class="upd-t"><b>Nueva versión de la app${a.name ? ` · ${esc(a.name)}` : ''}</b><span>${UPD.st === 'down' ? `Descargando… ${UPD.pct}%` : UPD.st === 'install' ? 'Confírmalo en el aviso de Android. Al terminar, vuelve a abrir Rumbo.' : UPD.st === 'err' ? esc(UPD.msg) : esc(a.notes || 'Tus datos se quedan como están.')}</span>${busy ? `<i class="upd-bar"><i style="width:${UPD.st === 'install' ? 100 : UPD.pct}%"></i></i>` : ''}</div><button class="btn btn-primary sm" data-act="apk-update" ${busy && UPD.st === 'down' ? 'disabled' : ''}>${UPD.st === 'err' ? 'Reintentar' : 'Actualizar'}</button></div>`;
+}
+function updPaint() {
+  const c = $('#updCard');
+  if (c && UPD.apk) c.outerHTML = updCard();
+  else if (modal && modal.type === 'account') renderModal();
+  else if (!modal && !typingNow()) render();
+}
+// la app de Android cuenta cómo va la descarga: down (con %), install, err o vacío si se ha cancelado
+window.rumboUpd = (st, pct, msg) => { UPD.st = st || ''; UPD.pct = pct || 0; UPD.msg = msg || ''; updPaint(); };
+function appRow() {
+  if (APP) return `<div class="sec-h" style="margin-top:22px"><h4>🤖 App de Android</h4></div><div class="au-status"><div><b>Versión ${esc(APP.versionName())}</b><span>El contenido se actualiza solo al abrirla</span></div><button class="btn sm" data-act="upd-check">Buscar actualizaciones</button></div>${updCard()}`;
+  if (ON_ANDROID) return `<div class="sec-h" style="margin-top:22px"><h4>🤖 App para Android</h4></div><div class="au-status"><div><b>Rumbo para tu móvil</b><span>Se instala como cualquier app y se actualiza sola. Entra con esta misma cuenta.</span></div><a class="btn btn-primary sm" href="${APK_URL}">Descargar</a></div>`;
+  return '';
+}
 
 /* ================= render ================= */
 function renderSidebar() {
@@ -3963,6 +4364,7 @@ function applyTheme() {
   const light = state.settings.theme === 'light';
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? '#eef1f8' : '#090c16';
+  if (APP) { try { APP.theme(light); } catch (e) { /* versión antigua de la app */ } }
 }
 function setView(v) {
   if (modal) closeModal(true);
@@ -4038,6 +4440,8 @@ const act = {
   },
   'open-day'(el) { if (isPre(el.dataset.day) || (el.classList.contains('sq') && phoneMonthTap(el))) return; openDay(el.dataset.day, el); },
   'ev-open'(el) { openEvent(el.dataset.day, el.dataset.key, el); },
+  'tg-edit'(el) { const key = modal && modal.sel; if (key) openEvent(el.dataset.day, key, null); },
+  'tg-ok'() { tgSel(null); },
   'tg-new'(el) { newEvent(el.dataset.day, +el.dataset.s, +el.dataset.e, el); },
   'ag-add'(el) { const k = el.dataset.day, s = nextSlot(k); newEvent(k, s, s + 60, null); },
   'ev-dur'(el) {
@@ -4054,7 +4458,7 @@ const act = {
   'day-tab'(el) {
     const t = el.dataset.t === 'sched' ? 'sched' : 'day';
     if ((ui.dayTab === 'sched' ? 'sched' : 'day') === t) return;
-    ui.dayTab = t; buzz(4); render();
+    ui.dayTab = t; if (modal) modal.sel = null; buzz(4); render();
     const p = $(t === 'sched' ? '#modal .dm-sched' : '#modal .dm-split > .mbody');
     if (p) p.animate([{ opacity: 0, transform: `translateX(${t === 'sched' ? 22 : -22}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.85,.25,1)' });
   },
@@ -4124,9 +4528,53 @@ const act = {
   },
   'task-add'(el) { addTask(el.dataset.day, el.dataset.ctx); },
   'task-open'(el) { openTask(el.dataset.day, el.dataset.id, el); },
+  'sp-edit'(el, e) {
+    const a = e && e.target.closest && e.target.closest('a[href]');
+    if (a) { window.open(a.href, '_blank', 'noopener'); return; }
+    if (String(getSelection() || '').trim()) return; // estás seleccionando para copiar
+    const l = e && e.target.closest && e.target.closest('[data-ln]');
+    spEdit(el.dataset.sp, l && !el.classList.contains('ph') ? +l.dataset.ln : null);
+  },
+  'sp-tick'(el) {
+    const t = SPT(), sec = el.closest('.sp-b'); if (!t || !sec) return;
+    const b = spBlocks(t).find(x => x.id === sec.dataset.sp); if (!b) return;
+    const ls = b.x.split('\n'), i = +el.dataset.ln, on = /^\s*\[[xX]\]/.test(ls[i] || '');
+    ls[i] = (ls[i] || '').replace(/\[[ xX]\]/, on ? '[ ]' : '[x]');
+    spSet(t, b.id, 'x', ls.join('\n'));
+    el.setAttribute('aria-checked', String(!on)); el.closest('.rt-todo').classList.toggle('done', !on);
+    buzz(on ? 5 : 10); tkSaved(); save();
+  },
+  'sp-fmt'(el) { spFormat(el.dataset.f); },
+  'upd-check'() { checkUpdates(true); },
+  'apk-update'() { if (!APP) return; UPD.st = 'down'; UPD.pct = 0; updPaint(); APP.update(); },
+  'sp-full'() { spFull(true); },
+  'sp-add'() {
+    const t = SPT(); if (!t) return;
+    const id = uid(); (t.more = t.more || []).push({ id, h: '', x: '' });
+    if (PHONE.matches) spFull(true);
+    modal.sp = id; spPaint(); buzz(6);
+    const sec = $(`#modal .sp-b[data-sp="${CSS.escape(id)}"]`), i = sec && sec.querySelector('.sp-t'); if (!i) return;
+    i.focus({ preventScroll: true });
+    sec.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    sec.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  },
+  'sp-fold'(el) {
+    const id = el.dataset.sp; if (!SPT()) return;
+    if (ui.spFold.has(id) && modal.sp !== id) ui.spFold.delete(id);
+    else { ui.spFold.add(id); if (modal.sp === id) modal.sp = null; }
+    spPaint();
+  },
+  async 'sp-del'(el) {
+    const m = modal, t = SPT(), b = t && spBlocks(t).find(x => x.id === el.dataset.sp); if (!b) return;
+    if ((b.h + b.x).trim() && !await confirmBox('¿Eliminar este texto?', `Se borrará «${esc(trunc(b.h.trim() || plainText(b.x).trim(), 60))}». Los demás textos se quedan.`, 'Eliminar')) return;
+    if (modal !== m) return;
+    if (b.id === '0') spShift(t); else t.more = t.more.filter(x => x !== b && x.id !== b.id);
+    if (t.more && !t.more.length) delete t.more;
+    m.sp = null; spPaint(); spCount('0'); buzz(8); tkSaved(); save();
+  },
   async 'tk-del'() {
     const m = modal, t = m && m.type === 'task' && findTask(m.k, m.id); if (!t) return;
-    if ((t.spec || '').trim() && !await confirmBox('¿Eliminar esta tarea?', 'Se borrarán también sus especificaciones. No se puede deshacer.', 'Eliminar')) return;
+    if (specAll(t).trim() && !await confirmBox('¿Eliminar esta tarea?', 'Se borrarán también sus especificaciones. No se puede deshacer.', 'Eliminar')) return;
     if (modal !== m) return;
     const d = getDay(m.k); if (d) { d.tasks = d.tasks.filter(x => x !== t); tidy(m.k); }
     m.deleted = true; m.origin = null; buzz(8);
@@ -4331,8 +4779,15 @@ function applyTaskState(k, id, s, fx) {
 document.addEventListener('click', e => {
   if (e.target.closest('#confirm')) return;
   const el = e.target.closest('[data-act]');
+  // al tocar fuera del texto que estás escribiendo, vuelve a verse con formato
+  if (modal && modal.type === 'task' && modal.sp && !e.target.closest('.sp-b.on, .sp-fmt')) {
+    const m = modal, was = m.sp;
+    setTimeout(() => { if (modal === m && m.sp === was && !confirmResolve) spDone(); });
+    if (!el && e.target.id !== 'overlay') return;
+  }
   if (!el) {
     if (phoneMonthTap(e.target)) return;
+    if (modal && modal.type === 'task' && modal.full && e.target.matches('.note-page, .note-scroll')) { const t = SPT(), bs = t && spBlocks(t); if (bs) spEdit(bs[bs.length - 1].id); return; }
     if (e.target.classList && (e.target.classList.contains('note-page') || e.target.classList.contains('note-scroll'))) {
       const ta = $('#modal .note-body'); if (ta) { ta.focus(); const L = ta.value.length; ta.setSelectionRange(L, L); noteFollow(ta); }
       return;
@@ -4345,18 +4800,26 @@ document.addEventListener('click', e => {
   const fn = act[el.dataset.act];
   if (fn) { e.preventDefault(); hideTip(); fn(el, e); }
 });
+// los botones de formato no le quitan el foco al texto (así no se cierra el teclado)
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.sp-fmt')) e.preventDefault(); });
 document.addEventListener('input', e => {
   const el = e.target, b = el.dataset && el.dataset.bind; if (!b) return;
   const k = el.dataset.day;
   switch (b) {
     case 'draft': ui.draft[k] = el.value; break;
     case 'ev-t': if (modal && modal.type === 'ev') modal.d.t = el.value; break;
-    case 'tk-text': case 'tk-spec': {
-      if (!modal || modal.type !== 'task') break;
-      const t = findTask(modal.k, modal.id); if (!t) break;
-      if (b === 'tk-text') { if (el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' '); t.text = el.value; }
-      else t.spec = el.value;
-      noteGrow(el); tkSaved(); save();
+    case 'tk-text': {
+      const t = SPT(); if (!t) break;
+      if (el.value.includes('\n')) el.value = el.value.replace(/\n+/g, ' ');
+      t.text = el.value; noteGrow(el); tkSaved(); save();
+      break;
+    }
+    case 'sp-x': case 'sp-h': {
+      const t = SPT(); if (!t) break;
+      if (b === 'sp-x') spEnter(el, e);
+      spSet(t, el.dataset.sp, b === 'sp-h' ? 'h' : 'x', el.value);
+      if (b === 'sp-x') { noteGrow(el); noteFollow(el); }
+      spCount(el.dataset.sp); tkSaved(); save();
       break;
     }
     case 'nt-title': case 'nt-text': {
@@ -4402,6 +4865,12 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target, b = el.dataset && el.dataset.bind; if (!b) return;
   const g = cur();
+  if (modal && modal.type === 'ev' && b === 'ev-day') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(el.value) || isPre(el.value)) { el.value = modal.k; return; }
+    modal.k = el.value;
+    const o = $('#modal [data-bind="ev-rep"] option[value="weekly"]'); if (o) o.textContent = weeklyLabel(parseKey(modal.k));
+    buzz(5); evRefresh(); return;
+  }
   if (modal && modal.type === 'ev' && (b === 'ev-rep' || b === 'ev-g')) {
     const d = modal.d;
     if (b === 'ev-rep') d.rep = el.value;
@@ -4468,7 +4937,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && el.matches && el.matches('.task[data-act="task-open"]')) { e.preventDefault(); act['task-open'](el); return; }
   if (modal && modal.type === 'task' && e.key === 'Enter' && !e.isComposing) {
     if (e.metaKey || e.ctrlKey) { e.preventDefault(); closeOrBack(); return; }
-    if (b === 'tk-text') { e.preventDefault(); const sp = $('#modal .tk-spec'); if (sp) { sp.focus(); const L = sp.value.length; sp.setSelectionRange(L, L); } return; }
+    if (b === 'tk-text') { e.preventDefault(); spEdit('0'); return; }
+    if (b === 'sp-h') { e.preventDefault(); spEdit(el.dataset.sp); return; }
   }
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
     if (b === 'draft') { e.preventDefault(); addTask(el.dataset.day, el.dataset.ctx); return; }
@@ -4555,6 +5025,10 @@ if (!NATIVE) {
 }
 applyTheme();
 render();
+if (!NATIVE) {
+  setTimeout(checkUpdates, 1500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdates(); else webUpdate(); });
+}
 if (migrated || (NATIVE && typeof window.__RUMBO_DATA__ !== 'string')) flush();
 cloudStart();
 })();
