@@ -865,6 +865,78 @@ a.btn{text-decoration:none}
 .gcard.short .gc-row{display:flex;align-items:center;gap:12px;position:relative}
 .gcard.short .gc-title{flex:1;font-size:15px;min-width:0}
 .gc-pct{font-size:15px;color:color-mix(in srgb,var(--gc) 75%,var(--text));font-variant-numeric:tabular-nums}
+/* metas incumplidas */
+.gcard.is-fail{border-color:rgba(244,63,94,.34)}
+.gcard.is-fail .gc-title{color:var(--muted)}
+.gcard.is-fail .bar i{background:#f43f5e}
+.gcard.is-fail::after{content:"✕";position:absolute;right:18px;bottom:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#fb7185,#e11d48)}
+.pm.miss{background:rgba(244,63,94,.24);color:var(--text)}
+.rm-item.fail{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.4)}
+.rm-item.fail span{opacity:.75}
+.mobj-row.fail .mobj-t{color:var(--muted)}
+.mobj-row.fail .bar i{background:#f43f5e}
+.mobj-p.mv{color:#fb7185}
+[data-theme=light] .mobj-p.mv{color:#be123c}
+.pchip.fail .pc-check{background:linear-gradient(135deg,#fb7185,#e11d48);border-color:transparent;color:#fff}
+.sm-move i{background:linear-gradient(135deg,#a78bfa,#6366f1)}
+.btn-fail{color:#fb7185;border-color:rgba(244,63,94,.38);background:rgba(244,63,94,.1)}
+[data-theme=light] .btn-fail{color:#be123c}
+.g-fail{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:15px;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.32);margin-bottom:14px}
+.g-fail i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,#fb7185,#e11d48)}
+.g-fail i svg{width:14px;height:14px}
+.g-fail>div{flex:1;min-width:0}
+.g-fail b{display:block;font-size:14px}
+.g-fail span{font-size:12.5px;color:var(--muted)}
+.g-fail .btn{flex:none}
+.g-src{display:block;width:100%;padding:11px 14px;border-radius:15px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.28);margin-bottom:14px;font-size:13px;transition:background .2s}
+.g-src:hover{background:rgba(139,92,246,.17)}
+.g-src span{display:block;margin-top:3px;color:var(--muted);line-height:1.45}
+.g-refl textarea.input{min-height:62px;resize:none;overflow:hidden}
+/* reflexión del mes */
+.rv-now{display:flex;align-items:center;gap:15px;margin-bottom:18px;padding:16px 18px;background:radial-gradient(420px 180px at 0 0,rgba(139,92,246,.3),transparent 70%),radial-gradient(380px 160px at 100% 100%,rgba(34,211,238,.16),transparent 70%),var(--panel);border-color:rgba(139,92,246,.4)}
+.rv-moon{font-size:32px;line-height:1;animation:float 3.6s ease-in-out infinite}
+.rv-nt{flex:1;min-width:0}
+.rv-nt b{display:block;font-size:16px;letter-spacing:-.01em}
+.rv-nt span{font-size:13px;color:var(--muted);line-height:1.45}
+.rv-nb{display:flex;gap:8px;flex:none}
+.rv-card .rv-ex{font-size:13px;line-height:1.5;margin:7px 0 12px;overflow-wrap:anywhere}
+.rv-card .st-chip{display:inline-block;margin-top:9px}
+.gsec-h .rv-link{margin-left:auto}
+.gsec-h .rv-link+.mstep{margin-left:0}
+.rv-page{cursor:default;padding-bottom:18vh}
+.rv-sub{color:var(--muted);font-size:15px;margin-top:8px}
+.rv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:24px 0 8px}
+.rv-st{padding:13px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border)}
+.rv-st span{font-size:17px}
+.rv-st b{display:block;font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv-st em{font-style:normal;font-size:14px;font-weight:600;color:var(--muted)}
+.rv-st b.sm{font-size:18.5px;line-height:28px}
+.rv-st small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.rv-prev{margin-top:14px;padding:13px 16px;border-radius:16px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.28)}
+.rv-prev b{font-size:12.5px;color:var(--muted);font-weight:650}
+.rv-prev p{margin-top:3px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-h{font-size:17px;font-weight:740;letter-spacing:-.01em;margin:30px 0 12px}
+.rv-page .moods{flex-wrap:wrap}
+.rv-page .mood{flex:1 1 0;min-width:58px;width:auto}
+.rv-goal{padding:13px 14px;border-radius:17px;background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--gc);margin-bottom:10px}
+.rv-goal.done{background:color-mix(in srgb,#22c55e 7%,var(--panel))}
+.rv-goal.fail{background:color-mix(in srgb,#f43f5e 7%,var(--panel))}
+.rv-gt{display:flex;align-items:center;gap:9px;width:100%;font-size:15px}
+.rv-gt b{flex:1;min-width:0;font-weight:680;line-height:1.35;overflow-wrap:anywhere}
+.rv-gt small{color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+.rv-gt:hover b{text-decoration:underline;text-decoration-color:var(--border-2);text-underline-offset:3px}
+.rv-acts{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 9px}
+.rv-b{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:660;border:1px solid var(--border-2);background:var(--empty);transition:background .2s,border-color .2s,transform .2s}
+button.rv-b:hover{background:var(--panel-2);transform:translateY(-1px)}
+.rv-b.ok.on{background:linear-gradient(135deg,#22c55e,#059669);border-color:transparent;color:#fff}
+.rv-b.no.on{background:linear-gradient(135deg,#fb7185,#e11d48);border-color:transparent;color:#fff}
+.rv-b.mv.on{background:rgba(139,92,246,.2);border-color:rgba(139,92,246,.45)}
+.rv-goal .rv-r{min-height:0;resize:none;overflow:hidden;line-height:1.5}
+.rv-q{display:block;margin-top:26px;cursor:text}
+.rv-q>span{display:block;font-size:17px;font-weight:740;letter-spacing:-.01em;margin-bottom:7px}
+.rv-x{display:block;width:100%;min-height:3.4em;padding:0 0 12px;border:0;border-bottom:1px solid var(--border);outline:0;background:none;resize:none;overflow:hidden;color:var(--text);font:inherit;font-size:16.5px;line-height:1.65;transition:border-color .2s}
+.rv-x:focus{border-bottom-color:var(--accent)}
+.rv-x::placeholder{color:var(--faint)}
 .gcard.is-done::after{content:"🏆";position:absolute;right:18px;bottom:14px;font-size:20px}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 24px;border-style:dashed}
 .empty-ic{font-size:40px;animation:float 3.2s ease-in-out infinite}
@@ -1018,7 +1090,8 @@ button.rm-goal:hover{background:var(--panel-2)}
 .rm-cell:hover .rm-add{opacity:1}
 .rm-cell:not(:has(.rm-item)) .rm-add{opacity:.45}
 .rm-add:hover{background:var(--panel-2);color:var(--text);opacity:1}
-.rm-item{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-align:left;font-size:11.5px;font-weight:620;line-height:1.3;padding:5px 7px;border-radius:9px;background:color-mix(in srgb,var(--gc) 16%,transparent);border:1px solid color-mix(in srgb,var(--gc) 34%,transparent);transition:transform .25s cubic-bezier(.2,.9,.3,1.5);flex:none}
+.rm-item{display:block;width:100%;text-align:left;font-size:11.5px;font-weight:620;line-height:1.3;padding:5px 7px;border-radius:9px;background:color-mix(in srgb,var(--gc) 16%,transparent);border:1px solid color-mix(in srgb,var(--gc) 34%,transparent);transition:transform .25s cubic-bezier(.2,.9,.3,1.5);flex:none}
+.rm-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-style:normal}
 .rm-item:hover{transform:scale(1.05)}
 .rm-item.done{background:color-mix(in srgb,#22c55e 18%,transparent);border-color:color-mix(in srgb,#22c55e 42%,transparent)}
 .rm-item.done span{text-decoration:line-through;opacity:.75}
@@ -1330,6 +1403,16 @@ button.rm-goal:hover{background:var(--panel-2)}
   .add-row .select{flex:1 1 0;min-width:0;max-width:none}
   .gsec-h{flex-wrap:wrap;row-gap:4px}
   .gsec-h h2{white-space:nowrap}
+  .rv-now{flex-wrap:wrap;gap:12px;padding:15px}
+  .rv-nt{flex:1 1 calc(100% - 60px)}
+  .rv-nb{flex:1 1 100%}
+  .rv-nb .btn{flex:1;justify-content:center;height:40px}
+  .rv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-b{padding:10px 13px;font-size:13px}
+  .rv-page .mood{padding:9px 0 8px}
+  .mfoot .bt{display:none}
+  .g-fail{flex-wrap:wrap}
+  .g-fail .btn{flex:1 1 100%;justify-content:center;height:40px}
   .gsec-h .gsec-sub{order:3;flex-basis:100%}
   .card-head{flex-wrap:wrap}
   .view[data-view=cal] .hbtns .zoomctl{flex:1 1 100%;justify-content:space-between}
@@ -1658,7 +1741,7 @@ const ICON = {
 
 /* ================= datos ================= */
 let migrated = false;
-const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], repeats: [], notes: [], settings: { since: todayKey(), freeSundays: true, weekMode: 'h', theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
+const DEFAULT = () => ({ version: 2, savedAt: 0, days: {}, goals: [], status: [], repeats: [], notes: [], months: {}, settings: { since: todayKey(), freeSundays: true, weekMode: 'h', theme: 'dark', view: 'hoy', calLevel: 'month', calSpan: 'path', path: { from: nowMk(), to: addMonths(nowMk(), 7) } } });
 function load() {
   let raw = null;
   if (typeof window.__RUMBO_DATA__ === 'string') raw = window.__RUMBO_DATA__;
@@ -1697,7 +1780,16 @@ function parseState(raw) {
     // migración desde la versión 1 (vistas "mes" y "anio" separadas)
     if (st.settings.view === 'mes') { st.settings.view = 'cal'; st.settings.calLevel = 'month'; }
     if (st.settings.view === 'anio') { st.settings.view = 'cal'; st.settings.calLevel = 'year'; }
+    // reflexiones de cada mes: { '2026-12': { mood, good, bad, next, text, at, upd } }
+    st.months = {};
+    for (const [mk, r] of Object.entries(d.months && typeof d.months === 'object' ? d.months : {})) if (/^\d{4}-\d{2}$/.test(mk) && r && typeof r === 'object') {
+      st.months[mk] = { mood: [1, 2, 3, 4, 5].includes(r.mood) ? r.mood : null, at: okAt(r.at) ? r.at : '', upd: okAt(r.upd) ? r.upd : '' };
+      for (const f of ['good', 'bad', 'next', 'text']) st.months[mk][f] = typeof r[f] === 'string' ? r[f] : '';
+    }
     for (const g of st.goals) {
+      // incumplida (failed): puede seguir en otro mes (next apunta a su copia y from, al original)
+      if (g.done || !g.failed) { delete g.failed; delete g.failedAt; }
+      if ('refl' in g && typeof g.refl !== 'string') delete g.refl;
       if (!TYPES[g.type]) g.type = 'long';
       if (!Array.isArray(g.milestones)) g.milestones = [];
       if (g.type === 'month' && !/^\d{4}-\d{2}$/.test(g.month || '')) g.month = (g.createdAt || todayKey()).slice(0, 7);
@@ -1840,6 +1932,7 @@ function tSummary(ts) {
   return `<span class="tsum"><span><i class="d-done"></i>${c.done} ${c.done === 1 ? 'acabada' : 'acabadas'}</span>${c.prog ? `<span><i class="d-prog"></i>${c.prog} en progreso</span>` : ''}${c.bad ? `<span><i class="d-bad"></i>${c.bad} ${c.bad === 1 ? 'no hecha' : 'no hechas'}</span>` : ''}</span>`;
 }
 function allTasks() { const out = []; for (const k in state.days) for (const t of state.days[k].tasks || []) out.push({ k, t }); return out; }
+const isOpen = g => !g.done && !g.failed;
 const monthGoals = mk => state.goals.filter(g => g.type === 'month' && g.month === mk);
 const kidsOf = (g, type) => state.goals.filter(c => c.parentId === g.id && (!type || c.type === type));
 function removeGoal(id) {
@@ -1924,11 +2017,12 @@ function bestStreak(from, to) {
 }
 function deadlineInfo(g) {
   if (g.done) return { t: '✓ Conseguido', c: 'good' };
+  if (g.failed) { const c = goalCopy(g); return { t: `✕ Incumplido${c ? ` · sigue en ${MONTHS[mkParts(c.month)[1]]}` : ''}`, c: 'bad' }; }
   if (g.type === 'month' && g.month) {
     const now = nowMk(), [y, m] = mkParts(g.month);
     const lbl = cap(MONTHS[m]) + (y !== new Date().getFullYear() ? ' ' + y : '');
     if (g.month > now) return { t: `Para ${lbl}`, c: '' };
-    if (g.month < now) return { t: `${lbl} · no conseguido`, c: 'bad' };
+    if (g.month < now) return { t: `${lbl} · sin cerrar`, c: 'warn' };
     const left = daysBetween(todayKey(), lastDayKey(g.month));
     return { t: left ? `Quedan ${plural(left, 'día', 'días')} del mes` : 'Último día del mes', c: left <= 7 ? 'warn' : '' };
   }
@@ -2032,7 +2126,7 @@ function taskList(k, compact = false) {
   }).join('')}</div>`;
 }
 function goalOptions(k, sel) {
-  const act = state.goals.filter(g => !g.done), mk = k.slice(0, 7);
+  const act = state.goals.filter(isOpen), mk = k.slice(0, 7);
   const groups = [
     ['Objetivos de ' + MONTHS[mkParts(mk)[1]], act.filter(g => g.type === 'month' && g.month === mk)],
     ['Corto plazo', act.filter(g => g.type === 'short')],
@@ -2048,14 +2142,15 @@ function focusRow(g, withOrigin = true) {
   const p = Math.round(goalProgress(g));
   return `<button class="focus-row" style="--gc:${g.color}" data-act="open-goal" data-id="${g.id}" ${withOrigin ? `data-origin="gf-${g.id}"` : ''}><span class="fr-emoji">${g.emoji}</span><span class="fr-main"><span class="fr-title">${esc(g.title) || 'Sin título'}</span><span class="bar"><i style="width:${p}%"></i></span></span><span class="fr-meta"><b>${p}%</b>${deadlineInfo(g).t}</span></button>`;
 }
-const pchip = (g, origin) => `<span class="pchip ${g.done ? 'done' : ''}" style="--gc:${g.color}"><button class="pc-check ${ui.justToggled === g.id ? 'bump' : ''}" data-act="g-quick-done" data-id="${g.id}" title="${g.done ? 'Marcar como pendiente' : 'Marcar como conseguido'}">${ICON.check}</button><button data-act="open-goal" data-id="${g.id}" ${origin ? `data-origin="${origin}"` : ''}>${g.emoji} ${esc(trunc(g.title || 'Sin título', 30))}</button></span>`;
+const goalCk = (g, cls) => `<button class="${cls} ${g.failed ? 's-bad' : ''} ${ui.justToggled === g.id ? 'bump' : ''}" data-act="${g.month && g.month <= nowMk() ? 'g-st-menu' : 'g-quick-done'}" data-id="${g.id}" title="${g.done ? 'Conseguido · cambiar' : g.failed ? 'Incumplido · cambiar' : 'Marcar: conseguido o incumplido'}">${g.failed ? ICON.x : ICON.check}</button>`;
+const pchip = (g, origin) => `<span class="pchip ${g.done ? 'done' : g.failed ? 'fail' : ''}" style="--gc:${g.color}">${goalCk(g, 'pc-check')}<button data-act="open-goal" data-id="${g.id}" ${origin ? `data-origin="${origin}"` : ''}>${g.emoji} ${esc(trunc(g.title || 'Sin título', 30))}</button></span>`;
 function monthObjCard(mk, i = 0, withRing = true) {
   const list = monthGoals(mk), done = list.filter(g => g.done).length, [, m] = mkParts(mk);
   return `<div class="card mobj z-fade" style="--i:${i}">
-    <div class="card-head"><div><h3>🎯 Objetivos de ${MONTHS[m]}</h3><span class="muted">${list.length ? `${done} de ${list.length} conseguidos` : 'Lo que quieres lograr este mes'}</span></div>${list.length && withRing ? ring(done / list.length * 100, 46, '#22c55e') : ''}</div>
+    <div class="card-head"><div><h3>🎯 Objetivos de ${MONTHS[m]}</h3><span class="muted">${list.length ? `${done} de ${list.length} conseguidos${list.some(g => g.failed) ? ` · ${plural(list.filter(g => g.failed).length, 'incumplido', 'incumplidos')}` : ''}` : 'Lo que quieres lograr este mes'}</span></div>${list.length && withRing ? ring(done / list.length * 100, 46, '#22c55e') : ''}</div>
     <div class="mobj-list">${list.map(g => {
       const p = Math.round(goalProgress(g)), par = g.parentId && goalById(g.parentId);
-      return `<div class="mobj-row ${g.done ? 'done' : ''}" style="--gc:${g.color}"><button class="check ${ui.justToggled === g.id ? 'bump' : ''}" data-act="g-quick-done" data-id="${g.id}" title="Marcar como conseguido">${ICON.check}</button><button class="mobj-main" data-act="open-goal" data-id="${g.id}" data-origin="mo-${g.id}"><span class="mobj-t">${g.emoji} ${esc(g.title) || 'Sin título'}</span>${par ? `<span class="mobj-p">↗ ${par.emoji} ${esc(par.title || 'Sin título')}</span>` : ''}<span class="bar"><i style="width:${p}%"></i></span></button></div>`;
+      return `<div class="mobj-row ${g.done ? 'done' : g.failed ? 'fail' : ''}" style="--gc:${g.color}">${goalCk(g, 'check')}<button class="mobj-main" data-act="open-goal" data-id="${g.id}" data-origin="mo-${g.id}"><span class="mobj-t">${g.emoji} ${esc(g.title) || 'Sin título'}</span>${g.failed && goalCopy(g) ? `<span class="mobj-p mv">→ sigue en ${MONTHS[mkParts(goalCopy(g).month)[1]]}</span>` : ''}${par ? `<span class="mobj-p">↗ ${par.emoji} ${esc(par.title || 'Sin título')}</span>` : ''}<span class="bar"><i style="width:${p}%"></i></span></button></div>`;
     }).join('')}</div>
     <button class="btn dashed" data-act="goal-new" data-type="month" data-month="${mk}">${ICON.plus} Añadir objetivo del mes</button>
   </div>`;
@@ -2063,7 +2158,7 @@ function monthObjCard(mk, i = 0, withRing = true) {
 
 function pathTrack() {
   const tk = todayKey(), nm = nowMk();
-  const ends = state.goals.filter(g => g.type === 'long' && !g.done && g.deadline);
+  const ends = state.goals.filter(g => g.type === 'long' && isOpen(g) && g.deadline);
   return `<div class="ptrack">${pathMonths().map(mk => {
     const last = lastDayKey(mk), n = +last.slice(8), [y, m] = mkParts(mk);
     const el = tk > last ? 100 : tk < `${mk}-01` ? 0 : parseKey(tk).getDate() / n * 100;
@@ -2081,8 +2176,8 @@ function pathCard(i = 0) {
 function roadmap() {
   const months = pathMonths(), nm = nowMk();
   const mg = state.goals.filter(g => g.type === 'month' && inPath(g.month));
-  const finals = state.goals.filter(g => g.type === 'long' && !g.done);
-  const shorts = state.goals.filter(g => g.type === 'short' && !g.done && mg.some(c => c.parentId === g.id));
+  const finals = state.goals.filter(g => g.type === 'long' && isOpen(g));
+  const shorts = state.goals.filter(g => g.type === 'short' && isOpen(g) && mg.some(c => c.parentId === g.id));
   const rows = [...finals, ...shorts], ids = new Set(rows.map(g => g.id));
   const loose = mg.filter(c => !ids.has(c.parentId));
   if (!rows.length && !loose.length) return '<div class="card rm"><div class="rm-empty">Crea un objetivo final y reparte el camino en objetivos para cada mes.</div></div>';
@@ -2097,7 +2192,7 @@ function roadmap() {
     return `<div class="rm-row" style="${cols};--gc:${g ? g.color : '#64748b'}">${label}${months.map(mk => {
       const here = kids.filter(c => c.month === mk);
       const cls = `${mk === nm ? 'now' : ''} ${mk < nm ? 'past' : ''} ${dl === mk ? 'dl' : ''} ${dl && mk > dl ? 'after' : ''}`;
-      return `<div class="rm-cell ${cls}">${dl === mk ? '<span class="rm-flag" title="Fecha objetivo">🏁</span>' : ''}${here.map(c => `<button class="rm-item ${c.done ? 'done' : ''}" style="--gc:${c.color}" data-act="open-goal" data-id="${c.id}" title="${esc(c.title || 'Sin título')}">${c.done ? '✓' : c.emoji} <span>${esc(c.title) || 'Sin título'}</span></button>`).join('')}<button class="rm-add" data-act="g-new-month" ${g ? `data-parent="${g.id}"` : ''} data-month="${mk}" title="Añadir objetivo para ${MONTHS[mkParts(mk)[1]]}">${ICON.plus}</button></div>`;
+      return `<div class="rm-cell ${cls}">${dl === mk ? '<span class="rm-flag" title="Fecha objetivo">🏁</span>' : ''}${here.map(c => `<button class="rm-item ${c.done ? 'done' : c.failed ? 'fail' : ''}" style="--gc:${c.color}" data-act="open-goal" data-id="${c.id}" title="${esc(c.title || 'Sin título')}"><em class="rm-t">${c.done ? '✓' : c.failed ? '✕' : c.emoji} <span>${esc(c.title) || 'Sin título'}</span></em></button>`).join('')}<button class="rm-add" data-act="g-new-month" ${g ? `data-parent="${g.id}"` : ''} data-month="${mk}" title="Añadir objetivo para ${MONTHS[mkParts(mk)[1]]}">${ICON.plus}</button></div>`;
     }).join('')}</div>`;
   };
   return `<div class="card rm">${head}${rows.map(row).join('')}${loose.length ? row(null) : ''}</div>`;
@@ -2139,6 +2234,142 @@ function parseIncome(str) {
   const n = parseFloat(t) * mult;
   return isFinite(n) ? Math.round(n * 100) / 100 : null;
 }
+/* ================= METAS INCUMPLIDAS ================= */
+const goalCopy = g => (g.next && goalById(g.next)) || null;
+const goalNextMk = g => { const a = addMonths(g.month, 1), n = nowMk(); return a > n ? a : n; };
+const reflHint = g => (g.failed ? '¿Qué ha fallado? ¿Qué harás distinto la próxima vez?' : g.done ? '¿Qué ha funcionado? ¿Qué repetirías?' : '¿Cómo va? ¿Qué te ayuda o te frena?');
+// quita lo de incumplida; su copia en otro mes se borra solo si no la has tocado
+function goalUnfail(g) {
+  const c = goalCopy(g);
+  delete g.failed; delete g.failedAt; delete g.next;
+  if (!c) return '';
+  const sig = x => JSON.stringify([x.title, x.description, x.color, x.emoji, x.parentId || null, x.progress || 0, (x.milestones || []).map(m => [m.text, !!m.done])]);
+  if (c.done || c.failed || (c.refl || '').trim() || sig(c) !== sig(g)) { delete c.from; return 'kept'; }
+  allTasks().forEach(({ t }) => { if (t.goalId === c.id) t.goalId = g.id; });
+  removeGoal(c.id);
+  return 'gone';
+}
+function goalFail(g) { g.done = false; g.doneAt = null; if (!g.failed) { g.failed = true; g.failedAt = todayKey(); } }
+// el objetivo del mes se queda como incumplido y sigue, con su avance, en el mes siguiente
+function goalMove(g) {
+  if (goalCopy(g)) return goalCopy(g);
+  const mk = goalNextMk(g), c = JSON.parse(JSON.stringify(g));
+  for (const f of ['failed', 'failedAt', 'refl', 'next']) delete c[f];
+  Object.assign(c, { id: uid(), month: mk, createdAt: todayKey(), done: false, doneAt: null, from: g.id, milestones: (g.milestones || []).map(m => ({ ...m, id: uid() })) });
+  goalFail(g); g.next = c.id;
+  state.goals.push(c);
+  // las tareas que ya tengas puestas en ese mes pasan a contar para él
+  allTasks().forEach(({ k, t }) => { if (t.goalId === g.id && !t.done && k.slice(0, 7) >= mk) t.goalId = c.id; });
+  return c;
+}
+function goalPostpone(g) { // corto plazo y finales: la misma meta, con un mes más
+  const from = parseKey(g.deadline > todayKey() ? g.deadline : todayKey()), last = new Date(from.getFullYear(), from.getMonth() + 2, 0).getDate();
+  g.deadline = keyOf(new Date(from.getFullYear(), from.getMonth() + 1, Math.min(from.getDate(), last)));
+  goalUnfail(g);
+}
+function setGoalState(g, s, el, big) {
+  if (s === 'done') { if (g.done) return; goalUnfail(g); toggleGoalDone(g, el, big); return; }
+  ui.justToggled = g.id; buzz(9);
+  if (s === 'bad') { goalFail(g); commit(); toast('✕ Marcado como incumplido. Escribe qué ha pasado, si quieres'); return; }
+  if (s === 'move') {
+    if (g.type === 'month') { const c = goalMove(g); commit(); toast(`→ Sigue en ${monthLabel(c.month).toLowerCase()}`); }
+    else if (g.deadline) { goalPostpone(g); commit(); toast(`→ Nueva fecha: ${fmtShort(g.deadline)} ${g.deadline.slice(0, 4)}`); }
+    return;
+  }
+  const mk = goalCopy(g) && goalCopy(g).month, r = goalUnfail(g);
+  g.done = false; g.doneAt = null; commit();
+  toast(r === 'gone' ? `↺ Reabierto. Ya no está en ${MONTHS[mkParts(mk)[1]]}` : r === 'kept' ? `↺ Reabierto. El de ${MONTHS[mkParts(mk)[1]]} se queda, porque ya lo habías cambiado` : '↺ Reabierto');
+}
+function openGoalMenu(el) {
+  const g = goalById(el.dataset.id); if (!g) return;
+  const s = g.done ? 'done' : g.failed ? 'bad' : '', c = goalCopy(g), box = $('#stmenu');
+  const item = (v, ic, label, sub, on) => `<button class="sm-${ic} ${on ? 'on' : ''}" data-act="g-st" data-id="${g.id}" data-s="${v}" role="menuitemradio" aria-checked="${!!on}"><i>${ic === 'done' ? ICON.check : ic === 'bad' ? ICON.x : ic === 'move' ? ICON.arrowR : ''}</i><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  box.innerHTML = item('done', 'done', 'Conseguido', '', s === 'done') + item('bad', 'bad', 'Incumplido', c ? `Sigue en ${MONTHS[mkParts(c.month)[1]]}` : 'Se queda en este mes', s === 'bad')
+    + (s !== 'done' && !c ? item('move', 'move', `Pasar a ${MONTHS[mkParts(goalNextMk(g))[1]]}`, 'Queda incumplido aquí y sigue allí') : '')
+    + (s ? item('none', 'none', 'Quitar estado') : '');
+  stMenu = { id: g.id, el };
+  hideTip(); box.classList.add('on'); placeStMenu();
+  box.animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  buzz(4);
+}
+
+/* ================= REFLEXIÓN DEL MES ================= */
+const REV_F = ['good', 'bad', 'next', 'text'];
+const revOf = mk => (state.months || {})[mk] || null;
+function revHas(r) { return !!(r && (r.mood || ['good', 'bad', 'next', 'text'].some(f => String(r[f] || '').trim()))); }
+const monthName = mk => MONTHS[mkParts(mk)[1]];
+function revEdit(mk) { state.months = state.months || {}; const r = state.months[mk] || (state.months[mk] = { mood: null, good: '', bad: '', next: '', text: '', at: nowStamp() }); r.upd = nowStamp(); return r; }
+// mes que toca cerrar: el actual en sus dos últimos días, o el anterior en los diez primeros del siguiente
+function revDue() {
+  const tk = todayKey(), nm = nowMk(), prev = addMonths(nm, -1), skip = state.settings.revSkip || '';
+  const mk = daysBetween(tk, lastDayKey(nm)) <= 1 ? nm : +tk.slice(8) <= 10 && lastDayKey(prev) >= state.settings.since ? prev : null;
+  if (!mk || skip === mk || (skip === `${mk}*` && mk === nm)) return null;
+  const left = monthGoals(mk).filter(isOpen).length;
+  return revHas(revOf(mk)) && !(mk < nm && left) ? null : { mk, left, over: mk < nm };
+}
+function revPrompt() {
+  const q = revDue(); if (!q) return '';
+  const n = cap(monthName(q.mk)), has = revHas(revOf(q.mk)), last = todayKey() === lastDayKey(q.mk);
+  return `<div class="card rv-now" data-origin="rv-now"><span class="rv-moon">🌙</span><div class="rv-nt"><b>${q.over ? `${n} ha terminado` : last ? `${n} termina hoy` : `${n} termina mañana`}</b><span>${has ? '' : 'Párate un momento: qué ha ido bien, qué no y qué cambias. '}${q.left ? `Te ${q.left === 1 ? 'queda 1 objetivo' : `quedan ${q.left} objetivos`} por cerrar.` : ''}</span></div>
+    <div class="rv-nb"><button class="btn sm" data-act="rev-skip" data-mk="${q.mk}">${q.over ? 'No, gracias' : 'Más tarde'}</button><button class="btn sm btn-primary" data-act="rev-open" data-mk="${q.mk}">${has ? 'Cerrar el mes' : 'Hacer mi reflexión'}</button></div></div>`;
+}
+function revCard(mk, i) {
+  if (mk > nowMk() || lastDayKey(mk) < state.settings.since) return '';
+  const r = revOf(mk), has = revHas(r), ex = has ? REV_F.map(f => String(r[f] || '').trim().replace(/\s+/g, ' ')).filter(Boolean).join(' · ') : '', md = has && r.mood ? MOODS[r.mood] : null;
+  return `<div class="card rv-card z-fade" style="--i:${i}" data-origin="rv-${mk}"><h3>💭 Reflexión de ${monthName(mk)}</h3>
+    ${has ? `${md ? `<span class="st-chip">${md.e} ${md.l}</span>` : ''}${ex ? `<p class="rv-ex">${esc(trunc(ex, 180))}</p>` : ''}` : `<p class="muted rv-ex">${mk < nowMk() ? 'El mes ha terminado. ¿Qué te llevas de él?' : 'Para cuando acabe el mes. Si quieres, ve escribiendo ya.'}</p>`}
+    <button class="btn ${has ? '' : 'btn-primary'} sm" data-act="rev-open" data-mk="${mk}">${has ? 'Leer o editar' : '✍️ Escribir'}</button></div>`;
+}
+function revGoal(g) {
+  const c = goalCopy(g), nx = c ? c.month : goalNextMk(g), b = (v, cls, on, label) => `<button class="rv-b ${cls} ${on ? 'on' : ''}" aria-pressed="${!!on}" data-act="g-st" data-id="${g.id}" data-s="${on ? 'none' : v}">${label}</button>`;
+  return `<div class="rv-goal ${g.done ? 'done' : g.failed ? 'fail' : ''}" style="--gc:${g.color}">
+    <button class="rv-gt" data-act="open-goal" data-id="${g.id}"><span class="fr-emoji">${g.emoji}</span><b>${esc(g.title) || 'Sin título'}</b><small>${Math.round(goalProgress(g))}%</small></button>
+    <div class="rv-acts">${b('done', 'ok', g.done, '✓ Conseguido')}${b('bad', 'no', g.failed, '✕ Incumplido')}${g.done ? '' : c ? `<span class="rv-b mv on">→ Sigue en ${monthName(nx)}</span>` : b('move', 'mv', false, `→ Pasar a ${monthName(nx)}`)}</div>
+    <textarea class="input rv-r" rows="1" data-bind="g-refl" data-id="${g.id}" data-fk="rv-r-${g.id}" placeholder="${reflHint(g)}">${esc(g.refl || '')}</textarea>
+  </div>`;
+}
+function revModal() {
+  const mk = modal.mk, [y, m] = mkParts(mk), r = revOf(mk) || {}, s = monthStats(y, m), sl = monthSales(y, m), gs = monthGoals(mk);
+  const left = daysBetween(todayKey(), lastDayKey(mk)), nx = monthName(addMonths(mk, 1)), pv = revOf(addMonths(mk, -1));
+  const tile = (ic, v, l) => `<div class="rv-st"><span>${ic}</span><b class="${ic === '💰' && v.length > 8 ? 'sm' : ''}">${v}</b><small>${l}</small></div>`;
+  const q = [['good', '✅', '¿Qué ha ido bien?', 'Logros, buenos hábitos, momentos que quieres repetir…'], ['bad', '⚠️', '¿Qué te ha frenado?', 'Lo que ha fallado o te ha quitado tiempo y energía…'], ['next', '🚀', `¿Qué vas a cambiar en ${nx}?`, 'Una o dos cosas concretas…'], ['text', '📝', 'Reflexión libre', 'Escribe lo que quieras…']];
+  return `
+  <div class="mhead note-bar">
+    <button class="icon-btn ghost" data-act="close" title="Cerrar (se guarda sola) · Esc">${ICON.x}</button>
+    <span class="note-crumb">💭 Reflexión<i>/</i>${monthLabel(mk)}</span>
+    <span class="note-saved"></span>
+    <button class="btn btn-primary sm" data-act="close" title="Listo (⌘ + Enter)">${ICON.check} Listo</button>
+  </div>
+  <div class="mbody note-scroll">
+    <div class="note-page rv-page">
+      <div class="note-icon" style="--mc:${r.mood ? MOODS[r.mood].c : 'var(--accent)'}">${r.mood ? MOODS[r.mood].e : '🌙'}</div>
+      <div class="note-title">${cap(MONTHS[m])} <span>${y}</span></div>
+      <p class="rv-sub">${left < 0 ? 'El mes ha terminado. Mira atrás un momento antes de seguir.' : left === 0 ? 'Último día del mes: buen momento para cerrarlo.' : `Quedan ${plural(left, 'día', 'días')}. Ve escribiendo y ciérrala cuando acabe.`}</p>
+      <div class="rv-stats">${tile('🟢', `${s.great + s.good}<em>/${s.rated}</em>`, 'días verdes')}${tile('✅', `${s.tdone}<em>/${s.ttotal}</em>`, 'tareas hechas')}${gs.length ? tile('🎯', `${gs.filter(g => g.done).length}<em>/${gs.length}</em>`, 'objetivos') : ''}${sl.length ? tile('💰', money(sumSales(sl)), nMix(sl)) : ''}</div>
+      ${pv && (pv.next || '').trim() ? `<div class="rv-prev"><b>En ${monthName(addMonths(mk, -1))} dijiste que ibas a cambiar</b><p>${esc(pv.next.trim())}</p></div>` : ''}
+      <h3 class="rv-h">¿Cómo ha sido el mes?</h3>
+      <div class="moods">${MOODS.map((x, i) => (x ? `<button class="mood ${r.mood === i ? 'on' : ''}" style="--mc:${x.c}" data-act="rev-mood" data-m="${i}" aria-pressed="${r.mood === i}"><span>${x.e}</span><small>${x.l}</small></button>` : '')).join('')}</div>
+      ${gs.length ? `<h3 class="rv-h">🎯 Tus objetivos de ${MONTHS[m]}</h3>${gs.map(revGoal).join('')}` : ''}
+      ${q.map(([f, ic, t, ph]) => `<label class="rv-q"><span>${ic} ${t}</span><textarea class="rv-x" rows="2" data-bind="rev" data-f="${f}" data-fk="rv-${f}" placeholder="${ph}">${esc(r[f] || '')}</textarea></label>`).join('')}
+    </div>
+  </div>`;
+}
+const rvGrow = t => { noteGrow(t); if (t && t.classList.contains('input')) t.style.height = `${parseFloat(t.style.height) + 2}px`; };
+function revLabel(saved) {
+  const el = $('#modal .note-saved'); if (!el || !modal || modal.type !== 'rev') return;
+  const r = revOf(modal.mk) || {}, n = REV_F.reduce((a, f) => a + wordCount(r[f]), 0);
+  el.textContent = [saved ? 'Guardado' : '', n ? plural(n, 'palabra', 'palabras') : ''].filter(Boolean).join(' · ');
+}
+function revLeave(m) {
+  const r = revOf(m.mk);
+  if (r && !revHas(r)) delete state.months[m.mk];
+  else if (r && JSON.stringify(r) !== m.snap) toast(`💭 Reflexión de ${monthName(m.mk)} guardada`);
+}
+function openRev(mk, el) {
+  const o = el && el.closest('[data-origin]');
+  openModal({ type: 'rev', mk, snap: JSON.stringify(revOf(mk)), origin: o ? o.dataset.origin : null }, o);
+}
+
 /* ================= VENTAS ================= */
 const SHOPS = { drop: { n: 'Dropradar', fx: ['#adff2f', '#65a30d', '#fbbf24', '#ffffff'] }, park: { n: 'ParkEz', fx: ['#6caddc', '#1d4e89', '#fbbf24', '#ffffff'] } };
 const shop = p => SHOPS[p] || { n: p, fx: ['#94a3b8', '#fbbf24', '#ffffff'] };
@@ -2648,7 +2879,7 @@ function viewHoy() {
   const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
   const ms = monthStats(now.getFullYear(), now.getMonth());
   const streak = currentStreak();
-  const active = state.goals.filter(g => !g.done);
+  const active = state.goals.filter(isOpen);
   const avg = active.length ? Math.round(active.reduce((s, g) => s + goalProgress(g), 0) / active.length) : 0;
   const tDone = d.tasks.filter(t => t.done).length, tTot = d.tasks.length;
   const pct = tTot ? Math.round(tDone / tTot * 100) : 0;
@@ -2668,6 +2899,7 @@ function viewHoy() {
     <button class="btn btn-primary" data-act="open-day" data-day="${k}" data-origin="today-open">${ICON.expand} Ampliar el día</button>
   </header>
   ${updCard()}
+  ${revPrompt()}
   <div class="hoy-grid">
     <div class="col">
       ${isFree(k) ? freeCard(k, 1) : `<div class="card rate-card ${d.rating ? 'r-' + d.rating : ''}" style="--i:1">
@@ -2799,6 +3031,7 @@ function monthBody() {
     <aside class="mes-side">
       ${sold ? monthSalesCard(y, m, 1) : ''}
       ${monthObjCard(mkOf(y, m), 1, false)}
+      ${revCard(mkOf(y, m), 2)}
       <div class="card z-fade" style="--i:2">
         <h3>Resumen del mes</h3>
         ${donut(s)}
@@ -2822,7 +3055,7 @@ function yearBody() {
   const c = ui.cal, path = c.span === 'path', tk = todayKey(), nm = nowMk();
   const list = path ? pathMonths() : MONTHS.map((_, m) => mkOf(c.y, m));
   const multi = list[0].slice(0, 4) !== list[list.length - 1].slice(0, 4);
-  const finals = state.goals.filter(g => g.type === 'long' && !g.done && g.deadline);
+  const finals = state.goals.filter(g => g.type === 'long' && isOpen(g) && g.deadline);
   const cnt = { great: 0, good: 0, ok: 0, bad: 0 }; let rated = 0;
   const months = list.map((mk, i) => {
     const [y, m] = mkParts(mk), name = MONTHS[m];
@@ -2845,6 +3078,7 @@ function yearBody() {
       <div class="mm-bar">${s.rated ? RLEVELS.map(r => s[r] ? `<i class="r-${r}" style="flex:${s[r]}"></i>` : '').join('') : '<i class="none"></i>'}</div>
       ${mg.length ? `<div class="mm-obj ${mgd === mg.length ? 'all' : ''}">🎯 ${mgd}/${mg.length} ${mg.length === 1 ? 'objetivo' : 'objetivos'}</div>` : ''}
       ${sl.length ? `<div class="mm-obj" title="${nMix(sl)}">${logosOf(sl)}${money(sumSales(sl))}</div>` : ''}
+      ${revHas(revOf(mk)) ? `<div class="mm-obj">${revOf(mk).mood ? MOODS[revOf(mk).mood].e : '💭'} Reflexión escrita</div>` : ''}
       ${ends.length ? `<div class="mm-flags">${ends.map(g => `<span class="mm-fl" style="--gc:${g.color}" title="Fecha objetivo de ${esc(g.title || 'Sin título')}">🏁 ${esc(trunc(g.title || 'Sin título', 22))}</span>`).join('')}</div>` : ''}
     </div>`;
   }).join('');
@@ -2865,7 +3099,7 @@ function monthStrip(g) {
   const nm = nowMk(), dl = g.deadline ? g.deadline.slice(0, 7) : '';
   return `<div class="gc-plan">${pathMonths().slice(0, 12).map(mk => {
     const kids = kidsOf(g, 'month').filter(c => c.month === mk), d = kids.filter(c => c.done).length;
-    const st = !kids.length ? '' : d === kids.length ? 'full' : d ? 'part' : 'set';
+    const st = !kids.length ? '' : d === kids.length ? 'full' : d ? 'part' : kids.every(c => c.failed) ? 'miss' : 'set';
     return `<span class="pm ${st} ${mk === nm ? 'now' : ''} ${mk === dl ? 'end' : ''}" title="${monthLabel(mk)}: ${kids.length ? `${d}/${kids.length} objetivos` : 'sin objetivos'}${mk === dl ? ' · 🏁 fecha objetivo' : ''}">${MONTHS[mkParts(mk)[1]].slice(0, 3)}</span>`;
   }).join('')}</div>`;
 }
@@ -2873,33 +3107,33 @@ function goalCard(g, i) {
   const p = Math.round(goalProgress(g)), ms = g.milestones || [], md = ms.filter(m => m.done).length;
   if (g.type === 'long') {
     const kids = kidsOf(g, 'short');
-    return `<button class="gcard long ${g.done ? 'is-done' : ''}" style="--gc:${g.color};--i:${i}" data-act="open-goal" data-id="${g.id}" data-origin="gc-${g.id}">
+    return `<button class="gcard long ${g.done ? 'is-done' : g.failed ? 'is-fail' : ''}" style="--gc:${g.color};--i:${i}" data-act="open-goal" data-id="${g.id}" data-origin="gc-${g.id}">
       <div class="gc-glow"></div>
       <div class="gc-top"><div class="gc-emoji">${g.emoji}</div>${ring(p, 66, 'var(--gc)')}</div>
       <div class="gc-kind">Objetivo final</div>
       <div class="gc-title">${esc(g.title) || '<i>Sin título</i>'}</div>
       ${g.description ? `<div class="gc-desc">${esc(g.description)}</div>` : ''}
       ${kids.length ? `<div class="gc-kids">${kids.slice(0, 4).map(c => `<span class="kid ${c.done ? 'done' : ''}">${c.emoji} ${esc(trunc(c.title || 'Sin título', 18))}</span>`).join('')}${kids.length > 4 ? `<span class="kid">+${kids.length - 4}</span>` : ''}</div>` : ''}
-      ${g.done ? '' : monthStrip(g)}
-      <div class="gc-foot">${chip(g)}${ms.length ? `<span class="muted">◆ ${md}/${ms.length} hitos</span>` : ''}</div>
+      ${isOpen(g) ? monthStrip(g) : ''}
+      <div class="gc-foot">${chip(g)}${ms.length ? `<span class="muted">◆ ${md}/${ms.length} hitos</span>` : ''}${(g.refl || '').trim() ? '<span class="muted" title="Tiene reflexión">💭</span>' : ''}</div>
     </button>`;
   }
   const parent = g.parentId && goalById(g.parentId);
-  return `<button class="gcard short ${g.done ? 'is-done' : ''}" style="--gc:${g.color};--i:${i}" data-act="open-goal" data-id="${g.id}" data-origin="gc-${g.id}">
+  return `<button class="gcard short ${g.done ? 'is-done' : g.failed ? 'is-fail' : ''}" style="--gc:${g.color};--i:${i}" data-act="open-goal" data-id="${g.id}" data-origin="gc-${g.id}">
     <div class="gc-glow"></div>
     <div class="gc-row"><div class="gc-emoji sm">${g.emoji}</div><div class="gc-title">${esc(g.title) || '<i>Sin título</i>'}</div><b class="gc-pct">${p}%</b></div>
     <span class="bar"><i style="width:${p}%"></i></span>
-    <div class="gc-foot">${chip(g)}${parent ? `<span class="muted">↗ ${parent.emoji} ${esc(trunc(parent.title || 'Sin título', 20))}</span>` : ''}${ms.length ? `<span class="muted">◆ ${md}/${ms.length}</span>` : ''}</div>
+    <div class="gc-foot">${chip(g)}${parent ? `<span class="muted">↗ ${parent.emoji} ${esc(trunc(parent.title || 'Sin título', 20))}</span>` : ''}${ms.length ? `<span class="muted">◆ ${md}/${ms.length}</span>` : ''}${(g.refl || '').trim() ? '<span class="muted" title="Tiene reflexión">💭</span>' : ''}</div>
   </button>`;
 }
 function viewMetas() {
   const f = ui.goalFilter, all = state.goals, gmk = ui.goalMonth, nm = nowMk();
-  const pass = g => f === 'all' || (f === 'done' ? g.done : !g.done);
-  const sortFn = (a, b) => (a.done - b.done) || (effDeadline(a) || '9999').localeCompare(effDeadline(b) || '9999');
+  const pass = g => f === 'all' || (f === 'done' ? g.done : f === 'fail' ? !!g.failed : isOpen(g));
+  const rank = g => (g.done ? 1 : g.failed ? 2 : 0), sortFn = (a, b) => rank(a) - rank(b) || (effDeadline(a) || '9999').localeCompare(effDeadline(b) || '9999');
   const finals = all.filter(g => g.type === 'long' && pass(g)).sort(sortFn);
   const months = all.filter(g => g.type === 'month' && g.month === gmk && pass(g)).sort(sortFn);
   const shorts = all.filter(g => g.type === 'short' && pass(g)).sort(sortFn);
-  const active = all.filter(g => !g.done), doneN = all.length - active.length;
+  const active = all.filter(isOpen), doneN = all.filter(g => g.done).length, failN = all.filter(g => g.failed).length;
   const avg = active.length ? Math.round(active.reduce((s, g) => s + goalProgress(g), 0) / active.length) : 0;
   const thisMonth = monthGoals(nm), thisDone = thisMonth.filter(g => g.done).length;
   const [, gm] = mkParts(gmk);
@@ -2915,17 +3149,17 @@ function viewMetas() {
     </div>
   </header>
   <div class="stats four">
-    ${stat('🏁', all.filter(g => g.type === 'long' && !g.done).length, 'objetivos finales', `${all.filter(g => g.type === 'short' && !g.done).length} metas a corto plazo`, 1)}
+    ${stat('🏁', all.filter(g => g.type === 'long' && isOpen(g)).length, 'objetivos finales', `${all.filter(g => g.type === 'short' && isOpen(g)).length} metas a corto plazo`, 1)}
     ${stat('🎯', `${thisDone}<small>/${thisMonth.length}</small>`, `objetivos de ${MONTHS[mkParts(nm)[1]]}`, thisMonth.length ? `${Math.round(thisDone / thisMonth.length * 100)}% conseguidos` : 'aún sin objetivos este mes', 2)}
     ${stat('📈', avg + '<small>%</small>', 'progreso medio', 'de las metas activas', 3)}
-    ${stat('🏆', doneN, doneN === 1 ? 'conseguida' : 'conseguidas', doneN ? '¡sigue así!' : 'la primera está cerca', 4)}
+    ${stat('🏆', doneN, doneN === 1 ? 'conseguida' : 'conseguidas', failN ? plural(failN, 'incumplida', 'incumplidas') : doneN ? '¡sigue así!' : 'la primera está cerca', 4)}
   </div>
   <section class="gsec"><div class="gsec-h"><h2>🧭 Tu camino</h2><span class="gsec-sub">${shortLabel(state.settings.path.from)} → ${shortLabel(state.settings.path.to)} · ${pathStatus()}</span><button class="btn sm" style="margin-left:auto" data-act="path-edit" data-origin="path-edit-m">✎ Personalizar</button></div>
     ${roadmap()}</section>
-  <div class="seg filter">${[['active', 'Activas'], ['done', 'Conseguidas'], ['all', 'Todas']].map(([key, l]) => `<button class="${f === key ? 'on' : ''}" data-act="goal-filter" data-f="${key}">${l}</button>`).join('')}</div>
+  <div class="seg filter">${[['active', 'Activas'], ['done', 'Conseguidas'], ['fail', 'Incumplidas'], ['all', 'Todas']].map(([key, l]) => `<button class="${f === key ? 'on' : ''}" data-act="goal-filter" data-f="${key}">${l}</button>`).join('')}</div>
   <section class="gsec"><div class="gsec-h"><h2>🏁 Objetivos finales</h2><span class="count">${finals.length}</span><span class="gsec-sub">tu destino</span></div>
     ${finals.length ? `<div class="ggrid long">${finals.map(goalCard).join('')}</div>` : (f === 'active' ? empty('🏔️', 'Define hacia dónde vas', 'Los objetivos finales son lo grande: lo que quieres haber logrado al final del camino.', 'long') : nothing)}</section>
-  <section class="gsec" id="sec-month"><div class="gsec-h"><h2>📅 Objetivos del mes</h2><span class="count">${months.length}</span><span class="gsec-sub">pasos concretos de cada mes</span>${mstep(monthLabel(gmk), 'gm-nav')}</div>
+  <section class="gsec" id="sec-month"><div class="gsec-h"><h2>📅 Objetivos del mes</h2><span class="count">${months.length}</span><span class="gsec-sub">pasos concretos de cada mes</span>${gmk <= nm ? `<button class="btn sm rv-link" data-act="rev-open" data-mk="${gmk}" data-origin="rvm-${gmk}">💭 ${revHas(revOf(gmk)) ? 'Ver reflexión' : 'Reflexión'}</button>` : ''}${mstep(monthLabel(gmk), 'gm-nav')}</div>
     <div class="gm-body">${months.length ? `<div class="ggrid short">${months.map(goalCard).join('')}</div>` : (f === 'active' ? empty('📅', `¿Qué quieres lograr en ${MONTHS[gm]}?`, 'Objetivos medibles para este mes. Vincúlalos a un objetivo final y verás tu plan mes a mes.', 'month', `data-month="${gmk}"`) : nothing)}</div></section>
   <section class="gsec"><div class="gsec-h"><h2>🚀 Corto plazo</h2><span class="count">${shorts.length}</span><span class="gsec-sub">semanas o pocos meses</span></div>
     ${shorts.length ? `<div class="ggrid short">${shorts.map(goalCard).join('')}</div>` : (f === 'active' ? empty('🚀', 'Pasos intermedios', 'Metas de semanas o pocos meses que te acercan a tus objetivos finales.', 'short') : nothing)}</section>`;
@@ -3279,7 +3513,7 @@ function dayModal(k) {
   </div>`;
 }
 function pace(g, p) {
-  if (g.done) return '';
+  if (!isOpen(g)) return '';
   let start = g.createdAt, end = g.deadline;
   if (g.type === 'month') { start = `${g.month}-01`; end = lastDayKey(g.month); }
   if (!start || !end || todayKey() < start) return '';
@@ -3312,6 +3546,11 @@ function goalModal(g) {
   const prog = g.progress || 0;
   const finals = state.goals.filter(x => x.type === 'long' && x.id !== g.id);
   const shorts = state.goals.filter(x => x.type === 'short' && x.id !== g.id);
+  const src = g.from && goalById(g.from), copy = goalCopy(g), canFail = isOpen(g) && (g.type !== 'month' || g.month <= nowMk());
+  const nextBtn = copy ? `<button class="btn sm" data-act="open-goal" data-id="${copy.id}">Ver en ${MONTHS[mkParts(copy.month)[1]]} →</button>`
+    : g.type === 'month' ? `<button class="btn sm btn-primary" data-act="g-st" data-id="${g.id}" data-s="move">→ Pasar a ${MONTHS[mkParts(goalNextMk(g))[1]]}</button>`
+      : g.deadline ? `<button class="btn sm btn-primary" data-act="g-st" data-id="${g.id}" data-s="move">→ Aplazar un mes</button>` : '';
+  const refl = `<label class="field g-refl"><span>💭 Reflexión</span><textarea class="input" rows="2" data-bind="g-refl" data-id="${g.id}" data-fk="g-refl" placeholder="${reflHint(g)}">${esc(g.refl || '')}</textarea></label>`;
   const opt = l => `<option value="${l.id}" ${l.id === g.parentId ? 'selected' : ''}>${l.emoji} ${esc(l.title || 'Sin título')}</option>`;
   let parentField = '';
   if (g.type === 'short') parentField = `<label class="field"><span>Forma parte de</span><select class="input" data-bind="g-parent"><option value="">— Ningún objetivo final —</option>${finals.map(opt).join('')}</select></label>`;
@@ -3334,6 +3573,9 @@ function goalModal(g) {
   </div>
   ${ui.emojiOpen ? `<div class="emoji-pop">${EMOJIS.map(x => `<button data-act="g-emoji" data-e="${x}">${x}</button>`).join('')}</div>` : ''}
   <div class="mbody">
+    ${g.failed ? `<div class="g-fail"><i>${ICON.x}</i><div><b>Incumplido</b><span>${g.failedAt ? `Desde el ${fmtShort(g.failedAt)}` : ''}${copy ? ` · sigue en ${monthLabel(copy.month).toLowerCase()}` : ''}</span></div>${nextBtn}</div>` : ''}
+    ${src ? `<button class="g-src" data-act="open-goal" data-id="${src.id}"><b>↩ Viene de ${src.month ? monthLabel(src.month).toLowerCase() : 'otra meta'}</b>${(src.refl || '').trim() ? `<span>«${esc(trunc(src.refl.trim().replace(/\s+/g, ' '), 160))}»</span>` : ''}</button>` : ''}
+    ${isOpen(g) ? '' : refl}
     <div class="g-grid">
       ${g.type === 'month'
         ? `<div class="field"><span>Mes</span>${mstep(monthLabel(g.month), 'g-month')}</div>`
@@ -3342,6 +3584,7 @@ function goalModal(g) {
     </div>
     ${parentField}
     <label class="field"><span>¿Por qué es importante para ti?</span><textarea class="input" rows="2" data-bind="g-desc" data-fk="g-desc" placeholder="Tu motivación y cómo sabrás que lo has conseguido…">${esc(g.description)}</textarea></label>
+    ${isOpen(g) ? refl : ''}
     ${pace(g, p)}
     ${g.type !== 'month' ? planHTML(g) : ''}
     <div class="sec-h"><h4>Hitos</h4><span class="count">${msDone}/${ms.length}</span></div>
@@ -3354,14 +3597,15 @@ function goalModal(g) {
     ${linked.length ? `<div class="sec-h"><h4>Tareas vinculadas</h4><span class="count">${ldone}/${linked.length}</span></div><div class="linked">${linked.slice(0, 6).map(x => `<button class="lk ${x.t.done ? 'done' : ''}" data-act="open-day" data-day="${x.k}"><span class="lk-d">${fmtShort(x.k)}</span><span>${({ done: '✓ ', prog: '→ ', bad: '✕ ' })[tSt(x.t)] || ''}${esc(x.t.text)}</span></button>`).join('')}</div>` : ''}
   </div>
   <div class="mfoot">
-    <button class="btn ghost-danger" data-act="g-del">${ICON.trash} Eliminar</button>
+    <button class="btn ghost-danger" data-act="g-del" title="Eliminar">${ICON.trash} <span class="bt">Eliminar</span></button>
     <span class="spacer"></span>
-    <button class="btn ${g.done ? '' : 'btn-good'}" data-act="g-done">${g.done ? '↺ Reabrir' : '🏆 Marcar como conseguido'}</button>
+    ${isOpen(g) ? `${canFail ? `<button class="btn btn-fail" data-act="g-st" data-id="${g.id}" data-s="bad">✕ Incumplido</button>` : ''}<button class="btn btn-good" data-act="g-done">🏆 Conseguido</button>`
+      : `<button class="btn" data-act="g-st" data-id="${g.id}" data-s="none">↺ Reabrir</button>`}
   </div>`;
 }
 function pathModal() {
   const p = state.settings.path, months = pathMonths(), nm = nowMk(), pr = pathProgress();
-  const finals = state.goals.filter(g => g.type === 'long' && !g.done && g.deadline);
+  const finals = state.goals.filter(g => g.type === 'long' && isOpen(g) && g.deadline);
   return `
   <div class="mhead path-head">
     <div class="gh-deco">🧭</div>
@@ -3391,6 +3635,7 @@ function renderModal() {
     else { box.className = 'modal ev-modal tk-modal'; box.innerHTML = taskModal(); noteGrow($('#modal .tk-title')); }
     noteGrow($('#modal .sp-x')); return;
   }
+  if (modal.type === 'rev') { box.className = 'modal note-modal rev-modal'; box.style.removeProperty('--gc'); box.innerHTML = revModal(); box.querySelectorAll('textarea').forEach(rvGrow); revLabel(); return; }
   if (modal.type === 'ev') { box.className = 'modal ev-modal'; box.style.removeProperty('--gc'); box.innerHTML = evModal(); return; }
   if (modal.type === 'account') { box.className = 'modal acct-modal'; box.style.removeProperty('--gc'); box.innerHTML = acctModal(); return; }
   if (modal.type === 'path') { box.className = 'modal path-modal'; box.style.removeProperty('--gc'); box.innerHTML = pathModal(); return; }
@@ -3406,6 +3651,7 @@ function renderModal() {
     box.className = 'modal goal-modal';
     box.style.setProperty('--gc', g.color);
     box.innerHTML = goalModal(g);
+    rvGrow($('#modal .g-refl textarea'));
   }
 }
 const inView = el => { if (!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
@@ -3432,6 +3678,7 @@ function openModal(next, originEl) {
   ov.classList.add('open'); ov.classList.remove('closing');
   render();
   if (wasOpen) {
+    const mb = $('#modal .mbody'); if (mb) mb.scrollTop = next.top || 0; // otra ventana: empieza arriba, o donde la dejaste
     box.animate([{ opacity: .3, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
     return;
   }
@@ -3454,6 +3701,7 @@ function closeModal(instant) {
   if (m.type === 'day') tidy(m.day);
   if (m.type === 'note') noteLeave(m);
   if (m.type === 'nt') ntLeave(m);
+  if (m.type === 'rev') revLeave(m);
   if (m.type === 'task') tkLeave(m);
   modal = null; ui.emojiOpen = false; closeStMenu();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -3986,7 +4234,7 @@ document.addEventListener('touchstart', e => {
   if (where === 'day' || where === 'sheet') {
     const mb = $('#modal .mbody');
     // la nota a pantalla completa solo se baja arrastrando su barra de arriba (así no se cierra sin querer al escribir)
-    sheet = PHONE.matches && ((!modal.full && !!tg.closest('#modal .mhead')) || (modal.type !== 'note' && modal.type !== 'nt' && !modal.full && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
+    sheet = PHONE.matches && ((!modal.full && !!tg.closest('#modal .mhead')) || (modal.type !== 'note' && modal.type !== 'nt' && modal.type !== 'rev' && !modal.full && !!(mb && mb.contains(tg) && mb.scrollTop <= 0)));
   }
   if (!where && !pull) return;
   Object.assign(G, { mode: 'pending', where, pull, sheet, x0: t.clientX, y0: t.clientY, t0: performance.now(), dx: 0, dy: 0 });
@@ -4300,6 +4548,7 @@ function hasContent(d) {
   if (Array.isArray(d.status) && d.status.length) return true;
   if (Array.isArray(d.repeats) && d.repeats.length) return true;
   if (Array.isArray(d.notes) && d.notes.length) return true;
+  if (d.months && Object.values(d.months).some(revHas)) return true;
   return Object.values(d.days || {}).some(v => v && (v.rating || (Array.isArray(v.tasks) && v.tasks.length) || (Array.isArray(v.events) && v.events.length) || (Array.isArray(v.sales) && v.sales.length) || String(v.note || '').trim()));
 }
 async function authFetch(path, body, tok, method) {
@@ -4919,7 +5168,19 @@ const act = {
   },
   'zoom-month'(el) { zoomTo('month', { y: +el.dataset.y, m: +el.dataset.m }); },
   'goal-new'(el) { newGoal(el.dataset.type, el.dataset.parent || null, el, el.dataset.month); },
-  'open-goal'(el) { openModal({ type: 'goal', id: el.dataset.id, origin: el.dataset.origin || `gc-${el.dataset.id}` }, el); },
+  'open-goal'(el) {
+    const back = modal && modal.type === 'rev' ? { type: 'rev', mk: modal.mk, snap: modal.snap, origin: modal.origin, top: $('#modal .mbody').scrollTop } : modal && modal.type === 'goal' && modal.back ? modal.back : null;
+    openModal({ type: 'goal', id: el.dataset.id, origin: el.dataset.origin || `gc-${el.dataset.id}`, ...(back ? { back } : {}) }, el);
+  },
+  'g-st-menu'(el) { if (stMenu && stMenu.el === el) closeStMenu(); else openGoalMenu(el); },
+  'g-st'(el) {
+    const g = goalById(el.dataset.id), a = stMenu && stMenu.el && stMenu.el.isConnected ? stMenu.el : el; if (!g) return;
+    closeStMenu(); if (modal && modal.type === 'goal') modal.isNew = false;
+    setGoalState(g, el.dataset.s, a, false);
+  },
+  'rev-open'(el) { openRev(el.dataset.mk, el); },
+  'rev-skip'(el) { const mk = el.dataset.mk; state.settings.revSkip = mk < nowMk() ? mk : `${mk}*`; commit(); toast(mk < nowMk() ? 'Vale. La tienes en el calendario, al abrir ese mes' : 'Vale, te lo recuerdo cuando acabe el mes'); },
+  'rev-mood'(el) { const r = revEdit(modal.mk), v = +el.dataset.m; r.mood = r.mood === v ? null : v; buzz(6); commit(); revLabel(true); },
   'goal-filter'(el) { ui.goalFilter = el.dataset.f; ui.entering = true; render(); },
   'gm-nav'(el) {
     const n = +el.dataset.d; ui.goalMonth = addMonths(ui.goalMonth, n); render();
@@ -5051,7 +5312,7 @@ function placeStMenu() {
   box.style.transformOrigin = `${r.left + r.width / 2 - parseFloat(box.style.left)}px ${below ? 0 : h}px`;
 }
 function closeStMenu() { if (!stMenu) return; stMenu = null; $('#stmenu').classList.remove('on'); }
-document.addEventListener('pointerdown', e => { if (stMenu && e.target.closest && !e.target.closest('#stmenu') && !e.target.closest('[data-act="task-st-menu"]')) closeStMenu(); }, true);
+document.addEventListener('pointerdown', e => { if (stMenu && e.target.closest && !e.target.closest('#stmenu') && !e.target.closest('[data-act="task-st-menu"],[data-act="g-st-menu"]')) closeStMenu(); }, true);
 document.addEventListener('scroll', () => {
   if (!stMenu) return;
   const r = stMenu.el.isConnected && stMenu.el.getBoundingClientRect();
@@ -5134,6 +5395,8 @@ document.addEventListener('input', e => {
     case 'task-text': { const t = findTask(k, el.dataset.id); if (t) { t.text = el.textContent; save(); } break; }
     case 'note': { ensureDay(k).note = el.value; save(); break; }
     case 'g-title': { const g = cur(); if (g) { g.title = el.textContent; save(); } break; }
+    case 'g-refl': { const g = goalById(el.dataset.id); if (g) { g.refl = el.value; if (!g.refl.trim()) delete g.refl; rvGrow(el); save(); if (modal && modal.type === 'rev') revLabel(true); } break; }
+    case 'rev': { if (!modal || modal.type !== 'rev') break; revEdit(modal.mk)[el.dataset.f] = el.value; rvGrow(el); if (el.dataset.f === 'text') noteFollow(el); save(); revLabel(true); break; }
     case 'g-desc': { const g = cur(); if (g) { g.description = el.value; save(); } break; }
     case 'g-progress': {
       const g = cur(); if (!g) break;
@@ -5233,6 +5496,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.isComposing && modal && modal.type === 'ev' && (b === 'ev-t' || b === 'ev-s' || b === 'ev-e' || (b === 'ev-n' && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); evSave(); return; }
   if (e.key === 'Enter' && el.matches && el.matches('#modal .ev[data-act]')) { e.preventDefault(); act['ev-open'](el); return; }
   if (e.key === 'Enter' && el.matches && el.matches('.task[data-act="task-open"]')) { e.preventDefault(); act['task-open'](el); return; }
+  if (modal && modal.type === 'rev' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); closeOrBack(); return; }
   if (modal && modal.type === 'task' && e.key === 'Enter' && !e.isComposing) {
     if (e.metaKey || e.ctrlKey) { e.preventDefault(); closeOrBack(); return; }
     if (b === 'tk-text') { e.preventDefault(); spEdit('0'); return; }
