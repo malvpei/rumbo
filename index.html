@@ -474,6 +474,16 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .sl-main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:8px 6px 8px 9px;font-size:14.5px;font-weight:620}
 .sl-main .lg{--s:32px;box-shadow:0 5px 12px -5px rgba(var(--pr),.75)}
 .sl-main>span:not(.lg){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-main small{display:block;font-size:11.5px;font-weight:560;color:var(--muted);line-height:1.3;margin-top:1px}
+.sl-ty{flex:1 1 100%;display:flex}
+.sl-ty button{flex:1;text-align:center;padding:8px 10px}
+.sl-ty button.on{box-shadow:0 0 0 1.5px var(--pc),0 4px 14px -6px rgba(var(--pr),.8)}
+.sl-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.sl-kind{display:flex;flex-direction:column;padding:9px 8px 9px 9px;border-radius:14px;background:rgba(34,197,94,.11);border:1px solid rgba(34,197,94,.24)}
+.sl-kind.rn{background:rgba(139,92,246,.13);border-color:rgba(139,92,246,.3)}
+.sl-kind span{font-size:10.5px;font-weight:640;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;overflow:hidden}
+.sl-kind b{font-size:25px;font-weight:820;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.sl-kind em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .sl-main b{font-size:16px;font-weight:780;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-row:hover .task-del,.sl-row .task-del:focus-visible{opacity:1}
 .sl-add{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:8px}
@@ -504,11 +514,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:p
 .sl-hero{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:8px 0 12px}
 .sl-hero b{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
 .sl-hero span{font-size:12.5px;color:var(--muted)}
-.sl-by{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 11px;font-size:13.5px;margin-top:14px;--gc:var(--pc)}
-.sl-by .lg{--s:36px;grid-row:1/3;box-shadow:0 6px 14px -6px rgba(var(--pr),.75);transition:transform .35s cubic-bezier(.2,.9,.3,1.6)}
+.sl-by{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 11px;font-size:13.5px;margin-top:14px;--gc:var(--pc)}
+.sl-by .lg{--s:40px;grid-row:1/4;box-shadow:0 6px 14px -6px rgba(var(--pr),.75);transition:transform .35s cubic-bezier(.2,.9,.3,1.6)}
 .sl-by:hover .lg{transform:rotate(-7deg) scale(1.08)}
 .sl-by>span:not(.lg):not(.bar){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:640}
-.sl-by em{font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
+.sl-by small{grid-column:2/-1;font-size:11.5px;color:var(--muted);line-height:1.3}
 .sl-by b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-by .bar{grid-column:2/-1;height:7px}
 .sl-by.cero{opacity:.5}
@@ -1361,6 +1371,10 @@ button.rm-goal:hover{background:var(--panel-2)}
   .sl-main{padding:10px 6px 10px 10px;font-size:15px}
   .sl-p{padding:9px;gap:10px;font-size:15px}
   .sl-p svg{display:none}
+  .sl-ty button{height:40px;font-size:14px}
+  .sl-kind{padding:11px 13px}
+  .sl-kind span{font-size:13px}
+  .sl-main small,.sl-by small{font-size:12.5px}
   .sl-cur{width:38px;height:36px}
   .sl-in .input{padding-right:50px}
   .cc-st{position:absolute;right:3px;top:3px;font-size:9px}
@@ -1558,7 +1572,7 @@ const NATIVE = !!(window.webkit && window.webkit.messageHandlers && window.webki
 // la app de Android: enseña esta misma web y le añade lo que solo puede hacer una app (barras del sistema, actualizarse…)
 const APP = window.RumboAndroid || null;
 const ON_ANDROID = !APP && /Android/i.test(navigator.userAgent);
-const WEB_VER = 12; // sube a la vez que «web» en version.json y que CACHE en sw.js
+const WEB_VER = 13; // sube a la vez que «web» en version.json y que CACHE en sw.js
 const APK_URL = 'https://github.com/malvpei/rumbo/releases/latest/download/Rumbo.apk';
 const pad = n => String(n).padStart(2, '0');
 const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -2143,19 +2157,24 @@ function monthSales(y, m) {
   return Object.keys(state.days).filter(k => k.startsWith(pre)).flatMap(salesOf);
 }
 const nSales = n => plural(n, 'venta', 'ventas');
+// cada apunte es una venta nueva o una renovación (r)
+const KIND = r => (r ? '🔁 Renovación' : '🛒 Venta');
+const renews = l => l.filter(x => x.r);
+const nMix = l => { const r = renews(l).length, v = l.length - r; return [v || !r ? nSales(v) : '', r ? plural(r, 'renovación', 'renovaciones') : ''].filter(Boolean).join(' · '); };
 function slForm(k) {
   if (ui.sl[k]) return ui.sl[k];
   const last = Object.keys(state.days).filter(o => salesOf(o).length).sort().pop();
-  return (ui.sl[k] = { p: last ? salesOf(last).slice(-1)[0].p : 'drop', a: '', id: null });
+  return (ui.sl[k] = { p: last ? salesOf(last).slice(-1)[0].p : 'drop', r: false, a: '', id: null });
 }
 function salesBox(k, ctx) {
   const l = salesOf(k), f = slForm(k), at = `data-day="${k}" data-ctx="${ctx}"`;
-  return `${l.length ? `<div class="sl-list">${l.map(x => `<div class="sl-row ${f.id === x.id ? 'on' : ''} ${ui.justAdded === x.id ? 'pop' : ''} ${pCls(x.p)}" data-id="${x.id}"><button class="sl-main" data-act="sl-edit" ${at} data-id="${x.id}" title="Cambiar esta venta">${logo(x.p)}<span>${esc(shop(x.p).n)}</span><b>${money(x.a)}</b></button><button class="task-del" data-act="sl-del" ${at} data-id="${x.id}" title="Eliminar venta" aria-label="Eliminar venta">${ICON.x}</button></div>`).join('')}</div>` : ''}
+  return `${l.length ? `<div class="sl-list">${l.map(x => `<div class="sl-row ${f.id === x.id ? 'on' : ''} ${ui.justAdded === x.id ? 'pop' : ''} ${pCls(x.p)}" data-id="${x.id}"><button class="sl-main" data-act="sl-edit" ${at} data-id="${x.id}" title="Cambiar">${logo(x.p)}<span>${esc(shop(x.p).n)}<small>${KIND(x.r)}</small></span><b>${money(x.a)}</b></button><button class="task-del" data-act="sl-del" ${at} data-id="${x.id}" title="Eliminar" aria-label="Eliminar ${x.r ? 'renovación' : 'venta'}">${ICON.x}</button></div>`).join('')}</div>` : ''}
   <div class="sl-add ${pCls(f.p)} ${f.id ? 'editing' : ''}">
     <div class="sl-ps" role="radiogroup" aria-label="Producto">${Object.keys(SHOPS).map(p => `<button class="sl-p ${pCls(p)} ${f.p === p ? 'on' : ''}" role="radio" aria-checked="${f.p === p}" data-act="sl-p" data-p="${p}" ${at}>${logo(p)}<span>${SHOPS[p].n}</span>${ICON.check}</button>`).join('')}</div>
-    <div class="sl-in"><input class="input" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-bind="sl-a" ${at} data-fk="${ctx}-sl-${k}" placeholder="Importe" aria-label="Importe de la venta" value="${esc(f.a)}"><button class="sl-cur" data-act="sl-cur" title="Cambiar entre dólares y euros" aria-label="Moneda: ${curSym() === '€' ? 'euros' : 'dólares'}. Cambiar">${curSym()}</button></div>
+    <div class="seg sl-ty" role="radiogroup" aria-label="Tipo">${[0, 1].map(r => `<button class="${!!f.r === !!r ? 'on' : ''}" role="radio" aria-checked="${!!f.r === !!r}" data-act="sl-ty" data-r="${r}" ${at}>${KIND(r)}</button>`).join('')}</div>
+    <div class="sl-in"><input class="input" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-bind="sl-a" ${at} data-fk="${ctx}-sl-${k}" placeholder="Importe" aria-label="Importe" value="${esc(f.a)}"><button class="sl-cur" data-act="sl-cur" title="Cambiar entre dólares y euros" aria-label="Moneda: ${curSym() === '€' ? 'euros' : 'dólares'}. Cambiar">${curSym()}</button></div>
     ${f.id ? `<button class="btn icon" data-act="sl-cancel" ${at} title="Dejarla como estaba" aria-label="Cancelar">${ICON.x}</button>` : ''}
-    <button class="btn btn-primary icon" data-act="sl-add" ${at} title="${f.id ? 'Guardar' : 'Añadir venta'} (Enter)" aria-label="${f.id ? 'Guardar' : 'Añadir venta'}">${f.id ? ICON.check : ICON.plus}</button>
+    <button class="btn btn-primary icon" data-act="sl-add" ${at} title="${f.id ? 'Guardar' : f.r ? 'Añadir renovación' : 'Añadir venta'} (Enter)" aria-label="${f.id ? 'Guardar' : f.r ? 'Añadir renovación' : 'Añadir venta'}">${f.id ? ICON.check : ICON.plus}</button>
   </div>`;
 }
 const slInput = (k, ctx) => $(`${ctx === 'm' ? '#modal' : '#main'} [data-fk="${ctx}-sl-${k}"]`);
@@ -2206,7 +2225,7 @@ function saleFx(k, ctx, x, best) {
   slFountain(cx, cy, x.p, best);
   // la cifra sube flotando hasta el total del día
   const tot = root.querySelector(ctx === 'm' ? '.sl-sum' : '.sl-tot'), f = document.createElement('i');
-  f.className = 'sl-fx sl-fly'; f.style.fontStyle = 'normal'; f.textContent = `+${money(x.a)}`;
+  f.className = 'sl-fx sl-fly'; f.style.fontStyle = 'normal'; f.textContent = `${x.r ? '🔁 ' : ''}+${money(x.a)}`;
   document.body.appendChild(f);
   const rr = row.getBoundingClientRect(), t = tot ? tot.getBoundingClientRect() : rr, w = f.offsetWidth, h = f.offsetHeight;
   const x0 = rr.left + rr.width / 2 - w / 2, y0 = rr.top + rr.height / 2 - h / 2, x1 = t.right - w * .8, y1 = t.top + t.height / 2 - h / 2;
@@ -2237,8 +2256,9 @@ function saveSale(k, ctx) {
   const d = ensureDay(k), old = f.id && salesOf(k).find(x => x.id === f.id), was = slBest(k);
   const x = old || { id: uid() };
   x.p = f.p; x.a = a;
+  if (f.r) x.r = 1; else delete x.r;
   if (!old) (d.sales = d.sales || []).push(x);
-  ui.sl[k] = { p: f.p, a: '', id: null }; ui.justAdded = x.id;
+  ui.sl[k] = { p: f.p, r: !old && f.r, a: '', id: null }; ui.justAdded = x.id;
   buzz(8);
   commit();
   // en el móvil se cierra el teclado para que veas la venta apuntada; en el ordenador puedes seguir con otra
@@ -2251,18 +2271,19 @@ function saveSale(k, ctx) {
 function salesCard(k, i) {
   const l = salesOf(k), [y, m] = mkParts(k.slice(0, 7)), ml = monthSales(y, m);
   return `<div class="card sl-card ${l.length ? 'has' : ''}" style="--i:${i}">
-    <div class="card-head"><div><h3>💰 Ventas de hoy</h3><span class="muted">${ml.length ? `En ${MONTHS[m]}: ${money(sumSales(ml))} · ${nSales(ml.length)}` : 'Apunta cada venta con su importe'}</span></div>${l.length ? `<b class="sl-tot" data-sum="v-${k}" data-v="${sumSales(l)}">${money(sumSales(l))}</b>` : ''}</div>
+    <div class="card-head"><div><h3>💰 Ventas de hoy</h3><span class="muted">${ml.length ? `En ${MONTHS[m]}: ${money(sumSales(ml))} · ${nMix(ml)}` : 'Apunta cada venta o renovación con su importe'}</span></div>${l.length ? `<b class="sl-tot" data-sum="v-${k}" data-v="${sumSales(l)}">${money(sumSales(l))}</b>` : ''}</div>
     ${salesBox(k, 'v')}
   </div>`;
 }
 function monthSalesCard(y, m, i) {
   const l = monthSales(y, m), tot = sumSales(l);
   if (!l.length && mkOf(y, m) !== nowMk()) return '';
-  const by = [...new Set([...Object.keys(SHOPS), ...l.map(x => x.p)])].map(p => { const o = l.filter(x => x.p === p); return { p, n: o.length, t: sumSales(o) }; });
+  const by = [...new Set([...Object.keys(SHOPS), ...l.map(x => x.p)])].map(p => { const o = l.filter(x => x.p === p); return { p, l: o, n: o.length, t: sumSales(o) }; }), rn = renews(l), nw = l.filter(x => !x.r);
   return `<div class="card sl-month z-fade" style="--i:${i}">
     <h3>💰 Ventas del mes</h3>
-    ${l.length ? `<div class="sl-hero"><b data-sum="mes-${y}-${m}" data-v="${tot}">${money(tot)}</b><span>${nSales(l.length)}</span></div>
-    ${by.map(o => `<div class="sl-by ${pCls(o.p)} ${o.n ? '' : 'cero'}">${logo(o.p)}<span>${esc(shop(o.p).n)} <em title="${nSales(o.n)}">×${o.n}</em></span><b>${money(o.t)}</b><span class="bar"><i style="width:${o.t / tot * 100}%"></i></span></div>`).join('')}` : '<p class="muted sl-none">Aún no hay ventas este mes. Abre un día y apunta la primera.</p>'}
+    ${l.length ? `<div class="sl-hero"><b data-sum="mes-${y}-${m}" data-v="${tot}">${money(tot)}</b></div>
+    <div class="sl-kinds"><div class="sl-kind"><span>🛒 ${nw.length === 1 ? 'Venta' : 'Ventas'}</span><b>${nw.length}</b><em>${money(sumSales(nw))}</em></div><div class="sl-kind rn"><span>🔁 ${rn.length === 1 ? 'Renovación' : 'Renovaciones'}</span><b>${rn.length}</b><em>${money(sumSales(rn))}</em></div></div>
+    ${by.map(o => `<div class="sl-by ${pCls(o.p)} ${o.n ? '' : 'cero'}">${logo(o.p)}<span>${esc(shop(o.p).n)}</span><b>${money(o.t)}</b><span class="bar"><i style="width:${o.t / tot * 100}%"></i></span><small>${o.n ? nMix(o.l) : 'Nada este mes'}</small></div>`).join('')}` : '<p class="muted sl-none">Aún no hay ventas este mes. Abre un día y apunta la primera.</p>'}
   </div>`;
 }
 const statusSorted = () => state.status.slice().sort((a, b) => b.at.localeCompare(a.at));
@@ -2740,7 +2761,7 @@ function calCell(k, out, today, i) {
   return `<button class="cal-cell ${r ? 'rated r-' + r : ''} ${free ? 'free' : ''} ${out ? 'out' : ''} ${today ? 'today' : ''} ${sl.length ? 'sold' : ''} ${hasStatus(k) ? 'has-st' : ''}" style="--i:${i}" data-act="open-day" data-day="${k}" data-origin="cal-${k}" data-zday="${k}" ${free ? 'title="Domingo libre: no cuenta"' : ''}>
     <div class="cc-top"><span class="cc-num" ${today ? 'title="Hoy"' : ''}>${dt.getDate()}</span>${hasStatus(k) ? '<span class="cc-st" title="Empezaste una etapa este día">📍</span>' : ''}${tasks.length ? `<span class="cc-badge">${done}/${tasks.length}</span>` : ''}${free ? '<span class="cc-free">🌴</span>' : ''}</div>
     <div class="cc-tasks">${tasks.slice(0, 3).map(t => `<div class="cc-t ${tSt(t) ? 'st-' + tSt(t) : ''} ${t.done ? 'done' : ''}">${esc(t.text)}</div>`).join('')}${tasks.length > 3 ? `<div class="cc-more">+${tasks.length - 3} más</div>` : ''}</div>${free && !out && !sl.length ? '<span class="cc-free-l">Libre</span>' : ''}
-    ${sl.length ? `<span class="cc-sale" title="${nSales(sl.length)}: ${money(slt)}"><span class="cc-lg">${logosOf(sl)}</span><span><em>+</em>${moneyS(slt)}</span></span>` : ''}
+    ${sl.length ? `<span class="cc-sale" title="${nMix(sl)}: ${money(slt)}"><span class="cc-lg">${logosOf(sl)}</span><span><em>+</em>${moneyS(slt)}</span></span>` : ''}
     ${d && (d.note || '').trim() ? '<span class="cc-note" title="Tiene notas">✎</span>' : ''}
     ${tasks.length ? `<div class="cc-bar"><i style="width:${done / tasks.length * 100}%"></i></div>` : ''}
   </button>`;
@@ -2768,7 +2789,7 @@ function monthBody() {
   }
   const s = monthStats(y, m);
   const best = bestStreak(`${y}-${pad(m + 1)}-01`, `${y}-${pad(m + 1)}-${pad(n)}`);
-  const unrated = Math.max(0, elapsedDays(y, m) - s.rated);
+  const unrated = Math.max(0, elapsedDays(y, m) - s.rated), sold = monthSales(y, m).length > 0;
   return `
   <div class="mes">
     <div class="cal-wrap card">
@@ -2776,6 +2797,7 @@ function monthBody() {
       <div class="cal" style="grid-template-rows:repeat(${weeks},minmax(84px,1fr))">${cells}</div>
     </div>
     <aside class="mes-side">
+      ${sold ? monthSalesCard(y, m, 1) : ''}
       ${monthObjCard(mkOf(y, m), 1, false)}
       <div class="card z-fade" style="--i:2">
         <h3>Resumen del mes</h3>
@@ -2787,7 +2809,7 @@ function monthBody() {
           ${preDays(y, m) ? `<div class="lg-row muted"><span class="dot pre"></span><span>Antes de empezar</span><b>${preDays(y, m)}</b></div>` : ''}
         </div>
       </div>
-      ${monthSalesCard(y, m, 3)}
+      ${sold ? '' : monthSalesCard(y, m, 3)}
       <div class="card mini-stats z-fade" style="--i:4">
         <div><span class="muted">Tareas completadas</span><b>${s.tdone}/${s.ttotal}</b><span class="bar"><i style="width:${s.ttotal ? s.tdone / s.ttotal * 100 : 0}%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)"></i></span></div>
         <div><span class="muted">Mejor racha verde</span><b>${plural(best, 'día', 'días')}</b></div>
@@ -2822,7 +2844,7 @@ function yearBody() {
       <div class="mm-grid">${sq}</div>
       <div class="mm-bar">${s.rated ? RLEVELS.map(r => s[r] ? `<i class="r-${r}" style="flex:${s[r]}"></i>` : '').join('') : '<i class="none"></i>'}</div>
       ${mg.length ? `<div class="mm-obj ${mgd === mg.length ? 'all' : ''}">🎯 ${mgd}/${mg.length} ${mg.length === 1 ? 'objetivo' : 'objetivos'}</div>` : ''}
-      ${sl.length ? `<div class="mm-obj">${logosOf(sl)}${money(sumSales(sl))} · ${nSales(sl.length)}</div>` : ''}
+      ${sl.length ? `<div class="mm-obj" title="${nMix(sl)}">${logosOf(sl)}${money(sumSales(sl))}</div>` : ''}
       ${ends.length ? `<div class="mm-flags">${ends.map(g => `<span class="mm-fl" style="--gc:${g.color}" title="Fecha objetivo de ${esc(g.title || 'Sin título')}">🏁 ${esc(trunc(g.title || 'Sin título', 22))}</span>`).join('')}</div>` : ''}
     </div>`;
   }).join('');
@@ -4777,18 +4799,20 @@ const act = {
   'task-add'(el) { addTask(el.dataset.day, el.dataset.ctx); },
   'sl-add'(el) { saveSale(el.dataset.day, el.dataset.ctx); },
   'sl-p'(el) { const { day: k, ctx, p } = el.dataset, same = slForm(k).p === p; slForm(k).p = p; buzz(6); render(); slFocus(k, ctx); if (!same) slPick(k, ctx); },
+  'sl-ty'(el) { const { day: k, ctx, r } = el.dataset; slForm(k).r = r === '1'; buzz(6); render(); slFocus(k, ctx); },
   'sl-edit'(el) {
     const { day: k, ctx, id } = el.dataset, x = salesOf(k).find(o => o.id === id); if (!x) return;
-    ui.sl[k] = { p: x.p, a: fmtMoney(x.a), id };
+    ui.sl[k] = { p: x.p, r: !!x.r, a: fmtMoney(x.a), id };
     render(); slFocus(k, ctx);
   },
-  'sl-cancel'(el) { const k = el.dataset.day; ui.sl[k] = { p: slForm(k).p, a: '', id: null }; render(); },
+  'sl-cancel'(el) { const k = el.dataset.day; ui.sl[k] = { p: slForm(k).p, r: false, a: '', id: null }; render(); },
   'sl-del'(el) {
     const { day: k, id } = el.dataset, d = getDay(k), row = el.closest('.sl-row'); if (!d) return;
+    const wasR = (salesOf(k).find(x => x.id === id) || {}).r;
     const go = () => {
       d.sales = salesOf(k).filter(x => x.id !== id); if (!d.sales.length) delete d.sales;
-      if (slForm(k).id === id) ui.sl[k] = { p: slForm(k).p, a: '', id: null };
-      tidy(k); commit(); toast('Venta eliminada');
+      if (slForm(k).id === id) ui.sl[k] = { p: slForm(k).p, r: false, a: '', id: null };
+      tidy(k); commit(); toast(wasR ? 'Renovación eliminada' : 'Venta eliminada');
     };
     if (row) row.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(30px) scale(.95)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = go; else go();
   },
@@ -5251,7 +5275,7 @@ document.addEventListener('mouseover', e => {
   if (!el || modal) { tip.classList.remove('on'); return; }
   const k = el.dataset.tip, d = getDay(k), dt = parseKey(k), r = d && d.rating;
   const n = d ? d.tasks.length : 0, dn = d ? d.tasks.filter(t => t.done).length : 0;
-  tip.innerHTML = `<b>${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}</b>${isFree(k) ? '<span style="color:#38bdf8">🌴 Domingo libre · no cuenta</span>' : `<span class="${r ? 'tr-' + r : 'muted'}">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Sin valorar'}</span>`}${n ? `<span class="muted">${dn}/${n} tareas hechas</span>` : ''}${salesOf(k).length ? `<span>${logosOf(salesOf(k))}${money(sumSales(salesOf(k)))} · ${nSales(salesOf(k).length)}</span>` : ''}`;
+  tip.innerHTML = `<b>${cap(DOW[dt.getDay()])} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}</b>${isFree(k) ? '<span style="color:#38bdf8">🌴 Domingo libre · no cuenta</span>' : `<span class="${r ? 'tr-' + r : 'muted'}">${r ? RATINGS[r].emoji + ' ' + RATINGS[r].label : 'Sin valorar'}</span>`}${n ? `<span class="muted">${dn}/${n} tareas hechas</span>` : ''}${salesOf(k).length ? `<span>${logosOf(salesOf(k))}${money(sumSales(salesOf(k)))} · ${nMix(salesOf(k))}</span>` : ''}`;
   tip.classList.add('on');
   const rc = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = clamp(rc.left + rc.width / 2 - tw / 2, 8, innerWidth - tw - 8) + 'px';
